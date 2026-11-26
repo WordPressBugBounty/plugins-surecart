@@ -57,7 +57,7 @@ class ProductPageBlocksMigrationService {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			error_log( sprintf( 'SureCart: Passing an id to the [%s] shortcode is deprecated. Please use these shortcodes on product pages directly.', $shortcode_name ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
-		$block_content = '<!-- wp:' . $this->old_block_name . ' ' . wp_json_encode( $this->attributes ) . ' /-->';
+		$block_content = '<!-- wp:' . $this->old_block_name . ' ' . serialize_block_attributes( $this->attributes ) . ' /-->';
 
 		return do_blocks( $block_content );
 	}

@@ -1,12 +1,10 @@
 <a
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'aria-label'   => esc_html( $aria_label ),
-				'aria-checked' => $checkbox->checked ? 'true' : 'false',
-				'class'        => 'sc-form-check',
-			]
-		)
+	<?php echo get_block_wrapper_attributes(
+		[
+			'aria-label'   => esc_html( $aria_label ),
+			'aria-checked' => $checkbox->checked ? 'true' : 'false',
+			'class'        => 'sc-form-check',
+		]
 	); ?>
 	href="<?php echo esc_url( $checkbox->href ); ?>"
 	data-wp-on--click="surecart/product-review::actions.navigate"

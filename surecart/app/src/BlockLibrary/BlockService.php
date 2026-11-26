@@ -215,4 +215,19 @@ class BlockService {
 	public function reviewForm() {
 		return $this->app->resolve( 'blocks.review_form' );
 	}
+
+	/**
+	 * Encode shortcode brackets in already-escaped customer text.
+	 *
+	 * Block output goes through do_shortcode() in the_content, so a review
+	 * containing [shortcode] would run. Hex entities, so that no core entity
+	 * normalization touches them.
+	 *
+	 * @param string $text Escaped text.
+	 *
+	 * @return string
+	 */
+	public function escapeShortcodeBrackets( string $text ): string {
+		return str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], $text );
+	}
 }

@@ -4,10 +4,11 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const index$2 = require('./index-fb76df07.js');
-const fetch = require('./fetch-5e8dc1d5.js');
+const fetch = require('./fetch-6fe76a07.js');
 require('./google-15c85d5e.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 const index$1 = require('./index-7ced8198.js');
+require('./util-65825c33.js');
 require('./remove-query-args-b57e8cd3.js');
 require('./currency-b438c76d.js');
 require('./google-8dbad1a6.js');

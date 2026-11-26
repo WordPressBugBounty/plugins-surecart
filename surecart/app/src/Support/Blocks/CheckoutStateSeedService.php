@@ -243,6 +243,7 @@ class CheckoutStateSeedService {
 			'somethingWentWrong'   => __( 'Something went wrong. Please try again.', 'surecart' ),
 			'contactForPayment'    => __( 'Something went wrong. Please contact us for payment.', 'surecart' ),
 			'stripeNotReady'       => __( 'Stripe is not ready. Please reload and try again.', 'surecart' ),
+			'paymentNotCompleted'  => __( 'Payment not completed. Please try again.', 'surecart' ),
 			'paystackUnconfigured' => __( 'Payment gateway configuration incomplete. Please ensure Paystack is properly configured for transactions.', 'surecart' ),
 			'paystackNotReady'     => __( 'Paystack is not ready. Please reload and try again.', 'surecart' ),
 			/* translators: %s: Paystack transaction status. */

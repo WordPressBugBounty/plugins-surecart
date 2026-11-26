@@ -67,6 +67,10 @@ complete language packs. Setup is in [.dev/ai-translate/README.md](.dev/ai-trans
 yarn i18n:sync
 ```
 
+### Releasing
+The full release process (version bump, tag, GitHub release, translations, WordPress.org check and
+Slack announcement) is in the wiki: [Deploying](https://github.com/surecart/surecart-wp/wiki/Deploying).
+
 ## Troubleshooting
 
 ### Error running `yarn dev` even after running `yarn bootstrap`.

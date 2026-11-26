@@ -12,7 +12,7 @@ $card_classic_attrs = get_block_wrapper_attributes(
 	<?php
 	// The card box + add-button are chrome around it.
 	?>
-	<div <?php echo wp_kses_data( $card_modern_attrs ); ?> data-wp-class--sc-choice--checked="state.isBumpAdded">
+	<div <?php echo $card_modern_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?> data-wp-class--sc-choice--checked="state.isBumpAdded">
 		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- authored InnerBlocks (reorderable leaves). ?>
 		<button
 			type="button"
@@ -67,7 +67,7 @@ $card_classic_attrs = get_block_wrapper_attributes(
 	$amount_row = ob_get_clean();
 	?>
 	<label
-		<?php echo wp_kses_data( $card_classic_attrs ); ?>
+		<?php echo $card_classic_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 		data-wp-class--sc-choice--checked="state.isBumpAdded"
 		data-wp-class--sc-choice--disabled="state.checkoutLoading"
 	>

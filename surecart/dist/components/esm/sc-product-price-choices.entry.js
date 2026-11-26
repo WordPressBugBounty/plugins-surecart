@@ -1,12 +1,12 @@
 import { r as registerInstance, h, F as Fragment, H as Host } from './index-25e5af33.js';
 import { i as intervalString } from './price-39d60d32.js';
-import { j as availablePrices, s as state, b as setProduct } from './watchers-43c9573f.js';
+import { j as availablePrices, s as state, b as setProduct } from './watchers-285509f5.js';
 import './currency-eb33deae.js';
 import './index-18f5a1bc.js';
 import './google-5e2052e8.js';
 import './google-e9085e27.js';
 import './utils-2fd36c2c.js';
-import './util-dfbf863e.js';
+import './util-0b1dee9b.js';
 import './index-c5a96d53.js';
 
 const scProductPriceChoicesCss = ":host{display:block;text-align:left;position:relative;z-index:1}";

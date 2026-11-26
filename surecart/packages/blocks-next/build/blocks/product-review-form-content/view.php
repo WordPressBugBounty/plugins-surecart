@@ -1,4 +1,4 @@
-<div <?php echo wp_kses_data( $wrapper_attributes ); ?>>
+<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<?php if ( ! empty( $label ) ) : ?>
 		<label class="sc-form-label" for="sc-product-review-content">
 			<?php echo wp_kses_data( $label ); ?>

@@ -3,16 +3,14 @@
 ?>
 <dialog
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'id'         => 'sc-saved-items-picker',
-					'class'      => 'sc-dialog sc-saved-items-dialog',
-					'style'      => $width_style,
-					'aria-label' => __( 'Save to list', 'surecart' ),
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'id'         => 'sc-saved-items-picker',
+				'class'      => 'sc-dialog sc-saved-items-dialog',
+				'style'      => $width_style,
+				'aria-label' => __( 'Save to list', 'surecart' ),
+			]
 		)
 	);
 	?>

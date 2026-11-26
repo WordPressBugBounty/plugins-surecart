@@ -1,6 +1,6 @@
 import { r as registerInstance, h } from './index-25e5af33.js';
 import { s as state } from './mutations-54fc7af1.js';
-import { u as updateCheckoutLineItem, r as removeCheckoutLineItem } from './mutations-b69dbe80.js';
+import { u as updateCheckoutLineItem, r as removeCheckoutLineItem } from './mutations-e8e15ebe.js';
 import { f as formBusy } from './getters-3801a0c9.js';
 import { g as getMaxStockQuantity } from './quantity-5c986f3d.js';
 import { a as groupBundleLineItems } from './index-17aac936.js';
@@ -14,9 +14,10 @@ import './currency-eb33deae.js';
 import './store-fd165874.js';
 import './price-39d60d32.js';
 import './mutations-7458343f.js';
-import './index-5658daa7.js';
-import './fetch-cdff67be.js';
+import './index-51f673c2.js';
+import './fetch-b72934ac.js';
 import './index-824c562b.js';
+import './util-0b1dee9b.js';
 
 const scLineItemsCss = ":host{display:block}:slotted(*~*){margin-top:20px}.line-items{display:grid;gap:var(--sc-form-row-spacing)}.line-item{display:grid;gap:var(--sc-spacing-small)}.line-item--has-swap{border:1px solid var(--sc-input-border-color);background:var(--sc-card-background-color, var(--sc-color-white));border-radius:var(--sc-border-radius-medium);gap:0;border-radius:var(--sc-input-border-radius-medium);overflow:hidden}.line-item--has-swap sc-product-line-item{padding:var(--sc-spacing-medium);border-bottom:solid var(--sc-input-border-width) var(--sc-input-border-color)}.line-item--has-swap sc-swap{padding:var(--sc-spacing-medium);background:var(--sc-card-background-color, var(--sc-color-gray-50))}sc-swap{font-size:var(--sc-font-size-small);line-height:var(--sc-line-height-dense);color:var(--sc-input-label-color)}.fee__description{opacity:0.75}";
 const ScLineItemsStyle0 = scLineItemsCss;

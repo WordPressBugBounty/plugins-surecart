@@ -1,5 +1,5 @@
 <div
-	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	<?php echo get_block_wrapper_attributes(); ?>
 	data-wp-on--click="surecart/saved-items::actions.saveLineItem"
 	data-wp-on--keydown="surecart/saved-items::actions.saveLineItem"
 	role="button"

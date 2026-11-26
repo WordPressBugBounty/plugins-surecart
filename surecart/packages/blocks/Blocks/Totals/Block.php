@@ -34,7 +34,7 @@ class Block extends BaseBlock {
 			<?php echo $collapsed_on_mobile ? 'collapsed-on-mobile="1"' : ''; ?>
 			order-summary-text="<?php echo esc_attr( $order_summary_text ); ?>"
 			invoice-summary-text="<?php echo esc_attr( $invoice_summary_text ); ?>"
-			<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+			<?php echo get_block_wrapper_attributes(); ?>
 		>
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped block content. ?>
 		</sc-order-summary>

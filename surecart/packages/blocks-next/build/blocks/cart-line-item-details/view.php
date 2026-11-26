@@ -1,12 +1,10 @@
 <div
 	data-wp-interactive='{ "namespace": "surecart/line-item-details" }'
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => 'sc-cart-line-item-details',
-				'style' => '--sc-line-item-details-collapse-lines:' . $collapse_after . ';',
-			)
+	echo get_block_wrapper_attributes(
+		array(
+			'class' => 'sc-cart-line-item-details',
+			'style' => '--sc-line-item-details-collapse-lines:' . $collapse_after . ';',
 		)
 	);
 	?>

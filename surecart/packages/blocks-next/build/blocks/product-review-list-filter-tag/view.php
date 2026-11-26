@@ -1,11 +1,9 @@
 <a
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'class' => 'sc-tag sc-tag--default sc-tag--medium',
-				'style' => 'cursor: pointer; text-decoration: none;',
-			]
-		)
+	<?php echo get_block_wrapper_attributes(
+		[
+			'class' => 'sc-tag sc-tag--default sc-tag--medium',
+			'style' => 'cursor: pointer; text-decoration: none;',
+		]
 	); ?>
 	id="sc-product-review-filter-tag-<?php echo (int) $filter_tag->id; ?>"
 	href="<?php echo esc_url( $filter_tag->href ); ?>"

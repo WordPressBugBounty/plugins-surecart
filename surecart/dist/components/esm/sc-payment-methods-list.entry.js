@@ -1,8 +1,9 @@
 import { r as registerInstance, h, a as getElement } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 
 const scPaymentMethodsListCss = ":host{display:block;position:relative}.payment-methods-list{display:grid;gap:0.5em}.payment-methods-list sc-heading a{text-decoration:none;font-weight:var(--sc-font-weight-semibold);display:inline-flex;align-items:center;gap:0.25em;color:var(--sc-color-primary-500)}.payment-id{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}";

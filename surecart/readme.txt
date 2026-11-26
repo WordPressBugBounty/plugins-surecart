@@ -3,8 +3,8 @@ Contributors: surecart, 2winfactor, wpcrafter
 Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
-Tested up to: 7.1
-Stable tag: 4.13.2
+Tested up to: 7.2
+Stable tag: 4.14.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -453,6 +453,25 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 4.14.0 - November 26th, 2026 =
+- New: International Shippo shipping labels now include a customs declaration, so they can be bought. Products and variants have new HS code, country of origin and manufacturer code fields.
+- New: Each price can set its own proration method, which decides how much credit customers get for their current plan when they switch to that price. Admins can override it for a single immediate update on the subscription edit screen.
+- Improvement: Removed Premium tags and upgrade prompts from the WordPress admin, so every feature can be used without unlocking it first.
+- Improvement: New installs use the customizable, block-based Instant Checkout by default. Existing stores keep their current setting.
+- Improvement: The setup guide's "Add a product" step now completes for stores that keep priced products as drafts and sell through buy links.
+- Improvement: Failed media uploads now show the reason, for example when the file is too large, and the media library links to the storage limits.
+- Improvement: The proration line item is now labeled "Proration Credit" in orders, invoices and the customer dashboard.
+- Improvement: Blocks and admin screens are ready for React 19.
+- Fix: Closing a Stripe QR payment window (such as PayNow, PromptPay or WeChat Pay) without paying showed the order success screen.
+- Fix: Quick Add buttons, product review buttons and other blocks could stop working on WordPress 7.2.
+- Fix: Tutor LMS students could get duplicate enrollment emails after a purchase.
+- Fix: A purchase on a Classic buy page could leave an extra test mode draft checkout.
+- Fix: Strengthened security of product reviews and product list search (props to Patchstack).
+- Fix: Strengthened security of test mode checkouts (props to Patchstack).
+- Fix: Strengthened security of linking customers to WordPress accounts (props to Patchstack).
+- Fix: Strengthened security of admin and customer dashboard links (props to Patchstack).
+- Fix: Strengthened security of currency switching (props to Patchstack).
 
 = 4.13.2 - November 20th, 2026 =
 - Fix: Searchable dropdown selectors in the admin could stop working on WordPress 7.1.5.

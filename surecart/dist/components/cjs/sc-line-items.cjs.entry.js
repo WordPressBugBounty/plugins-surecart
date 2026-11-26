@@ -4,7 +4,7 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const mutations = require('./mutations-4133422f.js');
-const mutations$1 = require('./mutations-cf02b54a.js');
+const mutations$1 = require('./mutations-33889b38.js');
 const getters = require('./getters-ade46b86.js');
 const quantity = require('./quantity-aa458329.js');
 const index$1 = require('./index-f3933112.js');
@@ -18,9 +18,10 @@ require('./currency-b438c76d.js');
 require('./store-29627d6b.js');
 require('./price-9dddd853.js');
 require('./mutations-d5d6ddf1.js');
-require('./index-7e8821a7.js');
-require('./fetch-5e8dc1d5.js');
+require('./index-95107149.js');
+require('./fetch-6fe76a07.js');
 require('./index-7ced8198.js');
+require('./util-65825c33.js');
 
 const scLineItemsCss = ":host{display:block}:slotted(*~*){margin-top:20px}.line-items{display:grid;gap:var(--sc-form-row-spacing)}.line-item{display:grid;gap:var(--sc-spacing-small)}.line-item--has-swap{border:1px solid var(--sc-input-border-color);background:var(--sc-card-background-color, var(--sc-color-white));border-radius:var(--sc-border-radius-medium);gap:0;border-radius:var(--sc-input-border-radius-medium);overflow:hidden}.line-item--has-swap sc-product-line-item{padding:var(--sc-spacing-medium);border-bottom:solid var(--sc-input-border-width) var(--sc-input-border-color)}.line-item--has-swap sc-swap{padding:var(--sc-spacing-medium);background:var(--sc-card-background-color, var(--sc-color-gray-50))}sc-swap{font-size:var(--sc-font-size-small);line-height:var(--sc-line-height-dense);color:var(--sc-input-label-color)}.fee__description{opacity:0.75}";
 const ScLineItemsStyle0 = scLineItemsCss;

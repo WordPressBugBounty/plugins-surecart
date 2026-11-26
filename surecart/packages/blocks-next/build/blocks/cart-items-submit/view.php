@@ -5,12 +5,10 @@
 	<div class="wp-block-button">
 		<a
 		<?php
-			echo wp_kses_data(
-				get_block_wrapper_attributes(
-					array(
-						'class' => 'wp-block-button__link wp-element-button sc-button__link ' . ( $styles['classnames'] ?? '' ),
-						'style' => $styles['css'] ?? '',
-					)
+			echo get_block_wrapper_attributes(
+				array(
+					'class' => 'wp-block-button__link wp-element-button sc-button__link ' . ( $styles['classnames'] ?? '' ),
+					'style' => $styles['css'] ?? '',
 				)
 			);
 			?>

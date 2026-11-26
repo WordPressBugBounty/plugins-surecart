@@ -21,7 +21,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 // controller.php refuses to render for a logged-in user; this bind covers a login mid-checkout
 // (the email block's login card flips state.loggedIn).
 ?>
-<div <?php echo wp_kses_data( $wrapper_attrs ); ?> data-wp-bind--hidden="state.loggedIn">
+<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?> data-wp-bind--hidden="state.loggedIn">
 	<?php // Hidden, not omitted: the placeholder alone is not a reliable name. ?>
 	<label for="sc-checkout-password" class="sc-form-label<?php echo $show_label ? '' : ' sc-screen-reader-text'; ?>">
 		<?php echo esc_html( $label ); ?>

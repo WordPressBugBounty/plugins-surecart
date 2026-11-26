@@ -59,8 +59,37 @@ class Currency {
 	 * @return string|null
 	 */
 	public static function getCurrencyFromRequest() {
-		$currency = strtolower( sanitize_text_field( $_GET['currency'] ?? $_COOKIE['sc_current_currency'] ?? null ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		return self::isSupportedCurrency( $currency ) ? strtolower( sanitize_text_field( $currency ) ) : null;
+		$currency = self::getRequestedCurrency();
+		return self::isSupportedCurrency( $currency ) ? $currency : null;
+	}
+
+	/**
+	 * The currency the visitor asked for in the URL, or else the cookie, without checking it is enabled.
+	 *
+	 * @return string The lowercase code, or an empty string when invalid.
+	 */
+	public static function getRequestedCurrency(): string {
+		return self::sanitizeCurrencyCode( $_GET['currency'] ?? $_COOKIE['sc_current_currency'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	/**
+	 * Normalize a requested currency to a lowercase ISO 4217 shaped code.
+	 *
+	 * The value comes from the URL or a cookie and ends up in permalinks,
+	 * so anything that is not exactly three letters is dropped.
+	 *
+	 * @param mixed $value The raw requested currency.
+	 *
+	 * @return string The lowercase code, or an empty string when invalid.
+	 */
+	public static function sanitizeCurrencyCode( $value ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+
+		$currency = strtolower( wp_unslash( $value ) );
+
+		return preg_match( '/^[a-z]{3}$/', $currency ) ? $currency : '';
 	}
 
 	/**

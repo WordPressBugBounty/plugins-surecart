@@ -3,7 +3,7 @@ import { a as apiFetch } from './index-824c562b.js';
 import { s as speak } from './index-c5a96d53.js';
 import { s as state, V as VERIFYING, b as VERIFIED, a as CODE_EXPIRED, U as UNVERIFIED, r as resetUser } from './store-ea636731.js';
 import { s as state$1 } from './mutations-54fc7af1.js';
-import { b as isRateLimited } from './util-dfbf863e.js';
+import { c as isRateLimited } from './util-0b1dee9b.js';
 import { r as resendAnchorFrom, g as getBlockedDuplicateSeconds, s as secondsUntil, R as RESEND_COOLDOWN_SECONDS } from './verification-00df9439.js';
 import './add-query-args-0e2a8393.js';
 import './remove-query-args-938c53ea.js';

@@ -71,16 +71,6 @@ export declare const isPriceInOrder: (price: RecursivePartial<Price>, order: Che
  * Is the price in a checkout session
  */
 export declare const isBumpInOrder: (bump: RecursivePartial<Bump>, order: Checkout) => boolean;
-/**
- * Attempt to get the session id
- *
- * @param formId The form id.
- * @param order The order
- * @param refresh Should we refresh?
- *
- * @returns string
- */
-export declare const getSessionId: (formId: any, order: any, refresh?: boolean) => any;
 /** Check if the order has a subscription */
 export declare const hasSubscription: (order: Checkout) => boolean;
 export declare const hasTrial: (order: Checkout) => number;

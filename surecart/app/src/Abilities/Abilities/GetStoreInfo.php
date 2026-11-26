@@ -27,7 +27,7 @@ class GetStoreInfo extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Retrieve the current SureCart store (account) information including store name, currency, URL, branding settings, and entitlements. Returns a single account object.', 'surecart' );
+		return __( 'Retrieve the current SureCart store (account) information including store name, currency, URL, and branding settings. Returns a single account object.', 'surecart' );
 	}
 
 	/**

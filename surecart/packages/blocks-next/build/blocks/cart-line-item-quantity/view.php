@@ -1,12 +1,10 @@
 <div
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class'                             => 'sc-input-group sc-input-group-sm sc-quantity-selector',
-				'data-wp-class--quantity--disabled' => 'state.isQuantityDisabled',
-				'data-wp-bind--hidden'              => '!state.isEditable',
-				'hidden'                            => true,
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'class'                             => 'sc-input-group sc-input-group-sm sc-quantity-selector',
+			'data-wp-class--quantity--disabled' => 'state.isQuantityDisabled',
+			'data-wp-bind--hidden'              => '!state.isEditable',
+			'hidden'                            => true,
 		)
 	); ?>
 >

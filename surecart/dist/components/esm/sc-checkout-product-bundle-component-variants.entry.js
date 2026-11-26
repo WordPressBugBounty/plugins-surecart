@@ -1,8 +1,8 @@
 import { r as registerInstance, h, a as getElement } from './index-25e5af33.js';
 import { o as onChange, u as updateFormState, s as state } from './mutations-54fc7af1.js';
 import { g as getLineItemByProductId } from './getters-b147a23d.js';
-import { g as getVariantFromValues } from './util-dfbf863e.js';
-import { u as updateLineItem } from './index-5658daa7.js';
+import { g as getVariantFromValues } from './util-0b1dee9b.js';
+import { u as updateLineItem } from './index-51f673c2.js';
 import { c as createErrorNotice } from './mutations-7458343f.js';
 import { i as isProductVariantOptionSoldOut, a as isProductVariantOptionMissing } from './utils-2fd36c2c.js';
 import './index-18f5a1bc.js';
@@ -15,7 +15,7 @@ import './store-fd165874.js';
 import './price-39d60d32.js';
 import './store-ea636731.js';
 import './address-b8e2e4c8.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import './index-824c562b.js';
 
 const scCheckoutProductBundleComponentVariantsCss = "sc-checkout-product-bundle-component-variants{display:block}.sc-bundle-items{display:flex;flex-direction:column;gap:var(--sc-form-row-spacing, var(--sc-spacing-medium, 1rem));width:100%}.sc-bundle-item__row{display:flex;flex-direction:column;gap:var(--sc-input-label-margin, var(--sc-spacing-xx-small, 0.25rem))}.sc-bundle-item__row-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;line-height:1.35}.sc-bundle-item__product-name,.sc-bundle-item__variant-name{display:inline;font-weight:var(--sc-input-label-font-weight, var(--sc-font-weight-normal, 400));font-size:var(--sc-font-size-medium, 1rem);color:var(--sc-input-label-color, var(--sc-color-gray-600, #4b5563))}.sc-bundle-item__variant-name{white-space:nowrap}.sc-bundle-item__qty{color:var(--sc-input-label-color, var(--sc-color-gray-600, #4b5563));font-size:var(--sc-font-size-small, 0.875rem);font-weight:var(--sc-font-weight-medium, 500);white-space:nowrap}.sc-bundle-item__pills{display:flex;flex-wrap:wrap;gap:var(--sc-spacing-x-small, 0.5rem)}";

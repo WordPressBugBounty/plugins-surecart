@@ -23,7 +23,7 @@ class Block extends BaseBlock {
 
 		ob_start();
 		?>
-		<sc-line-item-total <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> total="subtotal">
+		<sc-line-item-total <?php echo get_block_wrapper_attributes(); ?> total="subtotal">
 			<span slot="description"><?php echo esc_html( $text ); ?></span>
 			<span slot="total-payments-description"><?php echo esc_html( $total_payments_text ); ?></span>
 			<span slot="first-payment-subtotal-description"><?php echo esc_html( $first_payment_subtotal_text ); ?></span>

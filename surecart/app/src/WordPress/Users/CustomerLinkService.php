@@ -3,6 +3,7 @@
 namespace SureCart\WordPress\Users;
 
 use SureCart\Models\Customer;
+use SureCart\Models\Order;
 use SureCart\Models\User;
 
 /**
@@ -109,6 +110,11 @@ class CustomerLinkService {
 			return false;
 		}
 
+		// confirm is unauthenticated and a user_email proves nothing — only the buyer signed in as this account may link it.
+		if ( get_current_user_id() !== (int) $existing->ID ) {
+			return false;
+		}
+
 		$mode = ! empty( $this->checkout->live_mode ) ? 'live' : 'test';
 
 		// the user already has a customer id for this mode.
@@ -117,13 +123,19 @@ class CustomerLinkService {
 		}
 
 		// the checkout's email and customer are independently attacker-controlled — only link when the customer record's own email matches this user.
-		$customer_email = $this->getCustomerEmail();
-		if ( empty( $customer_email ) ) {
+		$customer = $this->getCustomer();
+		if ( empty( $customer ) ) {
 			error_log( 'SureCart: Could not determine the customer email for checkout ' . $this->checkout->id . ' - refusing to link a user by email.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			return false;
 		}
-		if ( strtolower( $customer_email ) !== strtolower( $existing->user_email ) ) {
+		if ( strtolower( $customer->email ) !== strtolower( $existing->user_email ) ) {
 			error_log( 'SureCart: Customer ' . $this->checkout->customer_id . ' email does not match the user matched by checkout ' . $this->checkout->id . ' email - refusing to link.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			return false;
+		}
+
+		// the platform hands an existing customer to any checkout using its email, so a pre-existing one proves nothing.
+		if ( ! $this->customerHasNoOtherOrders( $customer ) ) {
+			error_log( 'SureCart: Customer ' . $this->checkout->customer_id . ' has orders other than checkout ' . $this->checkout->id . ' (or they could not be counted) - refusing to link by email.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			return false;
 		}
 
@@ -138,14 +150,14 @@ class CustomerLinkService {
 	}
 
 	/**
-	 * Get the checkout customer's email, fetching the customer when not expanded.
+	 * Get the checkout's customer, fetching it when not expanded.
 	 *
-	 * @return string|null
+	 * @return \SureCart\Models\Customer|null Customer with an email, or null when it can't be determined.
 	 */
-	protected function getCustomerEmail() {
-		$email = $this->checkout->customer->email ?? null;
-		if ( ! empty( $email ) ) {
-			return $email;
+	protected function getCustomer() {
+		$customer = $this->checkout->customer ?? null;
+		if ( is_object( $customer ) && ! empty( $customer->email ) ) {
+			return $customer;
 		}
 
 		// not expanded (or expanded without an email) — fetch by id so the link is justified by platform data, failing closed only as a last resort.
@@ -153,11 +165,54 @@ class CustomerLinkService {
 		if ( is_string( $id ) && ! empty( $id ) ) {
 			$customer = Customer::find( $id );
 			if ( ! is_wp_error( $customer ) && ! empty( $customer->email ) ) {
-				return $customer->email;
+				return $customer;
 			}
 		}
 
 		return null;
+	}
+
+	/**
+	 * Is this checkout's order the only one the customer has?
+	 *
+	 * A victim's customer already holds their own order, so a second one gives it away —
+	 * as does a single order that came from a different checkout.
+	 * Timestamps are not used — the platform creates a signed-in buyer's customer when the
+	 * draft gets their email, any length of time before they pay.
+	 * Fails closed when the orders can't be counted or matched to this checkout.
+	 *
+	 * @param \SureCart\Models\Customer $customer The checkout's customer.
+	 *
+	 * @return bool
+	 */
+	protected function customerHasNoOtherOrders( $customer ): bool {
+		if ( empty( $customer->id ) || empty( $this->checkout->id ) ) {
+			return false;
+		}
+
+		// two is enough to tell a first order from a returning customer.
+		$orders = Order::where( [ 'customer_ids' => [ $customer->id ] ] )->paginate( [ 'per_page' => 2 ] );
+		if ( is_wp_error( $orders ) ) {
+			return false;
+		}
+
+		$count = $orders->pagination->count ?? null;
+		if ( ! is_numeric( $count ) || (int) $count > 1 ) {
+			return false;
+		}
+
+		// every counted order must be listed, and be this checkout's.
+		$listed = (array) ( $orders->data ?? [] );
+		if ( count( $listed ) !== (int) $count ) {
+			return false;
+		}
+		foreach ( $listed as $order ) {
+			if ( ( $order->checkout_id ?? null ) !== $this->checkout->id ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

@@ -17,16 +17,14 @@
 >
 	<div
 		<?php
-		echo wp_kses_data(
-			get_block_wrapper_attributes(
-				array(
-					'style'                    => $style,
-					'class'                    => 'sc-drawer sc-cart-drawer',
-					'role'                     => 'dialog',
-					'data-wp-bind--aria-label' => 'surecart/cart::state.ariaLabel',
-					'data-wp-class--open'      => 'surecart/cart::state.open',
-					'data-wp-on--keydown'      => 'surecart/cart::actions.handleKeydown',
-				)
+		echo get_block_wrapper_attributes(
+			array(
+				'style'                    => $style,
+				'class'                    => 'sc-drawer sc-cart-drawer',
+				'role'                     => 'dialog',
+				'data-wp-bind--aria-label' => 'surecart/cart::state.ariaLabel',
+				'data-wp-class--open'      => 'surecart/cart::state.open',
+				'data-wp-on--keydown'      => 'surecart/cart::actions.handleKeydown',
 			)
 		);
 		?>

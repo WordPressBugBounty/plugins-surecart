@@ -79,7 +79,6 @@ class Settings {
 				'plugin_installer_nonce'        => wp_create_nonce( 'updates' ),
 				'currency'                      => \SureCart::account()->currency,
 				'time_zones'                    => TimeDate::timezoneOptions(),
-				'entitlements'                  => \SureCart::account()->entitlements,
 				'brand_color'                   => \SureCart::account()->brand->color ?? null,
 				'brand_logo_url'                => \SureCart::account()->brand->logo_url ?? null,
 				'plan_name'                     => \SureCart::account()->plan->name ?? '',

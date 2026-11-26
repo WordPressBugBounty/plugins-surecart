@@ -625,7 +625,7 @@ class SetupGuideService {
 	 * Done state per guide step.
 	 *
 	 * @param \WP_Post|null $default_form The default checkout form.
-	 * @param bool          $sellable     Whether a published product has an active price.
+	 * @param bool          $sellable     Whether a product has an active price.
 	 * @param bool          $payments     Whether the store can take payments, in either mode.
 	 * @return array<string, bool>
 	 */
@@ -651,7 +651,8 @@ class SetupGuideService {
 	/**
 	 * The first sellable product, and what the product and test order steps link to.
 	 *
-	 * Sellable: published, not archived, with an active price.
+	 * Sellable: published or draft, not archived, with an active price. Drafts count because stores that sell
+	 * only through buy links or custom pages keep their products as drafts.
 	 *
 	 * @return array `sellable`, `test_checkout_url`, `test_product_name`, `unpriced_product` (name and edit url, or null) and `unpriced_count`.
 	 */
@@ -669,7 +670,7 @@ class SetupGuideService {
 		$products = Product::where(
 			[
 				'archived' => false,
-				'status'   => [ 'published' ],
+				'status'   => [ 'published', 'draft' ],
 			]
 		)->with( [ 'prices', 'variant_options' ] )->paginate( [ 'per_page' => 10 ] );
 
@@ -681,7 +682,12 @@ class SetupGuideService {
 		// Pay-what-you-want and variant products sell, but only from their page, where the buyer enters an amount or picks a variant.
 		$fallback = null;
 
-		foreach ( (array) $products->data as $product ) {
+		// A sellable published product must win the test link over a draft, so look at published products first. array_filter keeps the platform order within each group.
+		$list      = (array) $products->data;
+		$published = array_filter( $list, fn( $product ) => 'published' === $product->status );
+		$drafts    = array_filter( $list, fn( $product ) => 'published' !== $product->status );
+
+		foreach ( array_merge( $published, $drafts ) as $product ) {
 			$active = array_values( array_filter( (array) ( $product->prices->data ?? [] ), fn( $price ) => empty( $price->archived ) ) );
 
 			if ( empty( $active ) ) {
@@ -703,7 +709,7 @@ class SetupGuideService {
 			// The checkout link carries no amount or variant.
 			if ( empty( $fixed ) || ! empty( $product->variant_options->data ?? [] ) ) {
 				// An accessor: read before empty().
-				$permalink = null === $fallback ? $product->permalink : '';
+				$permalink = null === $fallback ? $this->productPageUrl( $product ) : '';
 				if ( ! empty( $permalink ) ) {
 					$fallback = [
 						'url'  => $permalink,
@@ -737,6 +743,22 @@ class SetupGuideService {
 		}
 
 		return $signals;
+	}
+
+	/**
+	 * Where a buyer picks a variant or enters an amount for a product.
+	 *
+	 * @param Product $product The product.
+	 * @return string Empty when no page can take a test order.
+	 */
+	protected function productPageUrl( Product $product ): string {
+		if ( 'draft' !== $product->status ) {
+			return (string) $product->permalink;
+		}
+
+		// A draft's product page renders no purchase UI for customers; only its buy page sells, and a live one would place a real order.
+		$buy_link = $product->buyLink();
+		return $buy_link->isEnabled() && 'test' === $buy_link->getMode() ? (string) $buy_link->url() : '';
 	}
 
 	/**

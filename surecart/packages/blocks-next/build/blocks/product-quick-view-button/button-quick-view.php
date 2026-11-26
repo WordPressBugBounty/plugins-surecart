@@ -2,21 +2,19 @@
 	<div class="wp-block-button <?php echo esc_attr( $width_class ); ?>" style="<?php echo esc_attr( $wrapper_style ); ?>">
 		<div
 			<?php
-			echo wp_kses_data(
-				get_block_wrapper_attributes(
-					[
-						'role'                   => 'button',
-						'tabindex'               => '0',
-						'aria-disabled'          => empty( $quick_view_link ) ? 'true' : null,
-						'aria-label'             => __( 'Quick Add Product', 'surecart' ),
-						'data-wp-on--click'      => 'actions.open',
-						'data-wp-on--keydown'    => 'actions.open',
-						'data-wp-on--mouseenter' => 'actions.prefetch',
-						'data-wp-interactive'    => '{ "namespace": "surecart/product-quick-view" }',
-						'style'                  => $style,
-						'class'                  => 'wp-block-button__link sc-button__link ',
-					]
-				)
+			echo get_block_wrapper_attributes(
+				[
+					'role'                   => 'button',
+					'tabindex'               => '0',
+					'aria-disabled'          => empty( $quick_view_link ) ? 'true' : null,
+					'aria-label'             => __( 'Quick Add Product', 'surecart' ),
+					'data-wp-on--click'      => 'actions.open',
+					'data-wp-on--keydown'    => 'actions.open',
+					'data-wp-on--mouseenter' => 'actions.prefetch',
+					'data-wp-interactive'    => 'surecart/product-quick-view',
+					'style'                  => $style,
+					'class'                  => 'wp-block-button__link sc-button__link ',
+				]
 			);
 			?>
 			<?php

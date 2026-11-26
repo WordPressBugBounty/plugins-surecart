@@ -1,10 +1,11 @@
 import { r as registerInstance, h, F as Fragment, a as getElement } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
 import { g as getTaxLines, f as formatTaxDisplay, a as formatTaxLineDetail } from './tax-0d5a82ff.js';
 import { p as productNameWithPrice } from './price-39d60d32.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 import './currency-eb33deae.js';
 
@@ -57,7 +58,7 @@ const ScUpcomingInvoice = class {
         if (!this.priceId)
             return;
         this.price = (await apiFetch({
-            path: addQueryArgs(`surecart/v1/prices/${this.priceId}`, {
+            path: addQueryArgs(`surecart/v1/prices/${encodeURIComponent(this.priceId)}`, {
                 expand: ['product'],
             }),
         }));
@@ -67,7 +68,7 @@ const ScUpcomingInvoice = class {
             return;
         this.invoice = (await apiFetch({
             method: 'PATCH',
-            path: addQueryArgs(`surecart/v1/subscriptions/${this.subscriptionId}/upcoming_period/`, {
+            path: addQueryArgs(`surecart/v1/subscriptions/${encodeURIComponent(this.subscriptionId)}/upcoming_period/`, {
                 expand: [
                     'period.checkout',
                     'checkout.line_items',
@@ -132,7 +133,7 @@ const ScUpcomingInvoice = class {
             this.error = '';
             this.busy = true;
             await apiFetch({
-                path: `surecart/v1/subscriptions/${this.subscriptionId}`,
+                path: `surecart/v1/subscriptions/${encodeURIComponent(this.subscriptionId)}`,
                 method: 'PATCH',
                 data: {
                     price: this.priceId,
@@ -206,7 +207,7 @@ const ScUpcomingInvoice = class {
             }), slot: "price-description" }, h("sc-flex", { "justify-content": "flex-start", "align-items": "center", style: { '--spacing': '0.5em' } }, !!manualPaymentMethod && h("sc-manual-payment-method", { paymentMethod: manualPaymentMethod }), !manualPaymentMethod && h("sc-payment-method", { paymentMethod: checkout === null || checkout === void 0 ? void 0 : checkout.payment_method }), h("sc-icon", { name: "edit-3" })))), h("sc-line-item", { style: { '--price-size': 'var(--sc-font-size-x-large)' } }, h("span", { slot: "title" }, wp.i18n.__('Total Due', 'surecart')), h("span", { slot: "price" }, checkout === null || checkout === void 0 ? void 0 : checkout.amount_due_display_amount), h("span", { slot: "currency" }, checkout.currency))));
     }
     render() {
-        return (h("div", { key: '994e4674f13c1102cce91e32debe17f10d5fff78', class: "upcoming-invoice" }, this.error && (h("sc-alert", { key: '10571e0391c553b9c0bd55c82a57a7c4d858def3', open: !!this.error, type: "danger" }, h("span", { key: '57496037546b0e64c79a89f3e6f015bbb63a976a', slot: "title" }, wp.i18n.__('Error', 'surecart')), this.error)), h(Fragment, { key: 'e0d516ceda369a6738395c9f804551a6d2bf0f2c' }, h("sc-dashboard-module", { key: 'e4eb56418146d529230ab63a66b2118ad085ad0f', heading: wp.i18n.__('New Plan', 'surecart'), class: "plan-preview", error: this.error }, h("sc-card", { key: 'cd1034d1569a2bcfd1cb1a939ccd307c153725de' }, this.renderContent())), h("sc-dashboard-module", { key: '00ee13ad64fd814671c8ad44bb969f152b3fb067', heading: wp.i18n.__('Summary', 'surecart'), class: "plan-summary" }, h("sc-form", { key: '1e5d9a4b02673369c644719a3fc5b9fa83f27549', onScFormSubmit: () => this.onSubmit() }, h("sc-card", { key: 'b05da08755e32811a645469b91e58c8db5f7c23b' }, this.renderSummary()), h("sc-button", { key: 'c9e09b546e82ec2e96cbf84c2aebcb3c61a741d0', type: "primary", full: true, submit: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Confirm', 'surecart')))), h("sc-text", { key: '15a37643b1139bc9e6e955c56f353829b3b82151', style: { '--text-align': 'center', '--font-size': 'var(--sc-font-size-small)', '--line-height': 'var(--sc-line-height-normal)' } }, h("slot", { key: '37bd18191d6ee96447ad079697e25aa6a2926b40', name: "terms" }))), this.busy && h("sc-block-ui", { key: '0dfe990352964dad214f73bbe1807438400a6ae4' })));
+        return (h("div", { key: '4a7dd9e43181b6e08d06246f117910c01f0495ea', class: "upcoming-invoice" }, this.error && (h("sc-alert", { key: '0aeb06cc222e9ca7859872f7ed9ab883d00d7b58', open: !!this.error, type: "danger" }, h("span", { key: '77281f64e5d9baed0d9a03cb8de3a0c6fafa40b9', slot: "title" }, wp.i18n.__('Error', 'surecart')), this.error)), h(Fragment, { key: 'db06f768cf8d20d4b0bf1fdb8605d93f92bdb839' }, h("sc-dashboard-module", { key: 'fffe9c0671f5d5ef329176a804af963b3579a090', heading: wp.i18n.__('New Plan', 'surecart'), class: "plan-preview", error: this.error }, h("sc-card", { key: 'b876149f59f349c970586bd2d34440c8f60d57a0' }, this.renderContent())), h("sc-dashboard-module", { key: '3249eff183409904cb8c0e410daf660de860ae4d', heading: wp.i18n.__('Summary', 'surecart'), class: "plan-summary" }, h("sc-form", { key: '2eed03c90082627633b1935b8bbcb800131ad1aa', onScFormSubmit: () => this.onSubmit() }, h("sc-card", { key: 'dd58054d2369816a243cc9260615f4efd51e116f' }, this.renderSummary()), h("sc-button", { key: '9abc3a5a7c22644c03002533854817d7bd05f12d', type: "primary", full: true, submit: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Confirm', 'surecart')))), h("sc-text", { key: '3859ea872269892ec232a3d2bc4223b7bc152325', style: { '--text-align': 'center', '--font-size': 'var(--sc-font-size-small)', '--line-height': 'var(--sc-line-height-normal)' } }, h("slot", { key: 'b163ae9fc7d52140d6341c7155fa6d06a18cc6b6', name: "terms" }))), this.busy && h("sc-block-ui", { key: '044f49e64a80bd5ee17f233265789c26e79840fc' })));
     }
     get el() { return getElement(this); }
 };

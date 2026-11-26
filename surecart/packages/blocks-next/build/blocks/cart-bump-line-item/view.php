@@ -1,9 +1,7 @@
 <div
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'style' => $style,
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'style' => $style,
 		)
 	); ?>
 	data-wp-bind--hidden="!state.checkout.bump_amount"

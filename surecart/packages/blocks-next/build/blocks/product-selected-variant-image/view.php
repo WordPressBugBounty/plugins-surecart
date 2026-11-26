@@ -1,10 +1,8 @@
 <figure
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => $class,
-				'style' => $style,
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'class' => $class,
+			'style' => $style,
 		)
 	); ?>
 	data-wp-bind--hidden="!state.selectedVariantImage.src"

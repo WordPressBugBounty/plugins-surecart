@@ -215,7 +215,7 @@ class ProductQuickAddButton extends \Bricks\Element {
 			$this->set_attribute( '_root', 'data-wp-on--click', 'actions.open' );
 			$this->set_attribute( '_root', 'data-wp-on--keydown', 'actions.open' );
 			$this->set_attribute( '_root', 'data-wp-on--mouseenter', 'actions.prefetch' );
-			$this->set_attribute( '_root', 'data-wp-interactive', '{ "namespace": "surecart/product-quick-view" }' );
+			$this->set_attribute( '_root', 'data-wp-interactive', 'surecart/product-quick-view' );
 			$this->set_attribute( '_root', 'data-wp-class--sc-button__link--busy', 'state.isOpening' );
 		}
 

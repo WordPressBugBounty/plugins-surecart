@@ -20,7 +20,7 @@ class Block extends BaseBlock {
 		$text = ! empty( $attributes['text'] ) ? $attributes['text'] : __( 'Receipt', 'surecart' );
 		ob_start();
 		?>
-		<sc-line-item-invoice-receipt-download <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>>
+		<sc-line-item-invoice-receipt-download <?php echo get_block_wrapper_attributes(); ?>>
 			<span slot="title"><?php echo esc_html( $text ); ?></span>
 		</sc-line-item-invoice-receipt-download>
 		<?php

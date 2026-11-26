@@ -3,11 +3,12 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
-require('./fetch-5e8dc1d5.js');
+require('./fetch-6fe76a07.js');
+const util = require('./util-65825c33.js');
 const universe = require('./universe-1db52218.js');
-const removeQueryArgs = require('./remove-query-args-b57e8cd3.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 const index$1 = require('./index-7ced8198.js');
+require('./remove-query-args-b57e8cd3.js');
 
 const scOrderConfirmationCss = ":host{display:block;max-width:800px;margin:auto}::slotted(*:not(:last-child)),sc-form form>*:not(:last-child){margin-bottom:var(--sc-form-row-spacing-large)}.order-confirmation__content{color:var(--sc-order-confirmation-color, var(--sc-color-gray-500))}.order-confirmation__content.hidden{display:none}::part(line-items){display:grid;gap:0.5em}";
 const ScOrderConfirmationStyle0 = scOrderConfirmationCss;
@@ -30,7 +31,7 @@ const ScOrderConfirmation = class {
         var _a;
         if ((_a = this.order) === null || _a === void 0 ? void 0 : _a.id)
             return this.order.id;
-        return removeQueryArgs.getQueryArg(window.location.href, 'sc_order');
+        return util.getIdFromUrl('sc_order');
     }
     /** Update a session */
     async getSession() {
@@ -42,7 +43,7 @@ const ScOrderConfirmation = class {
         try {
             this.loading = true;
             this.order = (await await index$1.apiFetch({
-                path: addQueryArgs.addQueryArgs(`surecart/v1/checkouts/${this.getSessionId()}`, {
+                path: addQueryArgs.addQueryArgs(`surecart/v1/checkouts/${encodeURIComponent(this.getSessionId())}`, {
                     expand: [
                         'checkout_fees',
                         'shipping_fees',
@@ -106,10 +107,10 @@ const ScOrderConfirmation = class {
     }
     render() {
         var _a, _b;
-        return (index.h(universe.Universe.Provider, { key: '2b577e8efc31a9535053cac06e3648a2514cdcc9', state: this.state() }, index.h("div", { key: '11e07dbf8476b61b39dadbea3a27064ae8afe942', class: { 'order-confirmation': true } }, index.h("div", { key: '969371dcbd212edcc8b0900ba03cf23de8c90a33', class: {
+        return (index.h(universe.Universe.Provider, { key: 'f7a0a38e3ac767e20601f918315c9aa44d37cd64', state: this.state() }, index.h("div", { key: 'fe98c3a56427e73836828dba0a23a009273182e3', class: { 'order-confirmation': true } }, index.h("div", { key: 'a169303294dff1a2a3a2215d37f81853446c6f68', class: {
                 'order-confirmation__content': true,
                 'hidden': !((_a = this.order) === null || _a === void 0 ? void 0 : _a.id) && !this.loading,
-            } }, index.h("sc-order-confirm-components-validator", { key: 'a66e1c4b4bfa54c33a2456cbbc21e7149b5e8439', checkout: this.order }, index.h("slot", { key: '1c7f445218de8f8c22a7c768ab12b7edbb2e20e4' }))), !((_b = this.order) === null || _b === void 0 ? void 0 : _b.id) && !this.loading && (index.h("sc-heading", { key: '26d652e296c663962892fa8607a6f96802620600' }, wp.i18n.__('Order not found.', 'surecart'), index.h("span", { key: 'e0b6f05c980f208600c48e027387c9a6b46f186e', slot: "description" }, wp.i18n.__('This order could not be found. Please try again.', 'surecart')))))));
+            } }, index.h("sc-order-confirm-components-validator", { key: 'cc5c96471a9d73ca90ea266248dd176dc67c92f2', checkout: this.order }, index.h("slot", { key: '95cf0f895e353859e100932ae7f679d0763f8385' }))), !((_b = this.order) === null || _b === void 0 ? void 0 : _b.id) && !this.loading && (index.h("sc-heading", { key: '6ec9169a5fe9b5d6bd484bd09b465b5acf774217' }, wp.i18n.__('Order not found.', 'surecart'), index.h("span", { key: '64af9f595e5adb2fa328918ad9a0bddf3299fa65', slot: "description" }, wp.i18n.__('This order could not be found. Please try again.', 'surecart')))))));
     }
 };
 ScOrderConfirmation.style = ScOrderConfirmationStyle0;

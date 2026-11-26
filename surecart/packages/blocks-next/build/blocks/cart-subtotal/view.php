@@ -1,8 +1,6 @@
-<div <?php echo wp_kses_data(
-	get_block_wrapper_attributes(
-		array(
-			'style' => $style,
-		)
+<div <?php echo get_block_wrapper_attributes(
+	array(
+		'style' => $style,
 	)
 ); ?>>
 	<div class="sc-product-line-item">

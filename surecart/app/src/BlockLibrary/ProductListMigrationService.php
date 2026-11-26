@@ -102,7 +102,7 @@ class ProductListMigrationService {
 		}
 		$this->attributes['query']['perPage'] = $this->attributes['limit'] ?? 8;
 
-		$this->block_html .= '<!-- wp:surecart/product-list' . ( ! empty( $this->attributes ) ? ' ' . wp_json_encode( $this->attributes ) : '' ) . ' -->';
+		$this->block_html .= '<!-- wp:surecart/product-list' . ( ! empty( $this->attributes ) ? ' ' . serialize_block_attributes( $this->attributes ) : '' ) . ' -->';
 
 		$this->renderSortFilterAndSearch();
 
@@ -227,7 +227,7 @@ class ProductListMigrationService {
 			);
 		}
 
-		$this->block_html .= '<!-- wp:surecart/product-title ' . wp_json_encode( $product_title_attrs, JSON_FORCE_OBJECT ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-title ' . serialize_block_attributes( (object) $product_title_attrs ) . ' /-->';
 	}
 
 	/**
@@ -261,7 +261,7 @@ class ProductListMigrationService {
 
 		$image  = '<!-- wp:group {"style":{"color":{"background":"#0000000d"},"border":{"radius":"10px"},"spacing":{"padding":{"top":"0px","bottom":"0px","left":"0px","right":"0px"},"margin":{"top":"0px","bottom":"0px"}}},"layout":{"type":"constrained"}} -->';
 		$image .= '<div class="wp-block-group has-background" style="border-radius:10px;background-color:#0000000d;margin-top:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px">';
-		$image .= '<!-- wp:cover ' . wp_json_encode( array_replace_recursive( $product_image_attrs, [] ) ) . ' -->';
+		$image .= '<!-- wp:cover ' . serialize_block_attributes( array_replace_recursive( $product_image_attrs, [] ) ) . ' -->';
 		$image .= '<div class="wp-block-cover is-light has-custom-content-position is-position-top-right" style="border-radius:10px;">';
 		$image .= '<span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span>';
 		$image .= '<div class="wp-block-cover__inner-container">';
@@ -281,7 +281,7 @@ class ProductListMigrationService {
 	 * @return void
 	 */
 	public function renderPrice(): void {
-		$product_price_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/product-item-price' ), JSON_FORCE_OBJECT );
+		$product_price_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/product-item-price' ) );
 		$this->block_html   .= '<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em","margin":{"top":"0px","bottom":"0px"}},"margin":{"top":"0px","bottom":"0px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->';
 		$this->block_html   .= '<div class="wp-block-group" style="margin-top:0;">';
 		$this->block_html   .= '<!-- wp:surecart/product-list-price ' . $product_price_attrs . ' /-->';
@@ -311,8 +311,8 @@ class ProductListMigrationService {
 			$this->attributes ?? array(),
 		);
 
-		$this->block_html .= '<!-- wp:surecart/product-template ' . wp_json_encode( $product_template_attrs ) . ' -->';
-		$group_attrs       = ! empty( $this->inner_blocks[0]['attrs'] ) ? wp_json_encode( $this->inner_blocks[0]['attrs'] ) : '{}';
+		$this->block_html .= '<!-- wp:surecart/product-template ' . serialize_block_attributes( $product_template_attrs ) . ' -->';
+		$group_attrs       = ! empty( $this->inner_blocks[0]['attrs'] ) ? serialize_block_attributes( $this->inner_blocks[0]['attrs'] ) : '{}';
 		$group_block       = parse_blocks( '<!-- wp:group ' . $group_attrs . ' -->' )[0];
 		$group_styles      = sc_get_block_styles( true, $group_block );
 		$group_classnames  = ! empty( $group_styles['classnames'] ) ? $group_styles['classnames'] : '';
@@ -359,7 +359,7 @@ class ProductListMigrationService {
 			],
 		] : null;
 
-		$this->block_html .= '<!-- wp:surecart/product-pagination ' . ( ! empty( $attributes ) ? wp_json_encode( $attributes ) : '' ) . ' -->';
+		$this->block_html .= '<!-- wp:surecart/product-pagination ' . ( ! empty( $attributes ) ? serialize_block_attributes( $attributes ) : '' ) . ' -->';
 		$this->block_html .= '<!-- wp:surecart/product-pagination-previous /-->';
 		$this->block_html .= '<!-- wp:surecart/product-pagination-numbers /-->';
 		$this->block_html .= '<!-- wp:surecart/product-pagination-next /-->';

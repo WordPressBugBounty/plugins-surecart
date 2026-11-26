@@ -12,7 +12,7 @@ $wrapper_classes = trim(
 );
 $wrapper_attrs = get_block_wrapper_attributes( array( 'class' => $wrapper_classes ) );
 ?>
-<div <?php echo wp_kses_data( $wrapper_attrs ); ?>>
+<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<?php // Native submit button — hidden whenever PayPal is the selected processor. ?>
 	<div data-wp-bind--hidden="state.isPayPalSelected">
 		<button

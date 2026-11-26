@@ -13,7 +13,7 @@ $placeholder_attrs = get_block_wrapper_attributes(
 );
 ?>
 <img
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-bind--hidden="!context.line_item.image.src"
 	data-wp-bind--src="context.line_item.image.src"
 	data-wp-bind--alt="context.line_item.image.alt"
@@ -24,7 +24,7 @@ $placeholder_attrs = get_block_wrapper_attributes(
 	hidden
 />
 <div
-	<?php echo wp_kses_data( $placeholder_attrs ); ?>
+	<?php echo $placeholder_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-bind--hidden="context.line_item.image.src"
 	aria-hidden="true"
 	hidden

@@ -42,7 +42,15 @@ class LoginLinkMiddleware {
 
 		$user = User::getUserBy( 'email', $link->customer->email );
 		if ( $user ) {
-			$user->login();
+			// Opening the link proves the email; only the signed-in holder of the matching account may claim it.
+			if ( get_current_user_id() !== (int) $user->ID ) {
+				return $next( $request );
+			}
+			// a claim that links resets the password and every other session.
+			$claimed = $user->claimVerifiedCustomer( $link->customer );
+			if ( is_wp_error( $claimed ) ) {
+				error_log( 'SureCart: Could not claim the verified customer for user ' . $user->ID . ' - ' . $claimed->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			}
 			return $next( $request );
 		}
 

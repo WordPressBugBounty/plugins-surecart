@@ -1,12 +1,10 @@
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'role'             => 'list',
-				'aria-describedby' => 'filter-review-label-' . $sc_query_id,
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'role'             => 'list',
+			'aria-describedby' => 'filter-review-label-' . $sc_query_id,
+		]
 	);
 	?>
 	<?php echo wp_kses_data( wp_interactivity_data_wp_context( [ 'ratings' => $rating_tags ] ) ); ?>

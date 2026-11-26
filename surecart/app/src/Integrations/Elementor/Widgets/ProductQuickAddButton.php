@@ -381,7 +381,7 @@ class ProductQuickAddButton extends \Elementor\Widget_Base {
 			$this->add_render_attribute( 'quick-add-button', 'data-wp-on--click', 'actions.open' );
 			$this->add_render_attribute( 'quick-add-button', 'data-wp-on--keydown', 'actions.open' );
 			$this->add_render_attribute( 'quick-add-button', 'data-wp-on--mouseenter', 'actions.prefetch' );
-			$this->add_render_attribute( 'quick-add-button', 'data-wp-interactive', '{ "namespace": "surecart/product-quick-view" }' );
+			$this->add_render_attribute( 'quick-add-button', 'data-wp-interactive', 'surecart/product-quick-view' );
 			$this->add_render_attribute( 'quick-add-button', 'data-wp-class--sc-button__link--busy', 'state.isOpening' );
 		}
 

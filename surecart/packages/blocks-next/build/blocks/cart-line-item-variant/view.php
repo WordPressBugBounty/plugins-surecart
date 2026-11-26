@@ -10,7 +10,7 @@
 		)
 	);
 	?>
-	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	<?php echo get_block_wrapper_attributes(); ?>
 	data-wp-bind--hidden="!state.hasLineItemVariantContent"
 >
 	<div

@@ -55,12 +55,10 @@ while ( $query->have_posts() ) {
 	?>
 <form
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'data-sc-block-id' => 'product-page',
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'data-sc-block-id' => 'product-page',
+		]
 	);
 	?>
 	<?php

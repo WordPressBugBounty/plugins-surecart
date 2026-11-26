@@ -59,6 +59,20 @@ abstract class AbstractProductListBlock {
 	}
 
 	/**
+	 * Read a URL arg that may only be one of a fixed set of values.
+	 *
+	 * @param string $name          The arg name.
+	 * @param array  $allowed       The allowed values.
+	 * @param mixed  $default_value Used when the arg is missing or not allowed.
+	 *
+	 * @return mixed
+	 */
+	protected function getAllowedUrlArg( string $name, array $allowed, $default_value ) {
+		$value = $this->url->getArg( $name );
+		return in_array( $value, $allowed, true ) ? $value : $default_value;
+	}
+
+	/**
 	 * Get the query attribute.
 	 *
 	 * @param string $key The key.

@@ -53,7 +53,25 @@ class ProductPriceChoicesMigrationService {
 	 * @return void
 	 */
 	public function renderPriceAmountScratchAmountTrialAndSetupFee() {
-		$text_color        = $this->attributes['textColor'] ?? '#8a8a8a';
+		$text_color       = $this->attributes['textColor'] ?? '#8a8a8a';
+		$child_attributes = serialize_block_attributes(
+			array(
+				'style'    => array(
+					'color'    => array(
+						'text' => $text_color,
+					),
+					'elements' => array(
+						'link' => array(
+							'color' => array(
+								'text' => $text_color,
+							),
+						),
+					),
+				),
+				'fontSize' => 'small',
+			)
+		);
+
 		$this->block_html .= '<!-- wp:group {"style":{"spacing":{"blockGap":"0px"},"layout":{"selfStretch":"fixed","flexSize":"50%"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"right"}} -->';
 		$this->block_html .= '<div class="wp-block-group">';
 		$this->block_html .= '<!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} -->';
@@ -63,8 +81,8 @@ class ProductPriceChoicesMigrationService {
 		$this->block_html .= '<!-- wp:surecart/price-interval {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"}}} /-->';
 		$this->block_html .= '</div>';
 		$this->block_html .= '<!-- /wp:group -->';
-		$this->block_html .= '<!-- wp:surecart/price-trial {"style":{"color":{"text":"' . $text_color . '"},"elements":{"link":{"color":{"text":"' . $text_color . '"}}}},"fontSize":"small"} /-->';
-		$this->block_html .= '<!-- wp:surecart/price-setup-fee {"style":{"color":{"text":"' . $text_color . '"},"elements":{"link":{"color":{"text":"' . $text_color . '"}}}},"fontSize":"small"} /-->';
+		$this->block_html .= '<!-- wp:surecart/price-trial ' . $child_attributes . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/price-setup-fee ' . $child_attributes . ' /-->';
 		$this->block_html .= '</div>';
 		$this->block_html .= '<!-- /wp:group -->';
 	}
@@ -91,8 +109,8 @@ class ProductPriceChoicesMigrationService {
 			'style'           => $this->attributes['style'] ?? [],
 		);
 
-		$this->block_html .= '<!-- wp:surecart/product-price-chooser ' . wp_json_encode( $choices_attributes ) . ' -->';
-		$this->block_html .= '<!-- wp:surecart/product-price-choice-template ' . wp_json_encode( $template_attributes ) . ' -->';
+		$this->block_html .= '<!-- wp:surecart/product-price-chooser ' . serialize_block_attributes( $choices_attributes ) . ' -->';
+		$this->block_html .= '<!-- wp:surecart/product-price-choice-template ' . serialize_block_attributes( $template_attributes ) . ' -->';
 		$this->renderPriceName();
 		if ( $this->attributes['show_price'] ) {
 			$this->renderPriceAmountScratchAmountTrialAndSetupFee();

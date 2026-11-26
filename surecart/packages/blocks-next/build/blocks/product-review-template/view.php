@@ -1,4 +1,4 @@
-<ul <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> role="list" aria-label="<?php esc_attr_e( 'Customer reviews', 'surecart' ); ?>">
+<ul <?php echo get_block_wrapper_attributes(); ?> role="list" aria-label="<?php esc_attr_e( 'Customer reviews', 'surecart' ); ?>">
 	<?php
 	$review_index  = 0;
 	$total_reviews = count( $reviews ?? [] );

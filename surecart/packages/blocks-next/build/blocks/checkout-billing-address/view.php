@@ -1,5 +1,5 @@
 <div
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-interactive='{ "namespace": "surecart/checkout-form" }'
 	data-wp-bind--hidden="state.billingAddressHidden"
 	data-sc-address-kind="billing"

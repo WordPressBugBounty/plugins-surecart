@@ -417,8 +417,6 @@ class ScriptsService {
 				'plugin_url'           => \SureCart::core()->assets()->getUrl(),
 				'currency'             => \SureCart::account()->currency,
 				'theme'                => \SureCart::theme()->mode(),
-				'entitlements'         => \SureCart::account()->entitlements,
-				'upgrade_url'          => \SureCart::config()->links->purchase,
 				'beta'                 => [
 					'stripe_payment_element' => (bool) get_option( 'sc_stripe_payment_element', true ),
 				],

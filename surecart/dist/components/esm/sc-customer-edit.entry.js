@@ -1,7 +1,8 @@
 import { r as registerInstance, h } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 
 const scCustomerEditCss = ":host{display:block;position:relative}.customer-edit{display:grid;gap:0.75em}";

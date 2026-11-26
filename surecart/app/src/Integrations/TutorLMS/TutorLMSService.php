@@ -417,18 +417,19 @@ class TutorLMSService extends IntegrationService implements IntegrationInterface
 
 		$enroll_id = tutor_utils()->do_enroll( $course_id, 0, $wp_user->ID );
 
-		// TutorLMS sets enrollment to 'pending' for purchasable courses.
-		// Since SureCart has already processed the payment, we mark it as 'completed' directly.
-		if ( $enroll_id ) {
-			wp_update_post(
-				[
-					'ID'          => $enroll_id,
-					'post_status' => 'completed',
-				]
-			);
-
-			// Fire the enrollment complete action for consistency with TutorLMS hooks.
-			do_action( 'tutor_after_enrolled', $course_id, $wp_user->ID, $enroll_id );
+		// Tutor already fired tutor_after_enrolled for completed (free) or existing enrollments.
+		if ( ! $enroll_id || 'completed' === get_post_status( $enroll_id ) ) {
+			return;
 		}
+
+		// Purchasable courses start as pending; SureCart has already taken payment.
+		wp_update_post(
+			[
+				'ID'          => $enroll_id,
+				'post_status' => 'completed',
+			]
+		);
+
+		do_action( 'tutor_after_enrolled', $course_id, $wp_user->ID, $enroll_id );
 	}
 }

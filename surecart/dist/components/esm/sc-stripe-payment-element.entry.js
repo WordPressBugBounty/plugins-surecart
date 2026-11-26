@@ -3,8 +3,8 @@ import { p as pure } from './pure-963214cb.js';
 import { s as state$2 } from './watchers-c7bbc6b2.js';
 import { o as onChange, s as state, u as updateFormState } from './mutations-54fc7af1.js';
 import { o as onChange$1 } from './store-fd165874.js';
-import './watchers-c2958e52.js';
-import { s as state$1, g as getProcessorByType } from './getters-476a5a84.js';
+import './watchers-73611540.js';
+import { s as state$1, g as getProcessorByType } from './getters-a8f4bce7.js';
 import { c as currentFormState } from './getters-3801a0c9.js';
 import { c as createErrorNotice } from './mutations-7458343f.js';
 import { b as getResolvedBillingEmail, t as toStripeAddress, d as getResolvedBillingAddress } from './getters-b147a23d.js';
@@ -16,7 +16,7 @@ import './index-c5a96d53.js';
 import './google-e9085e27.js';
 import './currency-eb33deae.js';
 import './price-39d60d32.js';
-import './util-dfbf863e.js';
+import './util-0b1dee9b.js';
 import './store-ea636731.js';
 import './address-b8e2e4c8.js';
 
@@ -320,7 +320,7 @@ const ScStripePaymentElement = class {
         return await this.confirm((_p = (_o = (_m = (_l = state.checkout) === null || _l === void 0 ? void 0 : _l.payment_intent) === null || _m === void 0 ? void 0 : _m.processor_data) === null || _o === void 0 ? void 0 : _o.stripe) === null || _p === void 0 ? void 0 : _p.type);
     }
     async confirm(type, args = {}) {
-        var _a, _b, _c, _d, _e, _f;
+        var _a, _b, _c, _d, _e, _f, _g, _h;
         const address = toStripeAddress(getResolvedBillingAddress());
         const confirmArgs = {
             elements: state$1.instances.stripeElements,
@@ -354,11 +354,16 @@ const ScStripePaymentElement = class {
                 this.error = response.error.message;
                 throw response.error;
             }
-            else {
-                this.scSetState.emit('PAID');
-                // paid
-                this.scPaid.emit();
+            // QR methods (PayNow, PromptPay…) resolve without an error when the shopper closes the modal unpaid.
+            const intent = (_g = response === null || response === void 0 ? void 0 : response.paymentIntent) !== null && _g !== void 0 ? _g : response === null || response === void 0 ? void 0 : response.setupIntent;
+            // Bank Transfer and ACH microdeposits stay requires_action until paid later; the backend treats them as processing.
+            const pendingOffline = (intent === null || intent === void 0 ? void 0 : intent.status) === 'requires_action' && ['display_bank_transfer_instructions', 'verify_with_microdeposits'].includes((_h = intent === null || intent === void 0 ? void 0 : intent.next_action) === null || _h === void 0 ? void 0 : _h.type);
+            if (!pendingOffline && !['succeeded', 'processing', 'requires_capture'].includes(intent === null || intent === void 0 ? void 0 : intent.status)) {
+                throw { message: wp.i18n.__('Payment not completed. Please try again.', 'surecart') };
             }
+            this.scSetState.emit('PAID');
+            // paid
+            this.scPaid.emit();
         }
         catch (e) {
             console.error(e);
@@ -373,11 +378,11 @@ const ScStripePaymentElement = class {
         }
     }
     render() {
-        return (h("div", { key: '71eb75dbc4789fb58a2c995b136ea3267cc95410', class: "sc-stripe-payment-element", "data-testid": "stripe-payment-element" }, !!this.error && (h("sc-text", { key: '1367b9366c5474e0fc4340cca9b5d304d42fd263', style: {
+        return (h("div", { key: '409e9a9b77c83903e70d84af154d9caa003a857e', class: "sc-stripe-payment-element", "data-testid": "stripe-payment-element" }, !!this.error && (h("sc-text", { key: 'b24d91a6d09dcde5b4d65556140514481f2563c1', style: {
                 'color': 'var(--sc-color-danger-500)',
                 '--font-size': 'var(--sc-font-size-small)',
                 'marginBottom': '0.5em',
-            } }, this.error)), h("div", { key: 'f9fd687ce66dc90ad63967be56ea2e042dde19a5', class: "loader", hidden: this.loaded }, h("div", { key: 'afaf4ad57dac3a12252d42ea14f8b0592630b83f', class: "loader__row" }, h("div", { key: '7801ca5c37d6d342e9700d887a8af9d89eeaba78', style: { width: '50%' } }, h("sc-skeleton", { key: 'bef7ff412628b5af8e74d521391c1db9363c17c6', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: 'aafeae6422be0a70cb2314d84d7e9b5cee277cc1' })), h("div", { key: '624f7c0d6d33732d88574e139fc8be159b963a3a', style: { flex: '1' } }, h("sc-skeleton", { key: '38dabc80697301b27c18dcb61d507bf853e4436e', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '3e2eb79cc78a6000b66e102380fcb17527374191' })), h("div", { key: 'df48e8e2bb68c68377111971c2a4cd643fcd735b', style: { flex: '1' } }, h("sc-skeleton", { key: '4e390c38f046b1209d75b05e9e03a66458010424', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '624837cf2f9588279c741ce750c8f21e55f9adca' }))), h("div", { key: '435300cfb76ad84bd81d7b89ab8cf7628398604c', class: "loader__details" }, h("sc-skeleton", { key: '6da30ad16f9b25bba4f189dd1ebbb52c1c59ae31', style: { height: '1rem' } }), h("sc-skeleton", { key: 'dc01c492dfce33d19507a0083218b22279333ece', style: { height: '1rem', width: '30%' } }))), h("div", { key: 'dc597b17bfdaba207ddc3b8700d284b8501f4461', hidden: !this.loaded, class: "sc-payment-element-container", ref: el => (this.container = el) })));
+            } }, this.error)), h("div", { key: 'fe4f734e69c0e354f1681cb7c75b8e78243e9c62', class: "loader", hidden: this.loaded }, h("div", { key: 'd113ffe42ed54403d5ccac81dc3c8ca9967c86cf', class: "loader__row" }, h("div", { key: 'f99325511fc52488389fada1f78f401576589e33', style: { width: '50%' } }, h("sc-skeleton", { key: '23d44b965677f81e327c1a319f4530456460b277', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '44eb726133fb15bf7f02929d66902474bde07a60' })), h("div", { key: '4795845262af13bcfbf162bd48aa7abf73940124', style: { flex: '1' } }, h("sc-skeleton", { key: 'de4447c0e5499097df6a301f0ea702dc9b147ca9', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '99b34290483f16c7d9da0043846c15270fe5da38' })), h("div", { key: '79e3af124076248e607c831ecaa65e894b4d243e', style: { flex: '1' } }, h("sc-skeleton", { key: '5e49adddfea80e20ecbdbb24559502420c73a06b', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: 'be1a946c5e4ddec3d54644a8a5aaa69c286cdc41' }))), h("div", { key: '2847ca4a7fb17f010da5fa10525a509ad52f9211', class: "loader__details" }, h("sc-skeleton", { key: '5392f1079be1ddb4924cefd4b3635ade525e45ff', style: { height: '1rem' } }), h("sc-skeleton", { key: 'fe98e084e47617aabe7df9c08b896d17ef89c539', style: { height: '1rem', width: '30%' } }))), h("div", { key: 'c88a2d02ba2fa76ab56f96cd97912b4ac17f2fb0', hidden: !this.loaded, class: "sc-payment-element-container", ref: el => (this.container = el) })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

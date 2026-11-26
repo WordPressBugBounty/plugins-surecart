@@ -4,24 +4,25 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const mutations = require('./mutations-4133422f.js');
-const mutations$1 = require('./mutations-cf02b54a.js');
+const mutations$1 = require('./mutations-33889b38.js');
 const store = require('./store-5cd165ea.js');
-const index$2 = require('./index-7e8821a7.js');
-const index$1 = require('./index-a4a4f390.js');
+const index$2 = require('./index-95107149.js');
+const index$1 = require('./index-e6a17a86.js');
 const geoPermission = require('./geo-permission-9ec0deb8.js');
 const getters = require('./getters-ade46b86.js');
 const index$3 = require('./index-f3933112.js');
-require('./watchers-3a87bc45.js');
-const getters$1 = require('./getters-d8754292.js');
+require('./watchers-bb29c0de.js');
+const getters$1 = require('./getters-b6c215d4.js');
 const watchers = require('./watchers-517825ae.js');
 const getters$2 = require('./getters-03f118bc.js');
 const store$1 = require('./store-29627d6b.js');
-require('./fetch-5e8dc1d5.js');
+require('./fetch-6fe76a07.js');
 const index$4 = require('./index-7ced8198.js');
 const index$5 = require('./index-fb76df07.js');
 const mutations$2 = require('./mutations-d5d6ddf1.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 const pure = require('./pure-bd6f0a6e.js');
+const util = require('./util-65825c33.js');
 const formData = require('./form-data-0da9940f.js');
 const removeQueryArgs = require('./remove-query-args-b57e8cd3.js');
 require('./index-c3de642f.js');
@@ -29,7 +30,6 @@ require('./utils-f5ea3c23.js');
 require('./google-8dbad1a6.js');
 require('./currency-b438c76d.js');
 require('./price-9dddd853.js');
-require('./util-a15c420c.js');
 require('./address-7404695f.js');
 
 const ScCheckoutAutofillProvider = class {
@@ -1031,38 +1031,39 @@ const ScOrderConfirmProvider = class {
             this.scSetState.emit('CONFIRMED');
         }
         catch (e) {
+            // A failed confirm must never show success; return the form to a usable state.
             console.error(e);
             mutations$2.createErrorNotice(e);
+            this.scSetState.emit('REJECT');
+            return;
         }
-        finally {
-            this.manualPaymentMethod = ((_b = mutations.state.checkout) === null || _b === void 0 ? void 0 : _b.manual_payment_method) || null;
-            const checkout = mutations.state.checkout;
-            const formId = mutations.state.formId;
-            // If there is an initial upsell redirect to it.
-            if (!!((_c = checkout === null || checkout === void 0 ? void 0 : checkout.current_upsell) === null || _c === void 0 ? void 0 : _c.permalink)) {
-                setTimeout(() => {
-                    var _a;
-                    return window.location.assign(addQueryArgs.addQueryArgs((_a = checkout === null || checkout === void 0 ? void 0 : checkout.current_upsell) === null || _a === void 0 ? void 0 : _a.permalink, {
-                        sc_checkout_id: checkout === null || checkout === void 0 ? void 0 : checkout.id,
-                        sc_form_id: formId,
-                    }));
-                }, 50);
-                mutations$1.clearCheckout();
-                return;
-            }
-            // get success url.
-            const successUrl = ((_d = checkout === null || checkout === void 0 ? void 0 : checkout.metadata) === null || _d === void 0 ? void 0 : _d.success_url) || this.successUrl;
-            if (successUrl) {
-                // set state to redirecting.
-                this.scSetState.emit('REDIRECT');
-                const redirectUrl = addQueryArgs.addQueryArgs(successUrl, { sc_order: checkout === null || checkout === void 0 ? void 0 : checkout.id });
-                setTimeout(() => window.location.assign(redirectUrl), 50);
-            }
-            else {
-                this.showSuccessModal = true;
-            }
+        this.manualPaymentMethod = ((_b = mutations.state.checkout) === null || _b === void 0 ? void 0 : _b.manual_payment_method) || null;
+        const checkout = mutations.state.checkout;
+        const formId = mutations.state.formId;
+        // If there is an initial upsell redirect to it.
+        if (!!((_c = checkout === null || checkout === void 0 ? void 0 : checkout.current_upsell) === null || _c === void 0 ? void 0 : _c.permalink)) {
+            setTimeout(() => {
+                var _a;
+                return window.location.assign(addQueryArgs.addQueryArgs((_a = checkout === null || checkout === void 0 ? void 0 : checkout.current_upsell) === null || _a === void 0 ? void 0 : _a.permalink, {
+                    sc_checkout_id: checkout === null || checkout === void 0 ? void 0 : checkout.id,
+                    sc_form_id: formId,
+                }));
+            }, 50);
             mutations$1.clearCheckout();
+            return;
         }
+        // get success url.
+        const successUrl = ((_d = checkout === null || checkout === void 0 ? void 0 : checkout.metadata) === null || _d === void 0 ? void 0 : _d.success_url) || this.successUrl;
+        if (successUrl) {
+            // set state to redirecting.
+            this.scSetState.emit('REDIRECT');
+            const redirectUrl = addQueryArgs.addQueryArgs(successUrl, { sc_order: checkout === null || checkout === void 0 ? void 0 : checkout.id });
+            setTimeout(() => window.location.assign(redirectUrl), 50);
+        }
+        else {
+            this.showSuccessModal = true;
+        }
+        mutations$1.clearCheckout();
     }
     getSuccessUrl() {
         var _a, _b, _c, _d, _e;
@@ -1079,7 +1080,7 @@ const ScOrderConfirmProvider = class {
     }
     render() {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
-        return (index.h(index.Host, { key: 'd994308466aeee5553b205934d4942f0367c4ca8' }, index.h("slot", { key: 'c3c95b9bea914988eeb4b067e4f48b1b94ba722a' }), index.h("sc-dialog", { key: '28fc222a76aca3e16b8bea444059979b6d2ca39e', open: !!this.showSuccessModal, style: { '--body-spacing': 'var(--sc-spacing-xxx-large)', '--width': '400px' }, noHeader: true, onScRequestClose: e => e.preventDefault() }, index.h("div", { key: 'b668fb5bb4effcfe2ef096915ebdf7ef813351a0', class: "confirm__icon" }, index.h("div", { key: '3c51cd3be9ca89170b6115ffd7a1fcb8f791702d', class: "confirm__icon-container" }, index.h("sc-icon", { key: '6c43b0eceedec6ec315f3d7f3603b9012b6e1d83', name: "check" }))), index.h("sc-dashboard-module", { key: '2979427b1de30dbb2f33c8b863e39f103f09bc8d', heading: ((_b = (_a = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _a === void 0 ? void 0 : _a.success) === null || _b === void 0 ? void 0 : _b.title) || wp.i18n.__('Thanks for your order!', 'surecart'), style: { '--sc-dashboard-module-spacing': 'var(--sc-spacing-x-large)', 'textAlign': 'center' } }, index.h("span", { key: '168bf1c1f41863638ef94698490086962e6b2025', slot: "description" }, ((_d = (_c = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _c === void 0 ? void 0 : _c.success) === null || _d === void 0 ? void 0 : _d.description) || wp.i18n.__('Your payment was successful. A receipt is on its way to your inbox.', 'surecart')), !!((_e = this.manualPaymentMethod) === null || _e === void 0 ? void 0 : _e.name) && !!((_f = this.manualPaymentMethod) === null || _f === void 0 ? void 0 : _f.instructions) && (index.h("sc-alert", { key: '5d09a59ebc2effeda803142a05fc795d215931a8', type: "info", open: true, style: { 'text-align': 'left' } }, index.h("span", { key: 'f990d30cc684cdfa179f6a1b1281348f09cc94d6', slot: "title" }, (_g = this.manualPaymentMethod) === null || _g === void 0 ? void 0 : _g.name), index.h("div", { key: '7c89903831e052fbd427aa9916236b27d2bc9b7a', innerHTML: (_h = this.manualPaymentMethod) === null || _h === void 0 ? void 0 : _h.instructions }))), index.h("sc-button", { key: 'e066dbdc86032bd54c4509ef51ef0ebad54487c8', href: this.getSuccessUrl(), size: "large", type: "primary", ref: el => (this.continueButton = el) }, ((_k = (_j = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _j === void 0 ? void 0 : _j.success) === null || _k === void 0 ? void 0 : _k.button) || wp.i18n.__('Continue', 'surecart'), index.h("sc-icon", { key: '87b506059ba9b7ca2133508de2a4f55dca3087dc', name: "arrow-right", slot: "suffix" }))))));
+        return (index.h(index.Host, { key: 'f1428e0ad2e7c973846e0d6f2f99a90debdeda95' }, index.h("slot", { key: '3fa857f933fad303dadea399ade7b2ac75740380' }), index.h("sc-dialog", { key: '2735a3cba3d571f571645ceccb29f81cc34912c0', open: !!this.showSuccessModal, style: { '--body-spacing': 'var(--sc-spacing-xxx-large)', '--width': '400px' }, noHeader: true, onScRequestClose: e => e.preventDefault() }, index.h("div", { key: 'd4b59cceccfc076546123b554f74dad880107d9b', class: "confirm__icon" }, index.h("div", { key: '55c0990709525d815c11cdc05a858c85f0c0d101', class: "confirm__icon-container" }, index.h("sc-icon", { key: '2735e984113063f337a64d4d6c357b7322c7fb68', name: "check" }))), index.h("sc-dashboard-module", { key: '70ce6ed7e70154fedf7174400598d509d8c76bb6', heading: ((_b = (_a = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _a === void 0 ? void 0 : _a.success) === null || _b === void 0 ? void 0 : _b.title) || wp.i18n.__('Thanks for your order!', 'surecart'), style: { '--sc-dashboard-module-spacing': 'var(--sc-spacing-x-large)', 'textAlign': 'center' } }, index.h("span", { key: '8c33b59cea5b5fb5ac5f858adf9ff202b8d7fa9c', slot: "description" }, ((_d = (_c = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _c === void 0 ? void 0 : _c.success) === null || _d === void 0 ? void 0 : _d.description) || wp.i18n.__('Your payment was successful. A receipt is on its way to your inbox.', 'surecart')), !!((_e = this.manualPaymentMethod) === null || _e === void 0 ? void 0 : _e.name) && !!((_f = this.manualPaymentMethod) === null || _f === void 0 ? void 0 : _f.instructions) && (index.h("sc-alert", { key: '123b5d0ce0ac47a156fc99747fccc72ac066eb7b', type: "info", open: true, style: { 'text-align': 'left' } }, index.h("span", { key: 'd140d32d76ce9aa01f22821f951dffd35b95ccda', slot: "title" }, (_g = this.manualPaymentMethod) === null || _g === void 0 ? void 0 : _g.name), index.h("div", { key: '3451cf67cc37f2a99662cbf0a0d1fb1bf82487b0', innerHTML: (_h = this.manualPaymentMethod) === null || _h === void 0 ? void 0 : _h.instructions }))), index.h("sc-button", { key: 'a67f5d49c0ef7ae5208909b9c00b6e79d0c770ed', href: this.getSuccessUrl(), size: "large", type: "primary", ref: el => (this.continueButton = el) }, ((_k = (_j = store$1.state === null || store$1.state === void 0 ? void 0 : store$1.state.text) === null || _j === void 0 ? void 0 : _j.success) === null || _k === void 0 ? void 0 : _k.button) || wp.i18n.__('Continue', 'surecart'), index.h("sc-icon", { key: 'cf452cae96fb3025d2614b2c6dc63c628ffadb14', name: "arrow-right", slot: "suffix" }))))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {
@@ -1257,7 +1258,8 @@ const ScSessionProvider = class {
     async findOrCreateOrder() {
         var _a;
         // get URL params.
-        const { redirect_status, checkout_id, line_items, coupon, is_surecart_payment_redirect } = addQueryArgs.getQueryArgs(window.location.href);
+        const { redirect_status, line_items, coupon, is_surecart_payment_redirect } = addQueryArgs.getQueryArgs(window.location.href);
+        const checkout_id = util.getIdFromUrl('checkout_id');
         // remove params we don't want.
         window.history.replaceState({}, document.title, removeQueryArgs.removeQueryArgs(window.location.href, 'redirect_status', 'coupon', 'line_items', 'confirm_checkout_id', 'checkout_id', 'no_cart', 'is_surecart_payment_redirect'));
         // handle abandoned checkout.
@@ -1603,7 +1605,7 @@ const ScSessionProvider = class {
     getSessionId() {
         var _a, _b;
         // check url first.
-        const checkoutId = removeQueryArgs.getQueryArg(window.location.href, 'checkout_id');
+        const checkoutId = util.getIdFromUrl('checkout_id');
         if (!!checkoutId) {
             return checkoutId;
         }
@@ -1674,7 +1676,7 @@ const ScSessionProvider = class {
         }
     }
     render() {
-        return (index.h("sc-line-items-provider", { key: 'a28483004483f7d565086bc300bc764d96b53d75', order: mutations.state === null || mutations.state === void 0 ? void 0 : mutations.state.checkout, onScUpdateLineItems: e => this.loadUpdate({ line_items: e.detail }) }, index.h("slot", { key: '53725d7fb43b7ffb3d55bb5471534ff6cabbde02' })));
+        return (index.h("sc-line-items-provider", { key: '5fb9dd49f2f049640f2b6c72ea1bed57301f887e', order: mutations.state === null || mutations.state === void 0 ? void 0 : mutations.state.checkout, onScUpdateLineItems: e => this.loadUpdate({ line_items: e.detail }) }, index.h("slot", { key: 'a3d1eb026d0b84ebe504e50a147e93ef83b6d656' })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

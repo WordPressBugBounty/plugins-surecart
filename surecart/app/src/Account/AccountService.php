@@ -301,7 +301,7 @@ class AccountService {
 		$tracking_enabled = $this->affiliation_protocol->wordpress_plugin_tracking_enabled ?? false;
 		$script_defined   = defined( 'SURECART_ENABLE_AFFILIATE_SCRIPT' ) && ! empty( SURECART_ENABLE_AFFILIATE_SCRIPT );
 
-		return ( $tracking_enabled || $script_defined ) && ! empty( $this->entitlements->affiliates );
+		return $tracking_enabled || $script_defined;
 	}
 
 	/**

@@ -1,7 +1,7 @@
 <a
 	href="<?php echo esc_url( $saved_url ); ?>"
 	data-wp-interactive='{ "namespace": "surecart/saved-items" }'
-	<?php echo wp_kses_data( get_block_wrapper_attributes( [ 'class' => 'menu-link' ] ) ); ?>
+	<?php echo get_block_wrapper_attributes( [ 'class' => 'menu-link' ] ); ?>
 	aria-label="<?php esc_attr_e( 'Saved items', 'surecart' ); ?>"
 	data-wp-bind--aria-label="state.linkLabel"
 >

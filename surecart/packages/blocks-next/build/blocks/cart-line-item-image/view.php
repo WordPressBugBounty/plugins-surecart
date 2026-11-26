@@ -1,11 +1,9 @@
 <figure class="sc-cart-line-item-image-wrap" data-wp-bind--hidden="!context.line_item.image.src">
 	<img
-		<?php echo wp_kses_data(
-			get_block_wrapper_attributes(
-				array(
-					'class' => $class,
-					'style' => $style,
-				)
+		<?php echo get_block_wrapper_attributes(
+			array(
+				'class' => $class,
+				'style' => $style,
 			)
 		); ?>
 		data-wp-bind--alt="context.line_item.image.alt"

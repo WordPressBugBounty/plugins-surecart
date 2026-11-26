@@ -161,11 +161,9 @@ class Block extends \SureCartBlocks\Blocks\BuyButton\Block {
 
 				<div
 					<?php
-						echo wp_kses_data(
-							get_block_wrapper_attributes(
-								array(
-									'class' => 'wp-block-button',
-								)
+						echo get_block_wrapper_attributes(
+							array(
+								'class' => 'wp-block-button',
 							)
 						);
 					?>

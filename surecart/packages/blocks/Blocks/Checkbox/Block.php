@@ -22,7 +22,7 @@ class Block extends BaseBlock {
 		ob_start();
 		?>
 		<sc-checkbox
-			<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+			<?php echo get_block_wrapper_attributes(); ?>
 			name="<?php echo esc_attr( $attributes['name'] ?? '' ); ?>"
 			value="<?php echo esc_attr( $attributes['value'] ?? '' ); ?>"
 			<?php echo ! empty( $attributes['checked'] ) ? 'checked' : ''; ?>

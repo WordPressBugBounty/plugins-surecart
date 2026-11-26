@@ -264,7 +264,7 @@ class ShortcodesService {
 		}
 
 		return wp_interactivity_process_directives(
-			do_blocks( '<!-- wp:' . $block_name . ' ' . wp_json_encode( $shortcode_attrs, JSON_FORCE_OBJECT ) . ' -->' . do_shortcode( $content ) . '<!-- /wp:' . $block_name . ' -->' )
+			do_blocks( '<!-- wp:' . $block_name . ' ' . serialize_block_attributes( (object) $shortcode_attrs ) . ' -->' . do_shortcode( $content ) . '<!-- /wp:' . $block_name . ' -->' )
 		);
 	}
 

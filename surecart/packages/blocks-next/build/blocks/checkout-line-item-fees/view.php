@@ -7,7 +7,7 @@ $wrapper_attrs = get_block_wrapper_attributes( array( 'class' => 'sc-product-lin
 	data-wp-each--line_item_fee="context.line_item.fees.data"
 	data-wp-each-key="context.line_item_fee.id"
 >
-	<div <?php echo wp_kses_data( $wrapper_attrs ); ?>>
+	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 		<span data-wp-text="context.line_item_fee.display_amount"></span>
 		<span data-wp-text="context.line_item_fee.description"></span>
 	</div>

@@ -1,18 +1,16 @@
 <a
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'class'                  => 'has-arrow-type-' . $pagination_arrow,
-					'href'                   => esc_url( $page_link ),
-					'role'                   => 'link',
-					'aria-disabled'          => empty( $page_link ) ? 'true' : null,
-					'aria-label'             => ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Previous Page', 'surecart' ),
-					'data-wp-on--click'      => 'surecart/product-list::actions.navigate',
-					'data-wp-on--mouseenter' => 'surecart/product-list::actions.prefetch',
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'class'                  => 'has-arrow-type-' . $pagination_arrow,
+				'href'                   => esc_url( $page_link ),
+				'role'                   => 'link',
+				'aria-disabled'          => empty( $page_link ) ? 'true' : null,
+				'aria-label'             => ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Previous Page', 'surecart' ),
+				'data-wp-on--click'      => 'surecart/product-list::actions.navigate',
+				'data-wp-on--mouseenter' => 'surecart/product-list::actions.prefetch',
+			]
 		)
 	);
 	?>

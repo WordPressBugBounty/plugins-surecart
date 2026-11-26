@@ -1,6 +1,6 @@
 <?php $label = $attributes['label'] ?? __( 'Remove', 'surecart' ); ?>
 <div
-	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	<?php echo get_block_wrapper_attributes(); ?>
 	data-wp-bind--aria-label="surecart/checkout::state.removeItemAriaLabel"
 	data-wp-on--click="surecart/checkout::actions.removeLineItem"
 	data-wp-on--keydown="surecart/checkout::actions.removeLineItem"

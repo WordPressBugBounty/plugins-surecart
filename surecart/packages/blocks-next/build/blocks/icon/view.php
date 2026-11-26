@@ -1,14 +1,12 @@
 <<?php echo esc_html( $html_tag ); ?>
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'href'   => esc_url( $link_url ),
-					'target' => esc_attr( $link_target ),
-					'rel'    => esc_attr( trim( $link_rel . ( $nofollow ? ' nofollow' : '' ) ) ),
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'href'   => esc_url( $link_url ),
+				'target' => esc_attr( $link_target ),
+				'rel'    => esc_attr( trim( $link_rel . ( $nofollow ? ' nofollow' : '' ) ) ),
+			]
 		)
 	);
 	?>

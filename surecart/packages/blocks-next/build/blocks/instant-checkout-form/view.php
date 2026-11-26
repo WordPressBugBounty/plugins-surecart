@@ -18,7 +18,7 @@ $success_title_id = wp_unique_id( 'sc-instant-checkout-success-title-' );
 // `---id` (three hyphens): WP 7.1 drops `--id` unique IDs; WP 6.8 reads `---id` as an ignored suffix.
 ?>
 <form
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-interactive='{ "namespace": "surecart/checkout-form" }'
 	<?php echo wp_kses_data( $context_payload ); ?>
 	data-wp-init="callbacks.init"

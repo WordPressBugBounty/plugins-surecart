@@ -1,4 +1,4 @@
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> aria-label="<?php echo esc_attr( $badge_label ); ?>">
+<div <?php echo get_block_wrapper_attributes(); ?> aria-label="<?php echo esc_attr( $badge_label ); ?>">
 	<?php if ( ! empty( $show_label ) ) : ?>
 		<span aria-hidden="true"><?php echo esc_html( $badge_label ); ?></span>
 	<?php endif; ?>

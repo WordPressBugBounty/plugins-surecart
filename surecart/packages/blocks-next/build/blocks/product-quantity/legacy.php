@@ -1,4 +1,4 @@
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>>
+<div <?php echo get_block_wrapper_attributes(); ?>>
 	<?php if ( empty( $attributes['hidden_label'] ) ) : ?>
 		<label for="sc-quantity" class="sc-form-label">
 			<?php echo wp_kses_post( ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Quantity', 'surecart' ) ); ?>

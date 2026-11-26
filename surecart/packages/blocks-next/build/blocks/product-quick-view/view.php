@@ -5,15 +5,13 @@ use SureCart\Models\Blocks\ProductPageBlock;
 
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'data-wp-interactive'            => '{ "namespace": "surecart/product-quick-view" }',
-				'data-wp-router-region'          => 'product-quick-view',
-				'data-wp-class--sc-modal-active' => 'state.open',
-				'data-wp-watch--open'            => 'callbacks.handleOpenChange',
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'data-wp-interactive'            => 'surecart/product-quick-view',
+			'data-wp-router-region'          => 'product-quick-view',
+			'data-wp-class--sc-modal-active' => 'state.open',
+			'data-wp-watch'                  => 'callbacks.handleOpenChange',
+		]
 	);
 	?>
 	>

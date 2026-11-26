@@ -59,7 +59,7 @@ $icon_razorpay    = SureCart::svg()->get( 'razorpay', array( 'class' => 'sc-paym
 $icon_upi         = SureCart::svg()->get( 'upi', array( 'class' => 'sc-payment-toggle__icon' ) );
 ?>
 <div
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-bind--hidden="!state.paymentMethodRequired"
 >
 	<div

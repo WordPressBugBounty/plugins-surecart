@@ -77,7 +77,7 @@ export declare class ScSessionProvider {
         quantity: number;
         variant: string;
     }[];
-    getSessionId(): import("@wordpress/url/build-types/get-query-arg").QueryArgParsed;
+    getSessionId(): string;
     fetchCheckout(id: any, { query, data }?: {
         query?: {};
         data?: {};

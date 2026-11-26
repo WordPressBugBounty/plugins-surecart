@@ -14,7 +14,7 @@ $logout_link = wp_logout_url( home_url( '/' . $wp->request ) );
 
 $wrapper_attrs = get_block_wrapper_attributes( [ 'class' => 'sc-buy-customer-dropdown' ] );
 ?>
-<div <?php echo wp_kses_data( $wrapper_attrs ); ?>>
+<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<details>
 		<summary aria-label="<?php esc_attr_e( 'Account menu', 'surecart' ); ?>">
 			<span class="sc-buy-customer-dropdown__avatar">

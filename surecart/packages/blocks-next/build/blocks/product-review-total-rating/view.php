@@ -7,15 +7,13 @@
 		$aria_label_text = sprintf( _n( '%s review. View all reviews', '%s reviews. View all reviews', $count, 'surecart' ), $number );
 	}
 
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'class'      => trim( ( $link_to_reviews ? 'sc-review-link' : '' ) . ' ' . $has_multiple_reviews ),
-					'href'       => $link_to_reviews ? sc_get_product_review_link() : null,
-					'aria-label' => $aria_label_text,
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'class'      => trim( ( $link_to_reviews ? 'sc-review-link' : '' ) . ' ' . $has_multiple_reviews ),
+				'href'       => $link_to_reviews ? sc_get_product_review_link() : null,
+				'aria-label' => $aria_label_text,
+			]
 		)
 	);
 	?>

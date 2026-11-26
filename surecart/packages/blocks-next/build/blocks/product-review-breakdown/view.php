@@ -1,4 +1,4 @@
-<div <?php echo wp_kses_data( get_block_wrapper_attributes( [ 'style' => $style ] ) ); ?> role="list" aria-label="<?php esc_attr_e( 'Review breakdown by star rating', 'surecart' ); ?>">
+<div <?php echo get_block_wrapper_attributes( [ 'style' => $style ] ); ?> role="list" aria-label="<?php esc_attr_e( 'Review breakdown by star rating', 'surecart' ); ?>">
 	<div class="sc-star-bars sc-star-bars__columns-<?php echo esc_attr( $columns ); ?>">
 		<?php for ( $star = 5; $star >= 1; $star-- ) : ?>
 			<?php

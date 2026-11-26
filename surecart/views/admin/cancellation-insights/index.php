@@ -2,17 +2,8 @@
 	<?php
 		\SureCart::render( 'layouts/partials/admin-index-styles' );
 	?>
-	<?php
-	if ( ! $enabled ) :
-		\SureCart::render(
-			'admin/cancellation-insights/cta-banner',
-		);
-		endif;
-	?>
 
-	<?php if ( $enabled ) : ?>
-		<div id="app"></div>
-	<?php endif; ?>
+	<div id="app"></div>
 
 	<?php
 		\SureCart::render(

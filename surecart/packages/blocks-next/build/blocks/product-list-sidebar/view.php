@@ -1,10 +1,8 @@
 <?php $label = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Filters', 'surecart' ); ?>
 <div
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => 'sc-sidebar-desktop',
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'class' => 'sc-sidebar-desktop',
 		)
 	); ?>
 	aria-label="<?php echo esc_attr( $label ); ?>"
@@ -27,11 +25,9 @@
 >
 	<div
 		<?php
-		echo wp_kses_data(
-			get_block_wrapper_attributes(
-				array(
-					'class' => 'sc-drawer__wrapper',
-				)
+		echo get_block_wrapper_attributes(
+			array(
+				'class' => 'sc-drawer__wrapper',
 			)
 		);
 		?>

@@ -254,6 +254,13 @@ class VerificationCodeController extends RestController {
 			return $logged_in;
 		}
 
+		// The code was sent to this user's email, so a store account under it is theirs to claim.
+		// A claim that links resets the password and every other session. A failed claim must not fail the login.
+		$claimed = $user->claimVerifiedCustomer();
+		if ( is_wp_error( $claimed ) ) {
+			error_log( 'SureCart: Could not claim the verified customer for user ' . $user->ID . ' - ' . $claimed->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
+
 		$verify->name         = $user->display_name ?? $user->user_login;
 		$verify->avatar_url   = get_avatar_url( $user->user_email, [ 'size' => 48 ] );
 		$verify->nonce        = ( wp_installing() && ! is_multisite() ) ? '' : wp_create_nonce( 'wp_rest' );

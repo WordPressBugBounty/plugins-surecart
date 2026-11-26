@@ -64,81 +64,6 @@ class User implements ArrayAccess, JsonSerializable {
 	}
 
 	/**
-	 * Sync the customer ids.
-	 *
-	 * @return array Array of synced items.
-	 */
-	protected function syncCustomerIds() {
-		// syncing disabled.
-		if ( ! $this->shouldSyncCustomer() ) {
-			return false;
-		}
-
-		// get all customers by email address (live and test).
-		$customers = Customer::where(
-			[
-				'email' => strtolower( $this->user->user_email ),
-			]
-		)->get();
-
-		if ( is_wp_error( $customers ) ) {
-			return $customers;
-		}
-
-		// we have customers.
-		$live_customer = current(
-			array_filter(
-				$customers,
-				function ( $customer ) {
-					return $customer->live_mode;
-				}
-			)
-		);
-
-		$test_customer = current(
-			array_filter(
-				$customers,
-				function ( $customer ) {
-					return ! $customer->live_mode;
-				}
-			)
-		);
-
-		if ( empty( $live_customer->id ) ) {
-			$live_customer = Customer::create(
-				[
-					'name'      => $this->user->display_name,
-					'email'     => strtolower( $this->user->user_email ),
-					'live_mode' => true,
-				],
-				false // don't create a user.
-			);
-		}
-		if ( empty( $test_customer->id ) ) {
-			$test_customer = Customer::create(
-				[
-					'name'      => $this->user->display_name,
-					'email'     => strtolower( $this->user->user_email ),
-					'live_mode' => false,
-				],
-				false // don't create a user.
-			);
-		}
-
-		if ( ! empty( $live_customer->id ) ) {
-			$this->setCustomerId( $live_customer->id, 'live' );
-		}
-		if ( ! empty( $test_customer->id ) ) {
-			$this->setCustomerId( $test_customer->id, 'test' );
-		}
-
-		return [
-			'live' => $this->customerId( 'live' ),
-			'test' => $this->customerId( 'test' ),
-		];
-	}
-
-	/**
 	 * List the users customer ids.
 	 *
 	 * @return array
@@ -235,33 +160,27 @@ class User implements ArrayAccess, JsonSerializable {
 	}
 
 	/**
-	 * Find an existing live customer by email and link it to this user.
+	 * Find an existing live customer by this user's email.
 	 *
-	 * @return string|null|WP_Error Customer ID if found and linked, null if not found, WP_Error on failure.
+	 * A read-only lookup — it never links the customer. Matching on an unverified
+	 * email and adopting the customer is an account-takeover vector, so callers
+	 * must treat a match as "needs verification", not "this is you".
+	 *
+	 * @return \SureCart\Models\Customer|null|WP_Error Customer if found, null if none, WP_Error on failure.
 	 */
-	protected function findAndLinkLiveCustomerByEmail() {
-		$email = strtolower( $this->user->user_email );
-
-		// Try to find an existing customer by email.
+	protected function findLiveCustomerByEmail() {
 		$existing_customer = Customer::where(
 			[
-				'email'     => $email,
+				'email'     => strtolower( $this->user->user_email ),
 				'live_mode' => true,
 			]
 		)->first();
 
-		// No customer found or error occurred.
-		if ( is_wp_error( $existing_customer ) || empty( $existing_customer->id ) ) {
-			return null;
+		if ( is_wp_error( $existing_customer ) ) {
+			return $existing_customer;
 		}
 
-		// Link the existing customer to this user.
-		$linked = $this->setCustomerId( $existing_customer->id, 'live' );
-		if ( is_wp_error( $linked ) ) {
-			return $linked;
-		}
-
-		return $existing_customer->id;
+		return empty( $existing_customer->id ) ? null : $existing_customer;
 	}
 
 	/**
@@ -304,9 +223,10 @@ class User implements ArrayAccess, JsonSerializable {
 	/**
 	 * Get or create the live customer id for this user.
 	 *
-	 * This method first checks for an existing linked customer ID,
-	 * then tries to find and link an existing customer by email,
-	 * and finally creates a new customer if none is found.
+	 * Returns an already-linked customer id. Otherwise it refuses to adopt an
+	 * existing customer that merely shares this user's (unverified) email — that
+	 * is an account-takeover vector — and only creates a new customer when none
+	 * exists for the email.
 	 *
 	 * @return string|null|WP_Error Customer ID on success, WP_Error on failure.
 	 */
@@ -317,17 +237,98 @@ class User implements ArrayAccess, JsonSerializable {
 			return $customer_id;
 		}
 
-		// Try to find and link existing customer by email.
-		$found_customer_id = $this->findAndLinkLiveCustomerByEmail();
-		if ( is_wp_error( $found_customer_id ) ) {
-			return $found_customer_id;
+		// Look up an existing live customer by email, but never adopt it.
+		$existing_customer = $this->findLiveCustomerByEmail();
+		if ( is_wp_error( $existing_customer ) ) {
+			return $existing_customer;
 		}
-		if ( ! empty( $found_customer_id ) ) {
-			return $found_customer_id;
+
+		// A customer already owns this email — require verification instead of linking.
+		if ( ! empty( $existing_customer->id ) ) {
+			return new \WP_Error(
+				'sc_email_requires_verification',
+				__( 'This email already has a store account. Sign out, then sign in with an email code or the customer dashboard login link to access it.', 'surecart' ),
+				[ 'status' => 403 ]
+			);
 		}
 
 		// No existing customer found, create a new one.
 		return $this->createAndLinkLiveCustomer();
+	}
+
+	/**
+	 * Link the existing live customer that owns this user's email.
+	 *
+	 * Only call after SureCart itself has proven the user controls the inbox
+	 * (e.g. a verified email code). A WordPress user_email alone never proves
+	 * ownership — it can be changed without confirmation.
+	 *
+	 * @return $this|false|WP_Error This on link, false when there is nothing to link, WP_Error on failure.
+	 */
+	protected function linkVerifiedCustomerByEmail() {
+		if ( empty( $this->user->ID ) || $this->customerId( 'live' ) ) {
+			return false;
+		}
+
+		$customer = $this->findLiveCustomerByEmail();
+		if ( is_wp_error( $customer ) ) {
+			return $customer;
+		}
+		if ( empty( $customer->id ) ) {
+			return false;
+		}
+
+		// no force: a customer already held by another user stays theirs.
+		return $this->setCustomerId( $customer->id, 'live' );
+	}
+
+	/**
+	 * Claim a verified customer for this user, locking out anyone else who holds the account.
+	 *
+	 * A user_email can be set without confirmation, so the account a claim lands in may have
+	 * been prepared by someone else. When a link is made the claim acts as a password reset:
+	 * new random password, application passwords deleted, every session destroyed, the
+	 * claiming visitor signed back in. Nothing changes when no link is made.
+	 *
+	 * Only call after SureCart itself has proven the visitor controls the inbox.
+	 *
+	 * @param \SureCart\Models\Customer|null $customer Verified customer to claim. Defaults to the live customer owning this user's email.
+	 *
+	 * @return $this|false|WP_Error This on claim, false when there is nothing to claim, WP_Error on failure.
+	 */
+	protected function claimVerifiedCustomer( $customer = null ) {
+		if ( empty( $this->user->ID ) ) {
+			return false;
+		}
+
+		if ( null === $customer ) {
+			$linked = $this->linkVerifiedCustomerByEmail();
+		} else {
+			$mode   = empty( $customer->live_mode ) ? 'test' : 'live';
+			$linked = ( empty( $customer->id ) || $this->customerId( $mode ) ) ? false : $this->setCustomerId( $customer->id, $mode );
+		}
+
+		if ( ! $linked || is_wp_error( $linked ) ) {
+			return $linked;
+		}
+
+		wp_set_password( wp_generate_password( 32, true, true ), $this->user->ID );
+
+		// a pre-made application password could otherwise set a new password over REST.
+		if ( class_exists( \WP_Application_Passwords::class ) ) {
+			\WP_Application_Passwords::delete_all_application_passwords( $this->user->ID );
+		}
+
+		// reload so login() doesn't re-cache the old password hash.
+		$this->user = get_user_by( 'id', $this->user->ID );
+
+		// destroys every session, then issues the visitor a cookie for the new password.
+		$logged_in = $this->login();
+		if ( is_wp_error( $logged_in ) ) {
+			return $logged_in;
+		}
+
+		return $this;
 	}
 
 	/**

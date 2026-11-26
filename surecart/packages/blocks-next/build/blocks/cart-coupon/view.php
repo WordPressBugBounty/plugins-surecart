@@ -1,10 +1,8 @@
 <?php $text = ! empty( $attributes['text'] ) ? $attributes['text'] : __( 'Add Coupon Code', 'surecart' ); ?>
 <div
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'style' => $style,
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'style' => $style,
 		)
 	); ?>
 	<?php

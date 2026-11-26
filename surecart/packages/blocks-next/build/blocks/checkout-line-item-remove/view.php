@@ -19,7 +19,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 ?>
 <button
 	type="button"
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-on--click="actions.removeLineItem"
 	data-wp-bind--hidden="!state.lineItemIsRemovable"
 	aria-label="<?php echo esc_attr( $label ); ?>"

@@ -3,7 +3,7 @@ $has_label     = isset( $attributes['label'] ) ? '' !== $attributes['label'] : t
 $label_text    = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Note', 'surecart' );
 $context_label = isset( $attributes['label'] ) ? $attributes['label'] : __( 'Note', 'surecart' );
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+<div <?php echo get_block_wrapper_attributes(); ?>
 	<?php
 	echo wp_kses_data(
 		wp_interactivity_data_wp_context(

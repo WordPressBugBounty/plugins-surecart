@@ -311,7 +311,6 @@ abstract class AdminModelEditController {
 		}
 
 		// pass app url.
-		$this->data['upgrade_url']           = \SureCart::config()->links->purchase;
 		$this->data['surecart_app_url']      = defined( 'SURECART_APP_URL' ) ? SURECART_APP_URL : '';
 		$this->data['account_id']            = \SureCart::account()->id ?? '';
 		$this->data['account_slug']          = \SureCart::account()->slug ?? '';
@@ -361,9 +360,7 @@ abstract class AdminModelEditController {
 			$this->data['google_map_api_key'] = \SureCart::googleMaps()->getApiKey();
 		}
 
-		// pass entitlements to page.
-		$this->data['entitlements'] = \SureCart::account()->entitlements;
-		$this->data['get_locale']   = str_replace( '_', '-', determine_locale() );
+		$this->data['get_locale'] = str_replace( '_', '-', determine_locale() );
 
 		// pass wp user roles to page.
 		$this->data['wp_user_roles'] = get_editable_roles();

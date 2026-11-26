@@ -1,6 +1,6 @@
 import { r as registerInstance, h } from './index-25e5af33.js';
 import { u as updateFormState, s as state } from './mutations-54fc7af1.js';
-import { t as toggleSwap } from './index-5658daa7.js';
+import { t as toggleSwap } from './index-51f673c2.js';
 import { c as createErrorNotice } from './mutations-7458343f.js';
 import './index-18f5a1bc.js';
 import './utils-2fd36c2c.js';
@@ -11,8 +11,9 @@ import './google-e9085e27.js';
 import './currency-eb33deae.js';
 import './store-fd165874.js';
 import './price-39d60d32.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import './index-824c562b.js';
+import './util-0b1dee9b.js';
 
 const scSwapCss = ".swap{display:flex;align-items:baseline;justify-content:space-between}.swap__price{color:var(--sc-swap-price-color, var(--sc-input-label-color));line-height:var(--sc-line-height-dense);font-size:var(--sc-font-size-small);white-space:nowrap}";
 const ScSwapStyle0 = scSwapCss;

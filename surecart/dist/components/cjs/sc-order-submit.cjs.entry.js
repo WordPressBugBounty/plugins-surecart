@@ -4,7 +4,7 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const getters$2 = require('./getters-03f118bc.js');
-const getters = require('./getters-d8754292.js');
+const getters = require('./getters-b6c215d4.js');
 const watchers = require('./watchers-517825ae.js');
 const mutations = require('./mutations-4133422f.js');
 const consumer = require('./consumer-b58230e6.js');
@@ -14,7 +14,7 @@ require('./index-c3de642f.js');
 require('./utils-f5ea3c23.js');
 require('./address-7404695f.js');
 require('./add-query-args-49dcb630.js');
-require('./util-a15c420c.js');
+require('./util-65825c33.js');
 require('./remove-query-args-b57e8cd3.js');
 require('./index-fb76df07.js');
 require('./google-8dbad1a6.js');

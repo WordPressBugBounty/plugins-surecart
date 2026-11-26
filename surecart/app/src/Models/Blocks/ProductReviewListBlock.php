@@ -58,13 +58,8 @@ class ProductReviewListBlock extends AbstractProductListBlock {
 			?? $query['perPage']
 			?? 15;
 
-		// order.
-		$url_order = $this->url->getArg( 'order' );
-		$order     = ! empty( $url_order ) ? sanitize_text_field( $url_order ) : ( $query['order'] ?? 'desc' );
-
-		// orderby.
-		$url_orderby = $this->url->getArg( 'orderby' );
-		$orderby     = ! empty( $url_orderby ) ? sanitize_text_field( $url_orderby ) : ( $query['orderBy'] ?? 'date' );
+		$order   = $this->getAllowedUrlArg( 'order', [ 'asc', 'desc' ], $query['order'] ?? 'desc' );
+		$orderby = $this->getAllowedUrlArg( 'orderby', [ 'stars', 'created_at', 'updated_at' ], $query['orderBy'] ?? 'date' );
 
 		// page.
 		$page = $this->url->getCurrentPage();

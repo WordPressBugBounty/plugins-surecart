@@ -4,13 +4,13 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const price = require('./price-9dddd853.js');
-const watchers = require('./watchers-24b78a31.js');
+const watchers = require('./watchers-da19c3b5.js');
 require('./currency-b438c76d.js');
 require('./index-c3de642f.js');
 require('./google-15c85d5e.js');
 require('./google-8dbad1a6.js');
 require('./utils-f5ea3c23.js');
-require('./util-a15c420c.js');
+require('./util-65825c33.js');
 require('./index-fb76df07.js');
 
 const scProductPriceChoicesCss = ":host{display:block;text-align:left;position:relative;z-index:1}";

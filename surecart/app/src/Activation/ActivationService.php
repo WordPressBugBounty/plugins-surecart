@@ -84,6 +84,11 @@ class ActivationService {
 		// Add the encryption key to the wp-config.php file.
 		$this->salt->write();
 
+		// No migration version means a fresh install; existing stores keep the classic instant checkout.
+		if ( false === get_option( 'surecart_migration_version' ) ) {
+			add_option( 'surecart_customizable_instant_checkout_enabled', 1 );
+		}
+
 		// Always set; where to send the user is decided on the next admin request, once the token state is known.
 		set_transient( self::REDIRECT_TRANSIENT, 1, 30 );
 
@@ -317,6 +322,7 @@ class ActivationService {
 		delete_option( 'sc_previous_account' );
 		delete_option( 'sc_uninstall' );
 		delete_option( 'surecart_order_bump_design' );
+		delete_option( 'surecart_customizable_instant_checkout_enabled' );
 		delete_option( NpsSurveyNotice::LAST_SUBMITTED_OPTION );
 		delete_option( NpsSurveyNotice::NPS_SURVEY_ID );
 		delete_option( 'surecart_mcp_abilities_enabled' );

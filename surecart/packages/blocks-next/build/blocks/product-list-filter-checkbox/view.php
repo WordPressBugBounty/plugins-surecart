@@ -1,13 +1,11 @@
 <a
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'aria-label'      => esc_html( $checkbox->label ),
-				'aria-checked'    => $checkbox->checked ? 'true' : 'false',
-				'aria-labelledby' => $checkbox->label,
-				'class'           => 'sc-form-check',
-			]
-		)
+	<?php echo get_block_wrapper_attributes(
+		[
+			'aria-label'      => esc_html( $checkbox->label ),
+			'aria-checked'    => $checkbox->checked ? 'true' : 'false',
+			'aria-labelledby' => $checkbox->label,
+			'class'           => 'sc-form-check',
+		]
 	); ?>
 	href="<?php echo esc_url( $checkbox->href ); ?>"
 	rel="nofollow"

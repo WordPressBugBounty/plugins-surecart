@@ -20,7 +20,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	array( 'class' => 'sc-form-group sc-checkout-field sc-checkout-field--name is-size-' . esc_attr( $size ) )
 );
 ?>
-<div <?php echo wp_kses_data( $wrapper_attrs ); ?>>
+<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<label for="sc-checkout-name" class="sc-form-label<?php echo $show_label ? '' : ' sc-screen-reader-text'; ?>">
 		<?php echo esc_html( $label ); ?>
 		<?php if ( $required ) : ?>

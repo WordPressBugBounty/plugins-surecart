@@ -1,4 +1,4 @@
-<a <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> data-wp-bind--href="state.lineItemPermalink">
+<a <?php echo get_block_wrapper_attributes(); ?> data-wp-bind--href="state.lineItemPermalink">
 	<span data-wp-text="context.line_item.price.product.name"></span>
 	<span
 		class="sc-cart-line-item-title__count"

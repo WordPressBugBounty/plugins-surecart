@@ -13,56 +13,34 @@ class AbandonedCheckoutViewController extends AdminController {
 	use RendersEnhancedAdminView;
 
 	/**
-	 * Whether abandoned checkouts are enabled for this account.
-	 *
-	 * @return bool
-	 */
-	protected function isEntitled(): bool {
-		return (bool) ( \SureCart::account()->entitlements->abandoned_checkouts ?? false );
-	}
-
-	/**
 	 * Render the legacy WP_List_Table view for abandoned checkouts.
 	 */
 	protected function renderWpListView() {
-		$header = array(
-			'breadcrumbs' => [
-				'orders' => [
-					'title' => __( 'Abandoned Checkouts', 'surecart' ),
+		$this->withHeader(
+			array(
+				'breadcrumbs'         => [
+					'orders' => [
+						'title' => __( 'Abandoned Checkouts', 'surecart' ),
+					],
 				],
-			],
-			'report_url'  => $this->reportUrl(),
+				'report_url'          => $this->reportUrl(),
+				'enhanced_view_promo' => $this->currentAdminPageUrl(),
+			)
 		);
-
-		// Only offer the modern-view toggle when entitled — otherwise the page
-		// can never render the DataViews list, so the toggle would mislead.
-		if ( $this->isEntitled() ) {
-			$header['enhanced_view_promo'] = $this->currentAdminPageUrl();
-		}
-
-		$this->withHeader( $header );
 
 		$table = new AbandonedCheckoutListTable();
 		$table->prepare_items();
 		return \SureCart::view( 'admin/abandoned-orders/index' )->with(
 			[
-				'table'   => $table,
-				'enabled' => $this->isEntitled(),
+				'table' => $table,
 			]
 		);
 	}
 
 	/**
 	 * Render the DataViews SPA view for abandoned checkouts.
-	 *
-	 * When the account isn't entitled there's no data to show, so fall back to
-	 * the classic view which renders the upgrade CTA banner.
 	 */
 	protected function renderSpaView() {
-		if ( ! $this->isEntitled() ) {
-			return $this->renderWpListView();
-		}
-
 		$this->enqueueSpaScripts( AbandonedCheckoutScriptsController::class );
 		return $this->renderSpaShell( 'admin/abandoned-orders/spa', 'orders' );
 	}

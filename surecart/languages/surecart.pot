@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SureCart 4.13.2\n"
+"Project-Id-Version: SureCart 4.14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T14:21:41+00:00\n"
+"POT-Creation-Date: 2026-11-26T06:04:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 
@@ -55,8 +55,8 @@ msgstr ""
 #: components/subscriptions/Cancel.js:86
 #: subscriptions/show/modules/modals/CancelSubscriptionModal.js:89
 #: subscriptions/show/modules/modals/ForceCancelModal.js:96
-#: subscriptions/show/ShowSubscription.js:225
-#: subscriptions/show/ShowSubscription.js:232
+#: subscriptions/show/ShowSubscription.js:223
+#: subscriptions/show/ShowSubscription.js:230
 msgid "Cancel Subscription"
 msgstr ""
 
@@ -933,7 +933,7 @@ msgid "Get Store Info"
 msgstr ""
 
 #: src/Abilities/Abilities/GetStoreInfo.php:30
-msgid "Retrieve the current SureCart store (account) information including store name, currency, URL, branding settings, and entitlements. Returns a single account object."
+msgid "Retrieve the current SureCart store (account) information including store name, currency, URL, and branding settings. Returns a single account object."
 msgstr ""
 
 #: src/Abilities/Abilities/GetSubscription.php:23
@@ -1601,6 +1601,7 @@ msgid "What was hard to set up or use?"
 msgstr ""
 
 #: src/Activation/DeactivationSurveyForm.php:250
+#: orders/modules/Fulfillment/utils/customs.js:19
 #: orders/modules/TaxInfo/index.js:39
 #: settings/mcp/connect/clients.js:109
 #: Blocks/Donation/edit.js:218
@@ -1673,10 +1674,10 @@ msgstr ""
 #: src/WordPress/PostTypes/CartPostTypeService.php:153
 #: cart.php:6
 #: patterns/cart-content.php:8
-#: settings/brand/BrandSettings.js:184
+#: settings/brand/BrandSettings.js:164
 #: Blocks/CartHeader/Block.php:21
 #: Blocks/CartHeader/edit.js:39
-#: src/blocks/cart-header/view.php:21
+#: src/blocks/cart-header/view.php:19
 #: src/blocks/cart-header/edit.js:40
 #: src/blocks/cart-header/edit.js:54
 msgid "Cart"
@@ -1722,8 +1723,8 @@ msgstr ""
 #: Blocks/CartSubmit/Block.php:100
 #: Blocks/CartSubmit/edit.js:91
 #: Blocks/CartSubmit/edit.js:131
-#: src/blocks/cart-items-submit/view.php:23
-#: src/blocks/cart-submit/view.php:23
+#: src/blocks/cart-items-submit/view.php:21
+#: src/blocks/cart-submit/view.php:21
 #: src/blocks/cart-items-submit/edit.js:81
 #: src/blocks/cart-submit/edit.js:90
 #: src/blocks/cart-submit/edit.js:144
@@ -1799,7 +1800,7 @@ msgstr ""
 #: abandoned-checkouts/modules/Details.js:68
 #: customers/CreateCustomer.js:99
 #: customers/modules/Details.js:22
-#: invoices/Invoice.js:285
+#: invoices/Invoice.js:282
 #: orders/modules/Details.js:83
 #: products/modules/BuyLink.js:171
 #: settings/shipping/rate/LiveRateFields.js:334
@@ -1832,7 +1833,7 @@ msgid ""
 "This will change the form to %2$s for EVERYONE, and %3$s cart contents will be used - your cart contents may not transfer."
 msgstr ""
 
-#: src/BlockLibrary/ProductPriceChoicesMigrationService.php:79
+#: src/BlockLibrary/ProductPriceChoicesMigrationService.php:97
 #: src/Integrations/Bricks/Elements/PriceChooser.php:83
 #: src/Integrations/Bricks/Elements/PriceChooser.php:162
 #: src/Integrations/Bricks/Elements/Product.php:121
@@ -1983,7 +1984,7 @@ msgstr ""
 #: orders/modules/Dispute/DisputeHistory.js:66
 #: orders/modules/Refund/RefundHistory.js:132
 #: settings/connection/IncomingWebhooks.js:141
-#: shipping-labels/utils.js:125
+#: shipping-labels/utils.js:135
 #: sc-license.js:185
 #: sc-order.js:209
 msgid "Date"
@@ -2015,7 +2016,7 @@ msgstr ""
 #: invoices/modules/Prices.js:61
 #: orders/list/fields/index.js:213
 #: orders/modules/LineItems/index.js:154
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:291
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:283
 #: subscriptions/edit/modules/Price.js:125
 #: subscriptions/show/modules/CurrentPlan.js:102
 #: Blocks/Total/Block.php:20
@@ -2126,9 +2127,9 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-#: src/Controllers/Admin/Abandoned/AbandonedCheckoutViewController.php:31
+#: src/Controllers/Admin/Abandoned/AbandonedCheckoutViewController.php:23
 #: src/WordPress/Admin/AdminPageRegistry.php:102
-#: admin/abandoned-orders/index.php:18
+#: admin/abandoned-orders/index.php:10
 #: abandoned-checkouts/AbandonedCheckout.js:189
 #: abandoned-checkouts/AbandonedCheckoutsList.js:78
 #: abandoned-checkouts/AbandonedCheckoutsList.js:83
@@ -2276,7 +2277,7 @@ msgstr ""
 #: settings/connection/IncomingWebhooks.js:144
 #: shipping-labels/list/fields/status.js:41
 #: subscriptions/list/fields/index.js:111
-#: subscriptions/show/modules/Periods.js:105
+#: subscriptions/show/modules/Periods.js:87
 #: upsell-funnels/list/fields/index.js:60
 msgid "Status"
 msgstr ""
@@ -2330,7 +2331,7 @@ msgstr ""
 #: orders/modules/Dispute/DisputeHistory.js:63
 #: orders/modules/PaymentFailures.js:16
 #: subscriptions/edit/modules/Modals/UpdateAmount.js:33
-#: subscriptions/show/modules/Periods.js:97
+#: subscriptions/show/modules/Periods.js:79
 #: Blocks/AddToCartButton/Block.php:137
 #: Blocks/AddToCartButton/edit.js:111
 #: Blocks/Donation/edit.js:261
@@ -2403,15 +2404,15 @@ msgstr ""
 #: reviews/list/actions/index.js:87
 #: settings/display-currency/components/DisplayCurrenciesSettings.js:291
 #: settings/processors/ManualPaymentMethod.js:158
-#: settings/shipping/method/ShippingMethods.js:189
+#: settings/shipping/method/ShippingMethods.js:169
 #: settings/shipping/parcel/ParcelTemplates.js:317
 #: settings/shipping/parcel/ParcelTemplates.js:400
 #: settings/shipping/profile/DeleteShippingProfile.js:71
-#: settings/shipping/profile/ShippingProfile.js:162
+#: settings/shipping/profile/ShippingProfile.js:163
 #: settings/shipping/warehouse/WarehouseListItem.js:140
 #: settings/shipping/warehouse/Warehouses.js:153
 #: settings/shipping/zone/ConfirmDeleteZone.js:56
-#: settings/shipping/zone/ShippingZone.js:334
+#: settings/shipping/zone/ShippingZone.js:328
 #: settings/subscription-preservation/Reason.js:111
 #: settings/tax-override/TaxOverrideDeleteModal.js:120
 #: settings/tax-override/TaxOverrideRows.js:72
@@ -2494,9 +2495,9 @@ msgstr ""
 #: products/modules/Details.js:28
 #: settings/processors/CreateEditPaymentMethod.js:97
 #: settings/shipping/method/ShippingMethodForm.js:126
-#: settings/shipping/rate/ShippingRateForm.js:503
-#: settings/subscription-preservation/PreservationSettings.js:239
-#: settings/subscription-preservation/PreservationSettings.js:286
+#: settings/shipping/rate/ShippingRateForm.js:488
+#: settings/subscription-preservation/PreservationSettings.js:228
+#: settings/subscription-preservation/PreservationSettings.js:275
 #: Blocks/Form/edit.js:520
 #: Blocks/Heading/edit.js:37
 #: Blocks/Heading/edit.js:61
@@ -2593,14 +2594,14 @@ msgstr ""
 #: products/modules/integrations/Integration.js:118
 #: products/modules/Variations/VariantOption.js:294
 #: reviews/list/actions/index.js:19
-#: settings/customer/EmailRow.js:43
+#: settings/customer/EmailRow.js:26
 #: settings/processors/ManualPaymentMethod.js:124
-#: settings/shipping/method/ShippingMethods.js:176
+#: settings/shipping/method/ShippingMethods.js:156
 #: settings/shipping/parcel/ParcelTemplateForm.js:270
 #: settings/shipping/parcel/ParcelTemplates.js:285
 #: settings/shipping/warehouse/WarehouseListItem.js:129
-#: settings/shipping/zone/ShippingZone.js:250
-#: settings/shipping/zone/ShippingZone.js:320
+#: settings/shipping/zone/ShippingZone.js:244
+#: settings/shipping/zone/ShippingZone.js:314
 #: settings/subscription-preservation/Reason.js:103
 #: settings/tax-override/TaxOverrideRows.js:68
 #: shipping-labels/components/ResultsSummary.js:382
@@ -2651,7 +2652,7 @@ msgstr ""
 #: invoices/Invoice.js:153
 #: orders/Order.js:373
 #: subscriptions/show/modules/modals/RetryPaymentModal.js:52
-#: subscriptions/show/modules/Periods.js:191
+#: subscriptions/show/modules/Periods.js:173
 msgid "View Order"
 msgstr ""
 
@@ -2771,10 +2772,10 @@ msgstr ""
 #: settings/shipping/method/ShippingMethodForm.js:115
 #: settings/shipping/parcel/ParcelTemplateForm.js:413
 #: settings/shipping/profile/AddShippingProfile.js:89
-#: settings/shipping/profile/ShippingProfile.js:189
-#: settings/shipping/rate/ShippingRateForm.js:492
+#: settings/shipping/profile/ShippingProfile.js:190
+#: settings/shipping/rate/ShippingRateForm.js:477
 #: settings/shipping/warehouse/WarehouseForm.js:151
-#: settings/shipping/zone/ShippingZone.js:163
+#: settings/shipping/zone/ShippingZone.js:157
 #: upsell-funnels/components/SelectTemplate/create-modal.js:76
 #: upsell-funnels/components/SelectTemplatePart/create-modal.js:82
 #: upsell-funnels/CreateFunnel.js:62
@@ -3069,13 +3070,13 @@ msgstr ""
 #: invoices/modules/SelectShipping.js:79
 #: orders/list/fields/index.js:147
 #: orders/modules/LineItems/index.js:319
-#: products/modules/Shipping.js:30
-#: products/modules/Shipping.js:42
-#: products/modules/Variations/Shipping.js:45
+#: products/modules/Shipping.js:31
+#: products/modules/Shipping.js:43
+#: products/modules/Variations/Shipping.js:46
 #: settings/dynamic-pricing/utils.js:26
 #: settings/SettingsSidebar.js:119
-#: settings/shipping/ShippingSettings.js:195
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:261
+#: settings/shipping/ShippingSettings.js:182
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:253
 #: subscriptions/show/modules/LineItems/index.js:104
 #: Blocks/LineItemShipping/Block.php:23
 #: Blocks/ShippingChoices/Block.php:22
@@ -3111,14 +3112,14 @@ msgstr ""
 #: bumps/modules/Discount.js:34
 #: coupons/list/fields/index.js:111
 #: coupons/Sidebar.js:63
-#: products/components/price/parts/SetupFee.js:116
-#: products/components/price/parts/SetupFee.js:142
+#: products/components/price/parts/SetupFee.js:108
+#: products/components/price/parts/SetupFee.js:134
 #: products/modules/Prices/Price/Header.js:57
 #: settings/subscription-preservation/Reason.js:69
 #: subscriptions/show/modules/CurrentPlan.js:186
 #: upsell-funnels/modules/Upsell/EditUpsell.js:154
 #: Blocks/SessionDetail/edit.js:57
-#: src/blocks/cart-coupon/view.php:29
+#: src/blocks/cart-coupon/view.php:27
 #: src/blocks/checkout-coupon/view.php:30
 #: src/blocks/cart-coupon/edit.js:66
 #: sc-coupon-form2.js:121
@@ -3137,8 +3138,8 @@ msgstr ""
 #: auto-fees/modules/Rules.js:183
 #: checkouts/modules/Price.js:220
 #: invoices/modules/Price.js:222
-#: products/components/price/parts/SetupFee.js:115
-#: products/components/price/parts/SetupFee.js:130
+#: products/components/price/parts/SetupFee.js:107
+#: products/components/price/parts/SetupFee.js:122
 msgid "Fee"
 msgstr ""
 
@@ -3198,8 +3199,8 @@ msgstr ""
 #: products/modules/Variations/Price.js:53
 #: products/modules/Variations/Price.js:71
 #: products/modules/Variations/Variants.js:135
-#: settings/shipping/rate/ShippingRateForm.js:650
-#: settings/shipping/zone/ShippingZone.js:167
+#: settings/shipping/rate/ShippingRateForm.js:626
+#: settings/shipping/zone/ShippingZone.js:161
 #: store/add-entities.js:328
 #: subscriptions/edit/modules/Price.js:112
 #: subscriptions/show/modules/CurrentPlan.js:88
@@ -3355,7 +3356,7 @@ msgstr ""
 #: bundles/list/fields/bundle_items.js:6
 #: customers/modules/Orders.js:55
 #: shipping-labels/list/fields/items.js:36
-#: shipping-labels/utils.js:141
+#: shipping-labels/utils.js:151
 #: sc-purchase-downloads-list2.js:73
 msgid "Items"
 msgstr ""
@@ -3433,9 +3434,11 @@ msgid "Created"
 msgstr ""
 
 #. translators: %d is the number of items in the bundle.
+#. translators: %d: total quantity of items
 #. translators: %d: number of items
 #: src/Controllers/Admin/Bundles/BundlesListTable.php:161
 #: bundles/list/fields/bundle_items.js:18
+#: orders/modules/Fulfillment/components/ShipmentItems.js:97
 #: orders/modules/Fulfillment/FulfilledGroup.js:37
 #: orders/modules/Refund/RefundLineItem.js:53
 #: src/blocks/customer-saved-items/controller.php:51
@@ -4004,7 +4007,7 @@ msgstr ""
 #: src/WordPress/Admin/AdminPageRegistry.php:101
 #: src/WordPress/Admin/Menus/AdminMenuPageService.php:356
 #: admin/invoices/index.php:10
-#: invoices/Invoice.js:278
+#: invoices/Invoice.js:275
 #: invoices/InvoicesList.js:158
 #: invoices/InvoicesList.js:173
 #: Controllers/InvoiceController.php:43
@@ -4122,7 +4125,7 @@ msgstr ""
 #: src/Controllers/Admin/Orders/OrdersListTable.php:79
 #: orders/list/fields/index.js:26
 #: orders/list/useStatusTabs.js:35
-#: orders/modules/Fulfillment/utils.js:19
+#: orders/modules/Fulfillment/utils.js:24
 #: orders/modules/Refund/RefundHistory.js:37
 #: settings/connection/IncomingWebhooks.js:26
 #: sc-fulfillment-shipping-status-badge2.js:14
@@ -4143,7 +4146,7 @@ msgstr ""
 
 #: src/Controllers/Admin/Orders/OrdersListTable.php:316
 #: orders/list/fields/index.js:173
-#: orders/modules/Fulfillment/utils.js:62
+#: orders/modules/Fulfillment/utils.js:67
 msgid "Awaiting Label"
 msgstr ""
 
@@ -4192,7 +4195,7 @@ msgstr ""
 
 #: src/Controllers/Admin/Orders/OrdersListTable.php:435
 #: orders/list/fields/index.js:40
-#: orders/modules/Fulfillment/utils.js:13
+#: orders/modules/Fulfillment/utils.js:18
 #: sc-fulfillment-shipping-status-badge2.js:8
 #: sc-order-shipment-badge2.js:8
 msgid "Not Shipped"
@@ -4200,7 +4203,7 @@ msgstr ""
 
 #: src/Controllers/Admin/Orders/OrdersListTable.php:436
 #: orders/list/fields/index.js:43
-#: orders/modules/Fulfillment/utils.js:15
+#: orders/modules/Fulfillment/utils.js:20
 #: sc-fulfillment-shipping-status-badge2.js:9
 #: sc-order-shipment-badge2.js:9
 msgid "Shipped"
@@ -4214,7 +4217,7 @@ msgstr ""
 
 #: src/Controllers/Admin/Orders/OrdersListTable.php:438
 #: orders/list/fields/index.js:45
-#: orders/modules/Fulfillment/utils.js:17
+#: orders/modules/Fulfillment/utils.js:22
 #: sc-fulfillment-shipping-status-badge2.js:10
 #: sc-order-shipment-badge2.js:11
 msgid "Delivered"
@@ -4226,7 +4229,7 @@ msgstr ""
 #: src/WordPress/Admin/Menus/AdminMenuPageService.php:349
 #: admin/orders/index.php:7
 #: admin/orders/index.php:12
-#: checkouts/CreateCheckout.js:227
+#: checkouts/CreateCheckout.js:226
 #: components/data-tables/OrdersDataTable.js:27
 #: customers/modules/Orders.js:48
 #: dashboard/chart/index.js:295
@@ -4279,7 +4282,7 @@ msgstr ""
 #: src/Controllers/Admin/Orders/ShippingLabelsListTable.php:505
 #: src/Controllers/Admin/Orders/ShippingLabelsListTable.php:514
 #: shipping-labels/list/fields/ship_to.js:16
-#: shipping-labels/utils.js:16
+#: shipping-labels/utils.js:25
 msgid "Address invalid"
 msgstr ""
 
@@ -4671,9 +4674,9 @@ msgstr ""
 #: settings/export/ExportSettings.js:43
 #: settings/mcp/connect/clients.js:332
 #: settings/SettingsSidebar.js:82
-#: settings/subscription/SubscriptionSettings.js:142
-#: subscriptions/edit/EditSubscription.js:258
-#: subscriptions/show/ShowSubscription.js:537
+#: settings/subscription/SubscriptionSettings.js:140
+#: subscriptions/edit/EditSubscription.js:274
+#: subscriptions/show/ShowSubscription.js:515
 #: subscriptions/SubscriptionsList.js:87
 #: subscriptions/SubscriptionsList.js:100
 #: sc-subscriptions-list.js:141
@@ -4715,6 +4718,8 @@ msgstr ""
 #: src/Telemetry/SiteHealth.php:86
 #: src/Telemetry/SiteHealth.php:137
 #: coupons/modules/SelectAffiliate.js:131
+#: orders/modules/Fulfillment/components/CustomsSection.js:446
+#: orders/modules/Fulfillment/utils/customs.js:47
 #: subscriptions/list/fields/index.js:51
 #: src/blocks/checkout-line-item-remove/edit.js:17
 #: sc-product-item-list.js:259
@@ -4770,7 +4775,7 @@ msgstr[1] ""
 
 #: src/Controllers/Admin/Subscriptions/SubscriptionsListTable.php:403
 #: src/Controllers/Admin/Subscriptions/SubscriptionsListTable.php:410
-#: subscriptions/edit/EditSubscription.js:276
+#: subscriptions/edit/EditSubscription.js:292
 msgid "Edit Subscription"
 msgstr ""
 
@@ -4784,7 +4789,7 @@ msgid "Live & Test Mode"
 msgstr ""
 
 #: src/Controllers/Admin/Tables/ListTable.php:123
-#: settings/shipping/profile/ShippingProfile.js:119
+#: settings/shipping/profile/ShippingProfile.js:120
 #: settings/tax-region/TaxRegionSettings.js:239
 msgid "Updated"
 msgstr ""
@@ -4956,7 +4961,7 @@ msgstr ""
 msgid "Nothing to update."
 msgstr ""
 
-#: src/Controllers/Rest/SavedItemsController.php:355
+#: src/Controllers/Rest/SavedItemsController.php:356
 msgid "Could not set up your account for saved items. Please try again."
 msgstr ""
 
@@ -4964,7 +4969,7 @@ msgstr ""
 msgid "The user could not be found."
 msgstr ""
 
-#: src/Controllers/Rest/VerificationCodeController.php:276
+#: src/Controllers/Rest/VerificationCodeController.php:283
 msgid "That code didn't work. Make sure it's from the latest email we sent, or request a new code."
 msgstr ""
 
@@ -5041,7 +5046,7 @@ msgid "Downloads"
 msgstr ""
 
 #: src/Controllers/Web/DashboardController.php:251
-#: src/Models/User.php:365
+#: src/Models/User.php:366
 msgid "This user could not be found."
 msgstr ""
 
@@ -5434,7 +5439,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:64
 #: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:251
 #: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:271
-#: Blocks/AddToCartButton/Block.php:183
+#: Blocks/AddToCartButton/Block.php:181
 #: Blocks/Product/BuyButton/Block.php:111
 #: Blocks/AddToCartButton/edit.js:170
 #: Blocks/Product/BuyButton/edit.js:113
@@ -5562,7 +5567,7 @@ msgstr ""
 #: forms/default.php:6
 #: orders/modules/Fulfillment/components/PackageSelector/SavedTemplatesTab.js:119
 #: products/components/SelectInstantCheckoutTemplate/index.js:114
-#: products/utility.js:8
+#: products/utility.js:14
 #: settings/display-currency/components/DisplayCurrenciesSettings.js:99
 #: settings/shipping/parcel/ParcelTemplates.js:223
 #: settings/shipping/warehouse/WarehouseListItem.js:104
@@ -5657,7 +5662,7 @@ msgstr ""
 #: Blocks/Product/BuyButton/Block.php:111
 #: Blocks/BuyButton/edit.js:105
 #: Blocks/Product/BuyButton/edit.js:114
-#: src/blocks/product-buy-button/view.php:16
+#: src/blocks/product-buy-button/view.php:14
 #: src/blocks/product-buy-button/edit.js:41
 #: src/blocks/product-buy-buttons/edit.js:61
 msgid "Buy Now"
@@ -5671,10 +5676,10 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:362
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:412
 #: src/Models/Blocks/ProductPageBlock.php:236
-#: src/blocks/product-buy-button/view.php:18
-#: src/blocks/product-quick-view-button/button-cart.php:13
-#: src/blocks/product-quick-view-button/button-cart.php:46
-#: src/blocks/product-quick-view-button/button-quick-view.php:40
+#: src/blocks/product-buy-button/view.php:16
+#: src/blocks/product-quick-view-button/button-cart.php:12
+#: src/blocks/product-quick-view-button/button-cart.php:44
+#: src/blocks/product-quick-view-button/button-quick-view.php:38
 #: src/blocks/product-buy-button/labels.js:36
 msgid "Sold Out"
 msgstr ""
@@ -5840,7 +5845,7 @@ msgstr ""
 #: settings/display-currency/components/DisplayCurrenciesSettings.js:106
 #: settings/shipping/warehouse/WarehouseForm.js:129
 #: settings/subscription-preservation/EditReason.js:88
-#: shipping-labels/utils.js:117
+#: shipping-labels/utils.js:127
 #: Blocks/BumpLineItem/edit.js:19
 #: Blocks/CartBumpLineItem/edit.js:35
 #: Blocks/CartCoupon/edit.js:50
@@ -5972,8 +5977,8 @@ msgstr ""
 #: patterns/product-heirloom-wool-throw.php:67
 #: patterns/product-quick-view.php:88
 #: patterns/product-velia-noir-atelier-solene.php:65
-#: src/blocks/product-buy-button/view.php:16
-#: src/blocks/product-quick-view-button/button-cart.php:13
+#: src/blocks/product-buy-button/view.php:14
+#: src/blocks/product-quick-view-button/button-cart.php:12
 #: src/blocks/product-buy-button/edit.js:40
 msgid "Add to Cart"
 msgstr ""
@@ -6193,6 +6198,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:72
 #: patterns/sticky-purchase.php:41
 #: orders/modules/Fulfillment/components/AddTracking.js:114
+#: orders/modules/Fulfillment/components/CustomsSection.js:378
 #: products/modules/Media/AddMedia.js:69
 #: settings/shipping/method/ShippingMethodForm.js:146
 #: settings/shipping/parcel/ParcelTemplateForm.js:455
@@ -6275,7 +6281,7 @@ msgstr ""
 
 #: src/Integrations/Bricks/Elements/ProductQuickAddButton.php:214
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:380
-#: src/blocks/product-quick-view-button/button-quick-view.php:11
+#: src/blocks/product-quick-view-button/button-quick-view.php:10
 msgid "Quick Add Product"
 msgstr ""
 
@@ -6468,7 +6474,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:845
 #: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:366
 #: src/blocks/product-review-add-button/controller.php:20
-#: src/blocks/product-review-add-button/view.php:28
+#: src/blocks/product-review-add-button/view.php:26
 #: src/blocks/product-review-add-button/edit.js:53
 msgid "Write a Review"
 msgstr ""
@@ -6595,7 +6601,7 @@ msgstr ""
 
 #: src/Integrations/Bricks/Elements/ProductReviewList.php:715
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:999
-#: src/blocks/product-list-sidebar-toggle/view.php:40
+#: src/blocks/product-list-sidebar-toggle/view.php:38
 #: src/scripts/sidebar/index.js:55
 msgid "Open sidebar"
 msgstr ""
@@ -6607,9 +6613,9 @@ msgstr ""
 #: patterns/product-review-standard.php:8
 #: patterns/product-solstice-studio-design-system.php:303
 #: components/dataview-list/StatusSidebar.js:112
-#: src/blocks/product-list-sidebar-toggle/view.php:50
+#: src/blocks/product-list-sidebar-toggle/view.php:48
 #: src/blocks/product-list-sidebar/view.php:1
-#: src/blocks/product-review-list-sidebar-toggle/view.php:50
+#: src/blocks/product-review-list-sidebar-toggle/view.php:48
 #: src/blocks/product-review-list-sidebar/view.php:1
 #: src/blocks/product-list-sidebar-toggle/edit.js:101
 #: src/blocks/product-list-sidebar/edit.js:167
@@ -6635,7 +6641,7 @@ msgstr ""
 
 #: src/Integrations/Bricks/Elements/ProductReviewList.php:787
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:920
-#: src/blocks/product-list-filter-tag/view.php:25
+#: src/blocks/product-list-filter-tag/view.php:23
 #: src/blocks/product-list-filter-tag/edit.js:22
 #: src/blocks/product-review-list-filter-tag/edit.js:29
 msgid "Remove tag"
@@ -6682,8 +6688,8 @@ msgstr ""
 #: ui/PrevNextButtons.js:35
 #: index.php:206
 #: src/blocks/customer-saved-items/view.php:274
-#: src/blocks/product-pagination-previous/view.php:36
-#: src/blocks/product-review-pagination-previous/view.php:36
+#: src/blocks/product-pagination-previous/view.php:34
+#: src/blocks/product-review-pagination-previous/view.php:34
 #: src/blocks/cart-order-bump-pagination-previous/index.js:21
 #: src/blocks/product-pagination-previous/edit.js:39
 #: src/blocks/product-review-pagination-previous/edit.js:42
@@ -6695,14 +6701,14 @@ msgstr ""
 
 #: src/Integrations/Bricks/Elements/ProductReviewList.php:919
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:798
-#: settings/shipping/zone/ShippingZoneForm.js:363
+#: settings/shipping/zone/ShippingZoneForm.js:361
 #: ui/PrevNextButtons.js:44
 #: Blocks/CheckoutForm/components/Empty.js:102
 #: Blocks/Form/components/ChooseDesign.js:20
 #: index.php:207
 #: src/blocks/customer-saved-items/view.php:275
-#: src/blocks/product-pagination-next/view.php:22
-#: src/blocks/product-review-pagination-next/view.php:22
+#: src/blocks/product-pagination-next/view.php:20
+#: src/blocks/product-review-pagination-next/view.php:20
 #: src/blocks/cart-order-bump-pagination-next/index.js:21
 #: src/blocks/product-pagination-next/edit.js:29
 #: src/blocks/product-review-pagination-next/edit.js:32
@@ -6925,7 +6931,7 @@ msgstr ""
 #: Blocks/CheckoutForm/components/PriceChoices.js:55
 #: components/PriceChoices.js:15
 #: src/blocks/checkout-line-item-quantity/view.php:43
-#: src/blocks/product-quantity-input/view.php:14
+#: src/blocks/product-quantity-input/view.php:13
 #: src/blocks/product-quantity/controller.php:9
 #: src/blocks/product-quantity/legacy.php:4
 #: src/blocks/product-quantity/legacy.php:38
@@ -6936,7 +6942,7 @@ msgid "Quantity"
 msgstr ""
 
 #: src/Integrations/Bricks/Elements/Quantity.php:86
-#: src/blocks/product-quantity-input-decrease/view.php:10
+#: src/blocks/product-quantity-input-decrease/view.php:9
 #: src/blocks/product-quantity/legacy.php:21
 #: src/blocks/cart-line-item-quantity/edit.js:24
 #: src/blocks/product-quantity-input-decrease/edit.js:8
@@ -6944,7 +6950,7 @@ msgid "Decrease quantity by one."
 msgstr ""
 
 #: src/Integrations/Bricks/Elements/Quantity.php:104
-#: src/blocks/product-quantity-input-increase/view.php:10
+#: src/blocks/product-quantity-input-increase/view.php:9
 #: src/blocks/product-quantity/legacy.php:48
 #: src/blocks/cart-line-item-quantity/edit.js:41
 #: src/blocks/product-quantity-input-increase/edit.js:8
@@ -6995,7 +7001,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/SelectedPriceAdHocAmount.php:86
 #: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:286
 #: auto-fees/modules/AndGroup.js:221
-#: src/blocks/product-selected-price-ad-hoc-amount/view.php:14
+#: src/blocks/product-selected-price-ad-hoc-amount/view.php:12
 #: src/blocks/product-selected-price-ad-hoc-amount/edit.js:57
 msgid "Enter an amount"
 msgstr ""
@@ -7259,7 +7265,7 @@ msgstr ""
 #: Blocks/Product/BuyButton/edit.js:169
 #: Blocks/Upsell/SubmitButton/edit.js:130
 #: src/blocks/customer-saved-items/view.php:221
-#: src/blocks/product-buy-button/view.php:19
+#: src/blocks/product-buy-button/view.php:17
 #: src/blocks/product-buy-button/labels.js:47
 #: src/blocks/product-buy-button/labels.js:58
 msgid "Unavailable"
@@ -7297,7 +7303,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:256
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:206
 #: src/Integrations/Elementor/Widgets/ProductSaveButton.php:272
-#: settings/subscription-preservation/PreservationSettings.js:295
+#: settings/subscription-preservation/PreservationSettings.js:284
 #: Blocks/CustomerDashboardButton/edit.js:100
 #: src/blocks/checkout-submit/edit.js:65
 msgid "Button"
@@ -8254,7 +8260,7 @@ msgid "You do not have permission to access this page."
 msgstr ""
 
 #: src/Middleware/UpsellMiddleware.php:21
-#: shipping-labels/utils.js:19
+#: shipping-labels/utils.js:29
 #: sc-cart-form.js:125
 #: sc-dashboard-module2.js:18
 #: sc-paypal-add-method.js:112
@@ -8312,7 +8318,7 @@ msgid_plural "%d Days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Models/Customer.php:172
+#: src/Models/Customer.php:171
 msgid "No customer ID or email provided."
 msgstr ""
 
@@ -8405,7 +8411,7 @@ msgstr ""
 #: abandoned-checkouts/AbandonedCheckout.js:206
 #: settings/abandoned/AbandonedSettings.js:106
 #: settings/integrations/IntegrationCard.js:85
-#: settings/subscription-preservation/PreservationSettings.js:187
+#: settings/subscription-preservation/PreservationSettings.js:181
 #: upsell-funnels/list/fields/index.js:69
 msgid "Enabled"
 msgstr ""
@@ -8664,7 +8670,7 @@ msgstr[1] ""
 #: products/components/price/parts/RevokeAfterDays.js:59
 #: settings/affiliation-protocol/AffiliationProtocolSettings.js:388
 #: settings/review-protocol/ReviewProtocolSettings.js:136
-#: settings/subscription/SubscriptionSettings.js:327
+#: settings/subscription/SubscriptionSettings.js:317
 msgid "days"
 msgstr ""
 
@@ -8840,16 +8846,20 @@ msgstr ""
 msgid "One or more offers in this funnel are no longer valid, for example because their price was archived. Edit the offers and try again."
 msgstr ""
 
-#: src/Models/User.php:195
+#: src/Models/User.php:120
 msgid "This user is already linked to a customer."
 msgstr ""
 
-#: src/Models/User.php:203
+#: src/Models/User.php:128
 msgid "This customer is already linked to another user."
 msgstr ""
 
-#: src/Models/User.php:292
+#: src/Models/User.php:211
 msgid "Sorry, no customer is being created, please contact with admin."
+msgstr ""
+
+#: src/Models/User.php:250
+msgid "This email already has a store account. Sign out, then sign in with an email code or the customer dashboard login link to access it."
 msgstr ""
 
 #: src/Permissions/RolesService.php:36
@@ -9399,20 +9409,20 @@ msgstr ""
 msgid "The discount for the session."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:220
-msgid "Test order successful, but not processed."
-msgstr ""
-
-#: src/Rest/CheckoutRestServiceProvider.php:221
-msgid "This is a test checkout. No orders were processed. Please contact the store administrator for more information."
-msgstr ""
-
-#: src/Rest/CheckoutRestServiceProvider.php:231
+#: src/Rest/CheckoutRestServiceProvider.php:246
 msgid "Form ID is required."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:238
+#: src/Rest/CheckoutRestServiceProvider.php:253
 msgid "Form ID is invalid."
+msgstr ""
+
+#: src/Rest/CheckoutRestServiceProvider.php:272
+msgid "Test order successful, but not processed."
+msgstr ""
+
+#: src/Rest/CheckoutRestServiceProvider.php:273
+msgid "This is a test checkout. No orders were processed. Please contact the store administrator for more information."
 msgstr ""
 
 #: src/Rest/CustomerNotificationProtocolRestServiceProvider.php:95
@@ -10248,7 +10258,7 @@ msgstr ""
 #: src/Support/Blocks/CheckoutStateSeedService.php:147
 #: Blocks/Form/Block.php:117
 #: Blocks/Form/edit.js:522
-#: sc-order-confirm-provider2.js:104
+#: sc-order-confirm-provider2.js:105
 #: store4.js:105
 msgid "Your payment was successful. A receipt is on its way to your inbox."
 msgstr ""
@@ -10263,7 +10273,7 @@ msgstr ""
 #: Blocks/Form/edit.js:541
 #: sc-cancel-survey2.js:90
 #: sc-checkout-stock-alert2.js:254
-#: sc-order-confirm-provider2.js:104
+#: sc-order-confirm-provider2.js:105
 #: sc-upsell.js:30
 #: store4.js:106
 msgid "Continue"
@@ -10355,7 +10365,7 @@ msgstr ""
 #: src/scripts/checkout-form/index.js:691
 #: src/scripts/checkout-form/index.js:938
 #: src/scripts/checkout-form/payments.js:141
-#: src/scripts/checkout-form/payments.js:1120
+#: src/scripts/checkout-form/payments.js:1149
 msgid "Please fix the errors below."
 msgstr ""
 
@@ -10642,7 +10652,7 @@ msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:232
 #: src/scripts/checkout-form/index.js:1195
-#: sc-session-provider2.js:452
+#: sc-session-provider2.js:454
 msgid "Some products in your order were outdated and have been updated. Please review your order summary before proceeding to payment."
 msgstr ""
 
@@ -10667,25 +10677,25 @@ msgid "A payment is already in progress."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:237
-#: src/scripts/checkout-form/init.js:151
-#: sc-session-provider2.js:330
+#: src/scripts/checkout-form/init.js:152
+#: sc-session-provider2.js:332
 msgid "Payment unsuccessful."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:238
-#: src/scripts/checkout-form/init.js:117
-#: sc-session-provider2.js:226
+#: src/scripts/checkout-form/init.js:118
+#: sc-session-provider2.js:228
 msgid "Payment unsuccessful. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:239
-#: src/scripts/checkout-form/init.js:161
-#: sc-session-provider2.js:340
+#: src/scripts/checkout-form/init.js:162
+#: sc-session-provider2.js:342
 msgid "Payment canceled. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:240
-#: src/scripts/checkout-form/payments.js:738
+#: src/scripts/checkout-form/payments.js:767
 #: sc-checkout-razorpay-payment-provider2.js:147
 #: sc-razorpay-add-method.js:66
 msgid "Payment failed. Please try again."
@@ -10728,92 +10738,98 @@ msgid "Stripe is not ready. Please reload and try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:246
-#: src/scripts/checkout-form/payments.js:545
+#: src/scripts/checkout-form/payments.js:468
+#: sc-stripe-payment-element.js:356
+msgid "Payment not completed. Please try again."
+msgstr ""
+
+#: src/Support/Blocks/CheckoutStateSeedService.php:247
+#: src/scripts/checkout-form/payments.js:574
 #: sc-checkout-paystack-payment-provider2.js:43
 msgid "Payment gateway configuration incomplete. Please ensure Paystack is properly configured for transactions."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:247
-#: src/scripts/checkout-form/payments.js:569
+#: src/Support/Blocks/CheckoutStateSeedService.php:248
+#: src/scripts/checkout-form/payments.js:598
 msgid "Paystack is not ready. Please reload and try again."
 msgstr ""
 
 #. translators: %s: Paystack transaction status.
-#: src/Support/Blocks/CheckoutStateSeedService.php:249
-#: src/scripts/checkout-form/payments.js:592
+#: src/Support/Blocks/CheckoutStateSeedService.php:250
+#: src/scripts/checkout-form/payments.js:621
 #: sc-checkout-paystack-payment-provider2.js:52
 #: sc-paystack-add-method.js:38
 msgid "Paystack transaction could not be finished. Status: %s"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:250
-#: src/scripts/checkout-form/payments.js:649
+#: src/Support/Blocks/CheckoutStateSeedService.php:251
+#: src/scripts/checkout-form/payments.js:678
 #: sc-checkout-razorpay-payment-provider2.js:100
 msgid "Payment gateway configuration incomplete. Please ensure Razorpay is properly configured for transactions."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:251
-#: src/scripts/checkout-form/payments.js:665
+#: src/Support/Blocks/CheckoutStateSeedService.php:252
+#: src/scripts/checkout-form/payments.js:694
 msgid "Razorpay is not ready. Please reload and try again."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:252
+#: src/Support/Blocks/CheckoutStateSeedService.php:253
 #: src/scripts/checkout-form/payments.js:86
 #: razorpay.js:68
 msgid "Failed to load Razorpay script."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:253
-#: src/scripts/checkout-form/payments.js:701
+#: src/Support/Blocks/CheckoutStateSeedService.php:254
+#: src/scripts/checkout-form/payments.js:730
 #: sc-checkout-razorpay-payment-provider2.js:130
 #: sc-razorpay-add-method.js:53
 msgid "Payment verification failed. Please contact support."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:254
+#: src/Support/Blocks/CheckoutStateSeedService.php:255
 #: src/scripts/checkout-login/index.js:135
 #: sc-customer-login2.js:268
 msgid "Signing in as"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:255
+#: src/Support/Blocks/CheckoutStateSeedService.php:256
 #: src/scripts/checkout-login/index.js:136
 #: sc-customer-login2.js:268
 msgid "Code sent to"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:256
+#: src/Support/Blocks/CheckoutStateSeedService.php:257
 #: src/scripts/checkout-login/index.js:204
 #: sc-customer-email.js:115
 msgid "Verification code is sent to your email. Please check your email."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:257
+#: src/Support/Blocks/CheckoutStateSeedService.php:258
 #: src/scripts/checkout-login/index.js:197
 #: sc-customer-email.js:112
 msgid "A verification code was already sent to your email. Please check your email."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:258
+#: src/Support/Blocks/CheckoutStateSeedService.php:259
 #: src/scripts/checkout-login/index.js:323
 #: sc-customer-login2.js:150
 msgid "Code sent"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:259
+#: src/Support/Blocks/CheckoutStateSeedService.php:260
 #: src/scripts/checkout-login/index.js:318
 #: sc-customer-login2.js:150
 msgid "A code was already sent to your email."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:260
+#: src/Support/Blocks/CheckoutStateSeedService.php:261
 #: src/scripts/checkout-login/index.js:257
 #: src/scripts/checkout-login/index.js:283
 #: sc-customer-login2.js:127
 msgid "Incorrect code. Please try again."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:261
+#: src/Support/Blocks/CheckoutStateSeedService.php:262
 #: src/scripts/checkout-login/index.js:274
 #: src/scripts/checkout-login/index.js:374
 #: sc-customer-login2.js:122
@@ -10821,26 +10837,26 @@ msgstr ""
 msgid "Please wait a moment and try again."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:262
+#: src/Support/Blocks/CheckoutStateSeedService.php:263
 #: src/scripts/checkout-login/index.js:332
 #: sc-customer-login2.js:169
 msgid "Please sign in with your password to continue."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:263
+#: src/Support/Blocks/CheckoutStateSeedService.php:264
 #: src/scripts/checkout-login/index.js:382
 #: sc-customer-login2.js:260
 msgid "Login failed. Please try again."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:264
+#: src/Support/Blocks/CheckoutStateSeedService.php:265
 #: src/scripts/checkout-login/index.js:460
 #: sc-customer-email.js:205
 msgid "Logged out successfully."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:266
 #: src/Support/Blocks/CheckoutStateSeedService.php:267
+#: src/Support/Blocks/CheckoutStateSeedService.php:268
 #: checkouts/modules/Tax/TaxIdDisplay.js:7
 #: checkouts/modules/Tax/TaxIdDisplay.js:8
 #: invoices/modules/Tax/TaxId.js:55
@@ -10853,7 +10869,7 @@ msgstr ""
 msgid "VAT Number"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:268
+#: src/Support/Blocks/CheckoutStateSeedService.php:269
 #: checkouts/modules/Tax/TaxIdDisplay.js:5
 #: invoices/modules/Tax/TaxId.js:53
 #: Blocks/TaxIdInput/Block.php:25
@@ -10865,7 +10881,7 @@ msgstr ""
 msgid "GST Number"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:269
+#: src/Support/Blocks/CheckoutStateSeedService.php:270
 #: checkouts/modules/Tax/TaxIdDisplay.js:6
 #: invoices/modules/Tax/TaxId.js:54
 #: Blocks/TaxIdInput/Block.php:26
@@ -10877,7 +10893,7 @@ msgstr ""
 msgid "ABN Number"
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:270
+#: src/Support/Blocks/CheckoutStateSeedService.php:271
 #: invoices/modules/Tax/TaxId.js:76
 #: invoices/modules/Tax/TaxId.js:90
 #: Blocks/TaxIdInput/Block.php:24
@@ -10959,7 +10975,7 @@ msgid "Save to List Dialog"
 msgstr ""
 
 #: src/Support/Blocks/TemplateUtilityService.php:392
-#: settings/brand/BrandSettings.js:211
+#: settings/brand/BrandSettings.js:191
 #: src/blocks/customer-saved-items/controller.php:41
 #: src/blocks/customer-saved-items/edit.js:156
 #: src/blocks/customer-saved-items/edit.js:178
@@ -11027,551 +11043,551 @@ msgid "The Saved Items page, with its title and lists at wide width."
 msgstr ""
 
 #. translators: %s: current language name
-#: src/Support/Currency.php:138
+#: src/Support/Currency.php:167
 msgid "Site Locale - %s"
 msgstr ""
 
-#: src/Support/Currency.php:564
+#: src/Support/Currency.php:593
 msgid "Albanian Lek"
 msgstr ""
 
-#: src/Support/Currency.php:565
+#: src/Support/Currency.php:594
 msgid "Algerian Dinar"
 msgstr ""
 
-#: src/Support/Currency.php:566
+#: src/Support/Currency.php:595
 msgid "Angolan Kwanza"
 msgstr ""
 
-#: src/Support/Currency.php:567
+#: src/Support/Currency.php:596
 msgid "Argentine Peso"
 msgstr ""
 
-#: src/Support/Currency.php:568
+#: src/Support/Currency.php:597
 msgid "Armenian Dram"
 msgstr ""
 
-#: src/Support/Currency.php:569
+#: src/Support/Currency.php:598
 msgid "Aruban Florin"
 msgstr ""
 
-#: src/Support/Currency.php:570
+#: src/Support/Currency.php:599
 msgid "Australian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:571
+#: src/Support/Currency.php:600
 msgid "Azerbaijani Manat"
 msgstr ""
 
-#: src/Support/Currency.php:572
+#: src/Support/Currency.php:601
 msgid "Bahamian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:573
+#: src/Support/Currency.php:602
 msgid "Bangladeshi Taka"
 msgstr ""
 
-#: src/Support/Currency.php:574
+#: src/Support/Currency.php:603
 msgid "Barbadian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:575
+#: src/Support/Currency.php:604
 msgid "Belarusian Ruble"
 msgstr ""
 
-#: src/Support/Currency.php:576
+#: src/Support/Currency.php:605
 msgid "Belize Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:577
+#: src/Support/Currency.php:606
 msgid "Bermudian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:578
+#: src/Support/Currency.php:607
 msgid "Bolivian Boliviano"
 msgstr ""
 
-#: src/Support/Currency.php:579
+#: src/Support/Currency.php:608
 msgid "Bosnia and Herzegovina Convertible Mark"
 msgstr ""
 
-#: src/Support/Currency.php:580
+#: src/Support/Currency.php:609
 msgid "Botswana Pula"
 msgstr ""
 
-#: src/Support/Currency.php:581
+#: src/Support/Currency.php:610
 msgid "Brazilian Real"
 msgstr ""
 
-#: src/Support/Currency.php:582
+#: src/Support/Currency.php:611
 msgid "British Pound"
 msgstr ""
 
-#: src/Support/Currency.php:583
+#: src/Support/Currency.php:612
 msgid "Brunei Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:584
+#: src/Support/Currency.php:613
 msgid "Bulgarian Lev"
 msgstr ""
 
-#: src/Support/Currency.php:585
+#: src/Support/Currency.php:614
 msgid "Burundian Franc"
 msgstr ""
 
-#: src/Support/Currency.php:586
+#: src/Support/Currency.php:615
 msgid "Cambodian Riel"
 msgstr ""
 
-#: src/Support/Currency.php:587
+#: src/Support/Currency.php:616
 msgid "Canadian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:588
+#: src/Support/Currency.php:617
 msgid "Cape Verdean Escudo"
 msgstr ""
 
-#: src/Support/Currency.php:589
+#: src/Support/Currency.php:618
 msgid "Cayman Islands Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:590
+#: src/Support/Currency.php:619
 msgid "Central African Cfa Franc"
 msgstr ""
 
-#: src/Support/Currency.php:591
+#: src/Support/Currency.php:620
 msgid "Cfp Franc"
 msgstr ""
 
-#: src/Support/Currency.php:592
+#: src/Support/Currency.php:621
 msgid "Chilean Peso"
 msgstr ""
 
-#: src/Support/Currency.php:593
+#: src/Support/Currency.php:622
 msgid "Chinese Renminbi Yuan"
 msgstr ""
 
-#: src/Support/Currency.php:594
+#: src/Support/Currency.php:623
 msgid "Colombian Peso"
 msgstr ""
 
-#: src/Support/Currency.php:595
+#: src/Support/Currency.php:624
 msgid "Comorian Franc"
 msgstr ""
 
-#: src/Support/Currency.php:596
+#: src/Support/Currency.php:625
 msgid "Congolese Franc"
 msgstr ""
 
-#: src/Support/Currency.php:597
+#: src/Support/Currency.php:626
 msgid "Costa Rican Colón"
 msgstr ""
 
-#: src/Support/Currency.php:598
+#: src/Support/Currency.php:627
 msgid "Croatian Kuna"
 msgstr ""
 
-#: src/Support/Currency.php:599
+#: src/Support/Currency.php:628
 msgid "Czech Koruna"
 msgstr ""
 
-#: src/Support/Currency.php:600
+#: src/Support/Currency.php:629
 msgid "Danish Krone"
 msgstr ""
 
-#: src/Support/Currency.php:601
+#: src/Support/Currency.php:630
 msgid "Djiboutian Franc"
 msgstr ""
 
-#: src/Support/Currency.php:602
+#: src/Support/Currency.php:631
 msgid "Dominican Peso"
 msgstr ""
 
-#: src/Support/Currency.php:603
+#: src/Support/Currency.php:632
 msgid "East Caribbean Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:604
+#: src/Support/Currency.php:633
 msgid "Egyptian Pound"
 msgstr ""
 
-#: src/Support/Currency.php:605
+#: src/Support/Currency.php:634
 msgid "Ethiopian Birr"
 msgstr ""
 
-#: src/Support/Currency.php:606
+#: src/Support/Currency.php:635
 msgid "Euro"
 msgstr ""
 
-#: src/Support/Currency.php:607
+#: src/Support/Currency.php:636
 msgid "Falkland Pound"
 msgstr ""
 
-#: src/Support/Currency.php:608
+#: src/Support/Currency.php:637
 msgid "Fijian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:609
+#: src/Support/Currency.php:638
 msgid "Gambian Dalasi"
 msgstr ""
 
-#: src/Support/Currency.php:610
+#: src/Support/Currency.php:639
 msgid "Georgian Lari"
 msgstr ""
 
-#: src/Support/Currency.php:611
+#: src/Support/Currency.php:640
 msgid "Ghanaian Cedi"
 msgstr ""
 
-#: src/Support/Currency.php:612
+#: src/Support/Currency.php:641
 msgid "Gibraltar Pound"
 msgstr ""
 
-#: src/Support/Currency.php:613
+#: src/Support/Currency.php:642
 msgid "Guatemalan Quetzal"
 msgstr ""
 
-#: src/Support/Currency.php:614
+#: src/Support/Currency.php:643
 msgid "Guinean Franc"
 msgstr ""
 
-#: src/Support/Currency.php:615
+#: src/Support/Currency.php:644
 msgid "Guyanese Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:616
+#: src/Support/Currency.php:645
 msgid "Haitian Gourde"
 msgstr ""
 
-#: src/Support/Currency.php:617
+#: src/Support/Currency.php:646
 msgid "Honduran Lempira"
 msgstr ""
 
-#: src/Support/Currency.php:618
+#: src/Support/Currency.php:647
 msgid "Hong Kong Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:619
+#: src/Support/Currency.php:648
 msgid "Hungarian Forint"
 msgstr ""
 
-#: src/Support/Currency.php:620
+#: src/Support/Currency.php:649
 msgid "Icelandic Króna"
 msgstr ""
 
-#: src/Support/Currency.php:621
+#: src/Support/Currency.php:650
 msgid "Indian Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:622
+#: src/Support/Currency.php:651
 msgid "Indonesian Rupiah"
 msgstr ""
 
-#: src/Support/Currency.php:623
+#: src/Support/Currency.php:652
 msgid "Israeli New Sheqel"
 msgstr ""
 
-#: src/Support/Currency.php:624
+#: src/Support/Currency.php:653
 msgid "Jamaican Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:625
+#: src/Support/Currency.php:654
 msgid "Japanese Yen"
 msgstr ""
 
-#: src/Support/Currency.php:626
+#: src/Support/Currency.php:655
 msgid "Kazakhstani Tenge"
 msgstr ""
 
-#: src/Support/Currency.php:627
+#: src/Support/Currency.php:656
 msgid "Kenyan Shilling"
 msgstr ""
 
-#: src/Support/Currency.php:628
+#: src/Support/Currency.php:657
 msgid "Kyrgyzstani Som"
 msgstr ""
 
-#: src/Support/Currency.php:629
+#: src/Support/Currency.php:658
 msgid "Lao Kip"
 msgstr ""
 
-#: src/Support/Currency.php:630
+#: src/Support/Currency.php:659
 msgid "Lebanese Pound"
 msgstr ""
 
-#: src/Support/Currency.php:631
+#: src/Support/Currency.php:660
 msgid "Lesotho Loti"
 msgstr ""
 
-#: src/Support/Currency.php:632
+#: src/Support/Currency.php:661
 msgid "Liberian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:633
+#: src/Support/Currency.php:662
 msgid "Macanese Pataca"
 msgstr ""
 
-#: src/Support/Currency.php:634
+#: src/Support/Currency.php:663
 msgid "Macedonian Denar"
 msgstr ""
 
-#: src/Support/Currency.php:635
+#: src/Support/Currency.php:664
 msgid "Malawian Kwacha"
 msgstr ""
 
-#: src/Support/Currency.php:636
+#: src/Support/Currency.php:665
 msgid "Malaysian Ringgit"
 msgstr ""
 
-#: src/Support/Currency.php:637
+#: src/Support/Currency.php:666
 msgid "Maldivian Rufiyaa"
 msgstr ""
 
-#: src/Support/Currency.php:638
+#: src/Support/Currency.php:667
 msgid "Mauritanian Ouguiya"
 msgstr ""
 
-#: src/Support/Currency.php:639
+#: src/Support/Currency.php:668
 msgid "Mauritian Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:640
+#: src/Support/Currency.php:669
 msgid "Mexican Peso"
 msgstr ""
 
-#: src/Support/Currency.php:641
+#: src/Support/Currency.php:670
 msgid "Moldovan Leu"
 msgstr ""
 
-#: src/Support/Currency.php:642
+#: src/Support/Currency.php:671
 msgid "Mongolian Tögrög"
 msgstr ""
 
-#: src/Support/Currency.php:643
+#: src/Support/Currency.php:672
 msgid "Moroccan Dirham"
 msgstr ""
 
-#: src/Support/Currency.php:644
+#: src/Support/Currency.php:673
 msgid "Mozambican Metical"
 msgstr ""
 
-#: src/Support/Currency.php:645
+#: src/Support/Currency.php:674
 msgid "Myanmar Kyat"
 msgstr ""
 
-#: src/Support/Currency.php:646
+#: src/Support/Currency.php:675
 msgid "Namibian Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:647
+#: src/Support/Currency.php:676
 msgid "Nepalese Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:648
+#: src/Support/Currency.php:677
 msgid "Netherlands Antillean Gulden"
 msgstr ""
 
-#: src/Support/Currency.php:649
+#: src/Support/Currency.php:678
 msgid "New Taiwan Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:650
+#: src/Support/Currency.php:679
 msgid "New Zealand Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:651
+#: src/Support/Currency.php:680
 msgid "Nicaraguan Córdoba"
 msgstr ""
 
-#: src/Support/Currency.php:652
+#: src/Support/Currency.php:681
 msgid "Nigerian Naira"
 msgstr ""
 
-#: src/Support/Currency.php:653
+#: src/Support/Currency.php:682
 msgid "Norwegian Krone"
 msgstr ""
 
-#: src/Support/Currency.php:654
+#: src/Support/Currency.php:683
 msgid "Pakistani Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:655
+#: src/Support/Currency.php:684
 msgid "Panamanian Balboa"
 msgstr ""
 
-#: src/Support/Currency.php:656
+#: src/Support/Currency.php:685
 msgid "Papua New Guinean Kina"
 msgstr ""
 
-#: src/Support/Currency.php:657
+#: src/Support/Currency.php:686
 msgid "Paraguayan Guaraní"
 msgstr ""
 
-#: src/Support/Currency.php:658
+#: src/Support/Currency.php:687
 msgid "Peruvian Sol"
 msgstr ""
 
-#: src/Support/Currency.php:659
+#: src/Support/Currency.php:688
 msgid "Philippine Peso"
 msgstr ""
 
-#: src/Support/Currency.php:660
+#: src/Support/Currency.php:689
 msgid "Polish Złoty"
 msgstr ""
 
-#: src/Support/Currency.php:661
+#: src/Support/Currency.php:690
 msgid "Qatari Riyal"
 msgstr ""
 
-#: src/Support/Currency.php:662
+#: src/Support/Currency.php:691
 msgid "Romanian Leu"
 msgstr ""
 
-#: src/Support/Currency.php:663
+#: src/Support/Currency.php:692
 msgid "Russian Ruble"
 msgstr ""
 
-#: src/Support/Currency.php:664
+#: src/Support/Currency.php:693
 msgid "Rwandan Franc"
 msgstr ""
 
-#: src/Support/Currency.php:665
+#: src/Support/Currency.php:694
 msgid "Saint Helenian Pound"
 msgstr ""
 
-#: src/Support/Currency.php:666
+#: src/Support/Currency.php:695
 msgid "Samoan Tala"
 msgstr ""
 
-#: src/Support/Currency.php:667
+#: src/Support/Currency.php:696
 msgid "Saudi Riyal"
 msgstr ""
 
-#: src/Support/Currency.php:668
+#: src/Support/Currency.php:697
 msgid "Serbian Dinar"
 msgstr ""
 
-#: src/Support/Currency.php:669
+#: src/Support/Currency.php:698
 msgid "Seychellois Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:670
+#: src/Support/Currency.php:699
 msgid "Sierra Leonean Leone"
 msgstr ""
 
-#: src/Support/Currency.php:671
+#: src/Support/Currency.php:700
 msgid "Singapore Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:672
+#: src/Support/Currency.php:701
 msgid "Solomon Islands Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:673
+#: src/Support/Currency.php:702
 msgid "Somali Shilling"
 msgstr ""
 
-#: src/Support/Currency.php:674
+#: src/Support/Currency.php:703
 msgid "South African Rand"
 msgstr ""
 
-#: src/Support/Currency.php:675
+#: src/Support/Currency.php:704
 msgid "South Korean Won"
 msgstr ""
 
-#: src/Support/Currency.php:676
+#: src/Support/Currency.php:705
 msgid "Sri Lankan Rupee"
 msgstr ""
 
-#: src/Support/Currency.php:677
+#: src/Support/Currency.php:706
 msgid "Surinamese Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:678
+#: src/Support/Currency.php:707
 msgid "Swazi Lilangeni"
 msgstr ""
 
-#: src/Support/Currency.php:679
+#: src/Support/Currency.php:708
 msgid "Swedish Krona"
 msgstr ""
 
-#: src/Support/Currency.php:680
+#: src/Support/Currency.php:709
 msgid "Swiss Franc"
 msgstr ""
 
-#: src/Support/Currency.php:681
+#: src/Support/Currency.php:710
 msgid "São Tomé and Príncipe Dobra"
 msgstr ""
 
-#: src/Support/Currency.php:682
+#: src/Support/Currency.php:711
 msgid "Tajikistani Somoni"
 msgstr ""
 
-#: src/Support/Currency.php:683
+#: src/Support/Currency.php:712
 msgid "Tanzanian Shilling"
 msgstr ""
 
-#: src/Support/Currency.php:684
+#: src/Support/Currency.php:713
 msgid "Thai Baht"
 msgstr ""
 
-#: src/Support/Currency.php:685
+#: src/Support/Currency.php:714
 msgid "Tongan Paʻanga"
 msgstr ""
 
-#: src/Support/Currency.php:686
+#: src/Support/Currency.php:715
 msgid "Trinidad and Tobago Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:687
+#: src/Support/Currency.php:716
 msgid "Turkish Lira"
 msgstr ""
 
-#: src/Support/Currency.php:688
+#: src/Support/Currency.php:717
 msgid "Ugandan Shilling"
 msgstr ""
 
-#: src/Support/Currency.php:689
+#: src/Support/Currency.php:718
 msgid "Ukrainian Hryvnia"
 msgstr ""
 
-#: src/Support/Currency.php:690
+#: src/Support/Currency.php:719
 msgid "United Arab Emirates Dirham"
 msgstr ""
 
-#: src/Support/Currency.php:691
+#: src/Support/Currency.php:720
 msgid "United States Dollar"
 msgstr ""
 
-#: src/Support/Currency.php:692
+#: src/Support/Currency.php:721
 msgid "Uruguayan Peso"
 msgstr ""
 
-#: src/Support/Currency.php:693
+#: src/Support/Currency.php:722
 msgid "Uzbekistan Som"
 msgstr ""
 
-#: src/Support/Currency.php:694
+#: src/Support/Currency.php:723
 msgid "Vanuatu Vatu"
 msgstr ""
 
-#: src/Support/Currency.php:695
+#: src/Support/Currency.php:724
 msgid "Vietnamese Đồng"
 msgstr ""
 
-#: src/Support/Currency.php:696
+#: src/Support/Currency.php:725
 msgid "West African Cfa Franc"
 msgstr ""
 
-#: src/Support/Currency.php:697
+#: src/Support/Currency.php:726
 msgid "Yemeni Rial"
 msgstr ""
 
-#: src/Support/Currency.php:698
+#: src/Support/Currency.php:727
 msgid "Zambian Kwacha"
 msgstr ""
 
-#: src/Support/Currency.php:699
+#: src/Support/Currency.php:728
 msgid "Tunisian Dinar"
 msgstr ""
 
@@ -11781,16 +11797,35 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Support/Errors/Translations/attributes.php:38
-#: src/Support/Errors/Translations/attributes.php:40
-msgid "Recipient email"
+#: orders/modules/Fulfillment/components/CustomsSection.js:283
+#: products/components/CustomsFields.js:28
+#: products/modules/Variations/Shipping.js:72
+msgid "HS code"
 msgstr ""
 
 #: src/Support/Errors/Translations/attributes.php:39
+#: products/components/CustomsFields.js:53
+#: products/modules/Variations/Shipping.js:76
+msgid "Country of origin"
+msgstr ""
+
+#: src/Support/Errors/Translations/attributes.php:40
+#: products/components/CustomsFields.js:41
+#: products/modules/Variations/Shipping.js:80
+msgid "Manufacturer code"
+msgstr ""
+
 #: src/Support/Errors/Translations/attributes.php:41
-msgid "Recipient phone"
+#: src/Support/Errors/Translations/attributes.php:43
+msgid "Recipient email"
 msgstr ""
 
 #: src/Support/Errors/Translations/attributes.php:42
+#: src/Support/Errors/Translations/attributes.php:44
+msgid "Recipient phone"
+msgstr ""
+
+#: src/Support/Errors/Translations/attributes.php:45
 msgid "Tax rate"
 msgstr ""
 
@@ -12335,30 +12370,63 @@ msgid "Failed to update the shipment. Please check for errors and try again."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:155
-msgid "Please add at least 2 tax components."
+#: shipping-labels/hooks/useBulkShippingFlow.js:497
+msgid "Fill in the customs declaration before getting rates."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:156
-msgid "You can add at most 5 tax components."
+msgid "The customs declaration is invalid. Please check for errors and try again."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:157
-msgid "Each tax component needs a label."
+msgid "The customs declaration cannot be changed after the label is purchased."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:158
-msgid "Tax component labels must be 50 characters or fewer."
+msgid "Please choose a valid contents type for the customs declaration."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:159
-msgid "Each tax component must have a different label."
+msgid "Please choose a valid undeliverable option for the customs declaration."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:160
-msgid "Each tax component rate must be greater than 0."
+msgid "Please choose a valid EEL/PFC code for the customs declaration."
 msgstr ""
 
 #: src/Support/Errors/Translations/codes.php:161
+msgid "Please choose a valid incoterm for the customs declaration."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:162
+msgid "This shipment changed after it was quoted. Choose a rate again to buy the label."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:163
+msgid "Please add at least 2 tax components."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:164
+msgid "You can add at most 5 tax components."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:165
+msgid "Each tax component needs a label."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:166
+msgid "Tax component labels must be 50 characters or fewer."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:167
+msgid "Each tax component must have a different label."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:168
+msgid "Each tax component rate must be greater than 0."
+msgstr ""
+
+#: src/Support/Errors/Translations/codes.php:169
 msgid "The tax component rates must add up to the tax rate."
 msgstr ""
 
@@ -13362,11 +13430,11 @@ msgstr ""
 msgid "Please try again."
 msgstr ""
 
-#: src/Sync/CustomerSyncService.php:47
+#: src/Sync/CustomerSyncService.php:46
 msgid "SureCart customer sync in progress"
 msgstr ""
 
-#: src/Sync/CustomerSyncService.php:48
+#: src/Sync/CustomerSyncService.php:47
 msgid "SureCart is syncing customers in the background. The process may take a little while, so please be patient."
 msgstr ""
 
@@ -13560,7 +13628,6 @@ msgstr ""
 
 #: src/WordPress/Admin/Menus/AdminMenuPageService.php:327
 #: src/WordPress/Admin/Menus/AdminMenuPageService.php:341
-#: templates/UpdateModel/index.js:40
 msgid "Complete Signup"
 msgstr ""
 
@@ -13888,7 +13955,7 @@ msgstr ""
 
 #: src/WordPress/Pages/PageService.php:127
 #: confirmation/order-confirmation.php:6
-#: settings/customer/CustomerSettings.js:330
+#: settings/customer/CustomerSettings.js:300
 msgid "Order Confirmation"
 msgstr ""
 
@@ -14391,19 +14458,6 @@ msgstr ""
 msgid "Limit result set to users with specific customer ids."
 msgstr ""
 
-#: admin/abandoned-orders/cta-banner.php:99
-msgid "Recover lost sales with abandoned checkouts."
-msgstr ""
-
-#: admin/abandoned-orders/cta-banner.php:102
-msgid "69% of shoppers abandon their checkouts before completing a purchase. Recover lost revenue with automated, high-converting emails."
-msgstr ""
-
-#: admin/abandoned-orders/cta-banner.php:105
-#: components/StorageLimitWarning.js:101
-msgid "Upgrade"
-msgstr ""
-
 #: admin/affiliation-payouts/index.php:12
 msgid "Affiliate Payouts"
 msgstr ""
@@ -14420,11 +14474,11 @@ msgstr ""
 #: products/modules/Collection/index.js:73
 #: settings/display-currency/components/DisplayCurrenciesSettings.js:241
 #: settings/processors/ManualPaymentMethods.js:80
-#: settings/shipping/method/ShippingMethods.js:114
+#: settings/shipping/method/ShippingMethods.js:102
 #: settings/shipping/parcel/ParcelTemplateForm.js:270
 #: settings/shipping/parcel/ParcelTemplates.js:171
 #: settings/shipping/profile/AddShippingProfile.js:103
-#: settings/shipping/rate/ShippingRateForm.js:555
+#: settings/shipping/rate/ShippingRateForm.js:527
 #: settings/shipping/warehouse/Warehouses.js:91
 #: settings/shipping/warehouse/Warehouses.js:124
 #: settings/subscription-preservation/Reasons.js:97
@@ -14467,7 +14521,7 @@ msgstr ""
 #: orders/modules/Fulfillment/components/PackageSelector/CarrierPackagePicker.js:159
 #: Blocks/ProductCollection/edit.js:279
 #: Blocks/ProductItemList/edit.js:331
-#: src/blocks/product-list-search/view.php:31
+#: src/blocks/product-list-search/view.php:29
 #: src/blocks/product-list-search/edit.js:29
 #: src/utilities/pattern-selection-modal.js:87
 #: sc-product-item-list.js:266
@@ -14508,7 +14562,7 @@ msgstr[1] ""
 #: bumps/CreateBump.js:111
 #: bumps/modules/NewCondition.js:169
 #: bundles/CreateBundle.js:102
-#: checkouts/CreateCheckout.js:358
+#: checkouts/CreateCheckout.js:353
 #: checkouts/modules/Address.js:152
 #: checkouts/modules/PaymentMethods.js:154
 #: checkouts/modules/Price.js:271
@@ -14547,8 +14601,8 @@ msgstr[1] ""
 #: licenses/modules/modals/EditKeyModal.js:132
 #: orders/modules/ContactInfo/EditContactInfo.js:164
 #: orders/modules/Fulfillment/components/AddTracking.js:117
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:476
-#: orders/modules/Fulfillment/CreateFulfillment.js:421
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:698
+#: orders/modules/Fulfillment/CreateFulfillment.js:443
 #: orders/modules/MetaDataModal.js:175
 #: orders/modules/OrderStatusConfirmModal.js:73
 #: orders/modules/Refund/CreateRefund.js:467
@@ -14590,25 +14644,25 @@ msgstr[1] ""
 #: settings/shipping/parcel/ParcelTemplates.js:407
 #: settings/shipping/profile/AddShippingProfile.js:111
 #: settings/shipping/profile/DeleteShippingProfile.js:78
-#: settings/shipping/rate/ShippingRateForm.js:462
+#: settings/shipping/rate/ShippingRateForm.js:447
 #: settings/shipping/warehouse/WarehouseForm.js:253
 #: settings/shipping/warehouse/Warehouses.js:160
 #: settings/shipping/zone/ConfirmDeleteZone.js:49
-#: settings/shipping/zone/ShippingZoneForm.js:371
+#: settings/shipping/zone/ShippingZoneForm.js:369
 #: settings/subscription-preservation/EditReason.js:149
-#: settings/subscription/SubscriptionSettings.js:668
+#: settings/subscription/SubscriptionSettings.js:631
 #: settings/tax-override/TaxOverrideDeleteModal.js:116
 #: settings/tax-override/TaxOverrideModal.js:290
 #: setup-guide/components/LaunchDialog.js:61
 #: setup-guide/components/WooImportDialog.js:139
 #: shipping-labels/components/BulkEditPopover.js:144
-#: shipping-labels/components/BulkShippingDrawer.js:458
-#: shipping-labels/components/BulkShippingDrawer.js:471
-#: shipping-labels/components/OrderConfigModal.js:299
-#: shipping-labels/components/PurchaseConfirmDialog.js:142
+#: shipping-labels/components/BulkShippingDrawer.js:464
+#: shipping-labels/components/BulkShippingDrawer.js:477
+#: shipping-labels/components/OrderConfigModal.js:326
+#: shipping-labels/components/PurchaseConfirmDialog.js:160
 #: subscriptions/edit/modules/Modals/UpdateAmount.js:41
 #: subscriptions/edit/modules/Modals/UpdatePrice.js:50
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:340
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:332
 #: subscriptions/edit/modules/PaymentMethod/EditPaymentMethod.js:185
 #: subscriptions/show/modules/modals/CancelUpdateModal.js:66
 #: subscriptions/show/modules/modals/CompleteSubscriptionModal.js:56
@@ -14645,19 +14699,7 @@ msgstr ""
 msgid "Search Bundles"
 msgstr ""
 
-#: admin/cancellation-insights/cta-banner.php:100
-msgid "The easiest thing you can do to increase subscription revenue."
-msgstr ""
-
-#: admin/cancellation-insights/cta-banner.php:103
-msgid "Automatically lower your subscription cancellation while making customers happy and saving more revenue with Subscription Saver."
-msgstr ""
-
-#: admin/cancellation-insights/cta-banner.php:106
-msgid "Get Subscription Saver"
-msgstr ""
-
-#: admin/cancellation-insights/index.php:20
+#: admin/cancellation-insights/index.php:11
 msgid "Cancellation Attempts"
 msgstr ""
 
@@ -14686,7 +14728,7 @@ msgstr ""
 #: router/NavigationConfirmProvider.js:204
 #: settings/SettingsBox.js:61
 #: settings/SettingsTemplate.js:89
-#: settings/shipping/zone/ShippingZoneForm.js:362
+#: settings/shipping/zone/ShippingZoneForm.js:360
 #: settings/tax-override/TaxOverrideModal.js:299
 #: src/blocks/checkout-order-bump-discount-badge/edit.js:14
 #: src/scripts/saved-items/index.js:246
@@ -15258,8 +15300,8 @@ msgstr ""
 #: Blocks/Coupon/deprecated.js:63
 #: Blocks/Coupon/edit.js:59
 #: Blocks/Coupon/edit.js:84
-#: src/blocks/cart-coupon/view.php:101
-#: src/blocks/cart-coupon/view.php:132
+#: src/blocks/cart-coupon/view.php:99
+#: src/blocks/cart-coupon/view.php:130
 #: src/blocks/checkout-coupon/view.php:10
 #: src/blocks/cart-coupon/edit.js:114
 #: src/blocks/cart-coupon/edit.js:168
@@ -15281,8 +15323,8 @@ msgstr ""
 #: Blocks/Coupon/edit.js:71
 #: Blocks/Coupon/edit.js:86
 #: components/ColorPopup.js:96
-#: src/blocks/cart-coupon/view.php:112
-#: src/blocks/cart-coupon/view.php:142
+#: src/blocks/cart-coupon/view.php:110
+#: src/blocks/cart-coupon/view.php:140
 #: src/blocks/checkout-coupon/view.php:11
 #: src/blocks/cart-coupon/edit.js:127
 #: src/blocks/cart-coupon/edit.js:180
@@ -15300,7 +15342,7 @@ msgstr ""
 #: checkouts/modules/Payment.js:94
 #: invoices/modules/Payment.js:130
 #: orders/modules/LineItems/index.js:263
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:219
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:211
 #: subscriptions/show/modules/LineItems/index.js:65
 #: Blocks/CartSubtotal/Block.php:29
 #: Blocks/Subtotal/Block.php:20
@@ -15316,7 +15358,7 @@ msgstr ""
 #: Blocks/Total/edit.js:88
 #: Blocks/Totals/edit.js:58
 #: Blocks/Upsell/UpsellTotals/edit.js:21
-#: src/blocks/cart-subtotal/view.php:14
+#: src/blocks/cart-subtotal/view.php:12
 #: src/blocks/checkout-subtotal-label/view.php:2
 #: src/blocks/checkout-total/view.php:2
 #: src/blocks/cart-items-subtotal/edit.js:12
@@ -15644,6 +15686,7 @@ msgid "Heirloom Wool Throw — Atlas & Field"
 msgstr ""
 
 #: patterns/product-heirloom-wool-throw.php:53
+#: orders/modules/Fulfillment/components/CustomsSection.js:280
 #: orders/modules/Refund/RefundHistory.js:135
 #: subscriptions/edit/modules/Price.js:115
 #: subscriptions/show/modules/CurrentPlan.js:91
@@ -15728,7 +15771,7 @@ msgid "Related Products Carousel"
 msgstr ""
 
 #: patterns/saved-items-dialog-content.php:14
-#: src/blocks/saved-items-dialog/view.php:13
+#: src/blocks/saved-items-dialog/view.php:12
 #: src/blocks/saved-items-dialog/edit.js:26
 msgid "Save to list"
 msgstr ""
@@ -15786,14 +15829,14 @@ msgstr ""
 #: settings/processors/ManualPaymentMethod.js:83
 #: settings/shipping/warehouse/WarehouseListItem.js:52
 #: settings/subscription-preservation/Reason.js:45
-#: subscriptions/edit/EditSubscription.js:215
+#: subscriptions/edit/EditSubscription.js:231
 #: subscriptions/show/modules/CurrentPlan.js:63
 #: subscriptions/show/modules/CurrentPlan.js:68
 #: subscriptions/show/modules/modals/PauseSubscriptionUntilModal.js:79
 #: subscriptions/show/modules/modals/PauseSubscriptionUntilModal.js:84
 #: subscriptions/show/modules/modals/RestoreSubscriptionAtModal.js:69
 #: subscriptions/show/modules/Tax.js:42
-#: subscriptions/show/ShowSubscription.js:118
+#: subscriptions/show/ShowSubscription.js:116
 #: upsell-funnels/modules/Upsell/Product.js:54
 #: sc-cart-form.js:74
 #: sc-charges-list.js:74
@@ -15961,17 +16004,19 @@ msgstr ""
 #: abandoned-checkouts/modules/LineItems/index.js:77
 #: invoices/modules/Payment.js:59
 #: orders/modules/LineItems/index.js:162
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:226
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:218
 #: subscriptions/show/modules/LineItems/index.js:72
 #: sc-order-confirmation-totals2.js:70
 #: sc-order.js:182
-msgid "Proration"
+#: sc-subscription-next-payment2.js:121
+#: sc-upcoming-invoice.js:231
+msgid "Proration Credit"
 msgstr ""
 
 #: abandoned-checkouts/modules/LineItems/index.js:85
 #: invoices/modules/Payment.js:68
 #: orders/modules/LineItems/index.js:171
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:234
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:226
 #: subscriptions/show/modules/LineItems/index.js:80
 #: sc-order-confirmation-totals2.js:73
 #: sc-order.js:185
@@ -15983,7 +16028,7 @@ msgstr ""
 #: abandoned-checkouts/modules/LineItems/index.js:95
 #: orders/modules/LineItems/index.js:294
 #: settings/dynamic-pricing/components/TargetStrategyRow.js:58
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:253
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:245
 #: subscriptions/show/modules/LineItems/index.js:96
 #: src/blocks/checkout-subtotal/view.php:4
 #: sc-order-confirmation-totals2.js:54
@@ -16156,8 +16201,8 @@ msgstr ""
 
 #: affiliation-referrals/EditAffiliationReferral.js:254
 #: affiliation-requests/EditAffiliationRequest.js:260
-#: invoices/Invoice.js:227
-#: subscriptions/show/ShowSubscription.js:435
+#: invoices/Invoice.js:225
+#: subscriptions/show/ShowSubscription.js:413
 msgid "Actions"
 msgstr ""
 
@@ -16225,6 +16270,8 @@ msgstr[1] ""
 
 #: affiliation-referrals/list/fields/index.js:22
 #: affiliation-referrals/list/fields/index.js:177
+#: orders/modules/Fulfillment/components/CustomsSection.js:458
+#: orders/modules/Fulfillment/utils/customs.js:24
 #: settings/tax-region/RegistrationForm.js:337
 #: settings/tax-region/TaxRegionSettings.js:284
 msgid "Automatic"
@@ -16275,6 +16322,7 @@ msgstr ""
 #: affiliation-referrals/modules/ReferralItems.js:74
 #: customers/modules/Licenses.js:78
 #: customers/modules/Purchases.js:72
+#: orders/modules/Fulfillment/components/CustomsSection.js:277
 #: orders/modules/Purchases.js:43
 #: products/modules/integrations/SelectIntegration.js:124
 #: subscriptions/show/modules/Purchases.js:44
@@ -16789,7 +16837,7 @@ msgstr ""
 #: affiliations/modules/Urls.js:28
 #: components/data-tables/affiliates/ClicksDataTable.js:44
 #: components/data-tables/affiliates/ClicksDataTable.js:53
-#: orders/modules/Fulfillment/CreateFulfillment.js:219
+#: orders/modules/Fulfillment/CreateFulfillment.js:235
 #: products/modules/BuyLink.js:92
 #: products/modules/Prices/Price/CopyInput.js:12
 #: settings/affiliation-protocol/AffiliationProtocolSettings.js:48
@@ -17167,7 +17215,7 @@ msgid "Apply a"
 msgstr ""
 
 #: auto-fees/modules/Rules.js:186
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:154
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:155
 #: sc-price-range2.js:39
 msgid "to"
 msgstr ""
@@ -17574,7 +17622,7 @@ msgstr ""
 #: settings/mcp/connect/CreatePasswordButton.js:59
 #: settings/mcp/connect/HelperPluginCheck.js:44
 #: store/notices/reducer.js:25
-#: store/ui/reducer.js:138
+#: store/ui/reducer.js:130
 #: upsell-funnels/CreateFunnel.js:41
 #: util.js:128
 #: sc-checkout-stock-alert2.js:232
@@ -17789,8 +17837,8 @@ msgstr ""
 #: bumps/modules/Preview.js:16
 #: products/modules/BuyLink.js:387
 #: settings/display-currency/components/DisplayCurrenciesSettings.js:132
-#: settings/subscription-preservation/PreservationSettings.js:222
-#: settings/subscription-preservation/PreservationSettings.js:270
+#: settings/subscription-preservation/PreservationSettings.js:211
+#: settings/subscription-preservation/PreservationSettings.js:259
 msgid "Preview"
 msgstr ""
 
@@ -17935,13 +17983,13 @@ msgstr ""
 msgid "This order has already been created. Please create a new order."
 msgstr ""
 
-#: checkouts/CreateCheckout.js:231
-#: checkouts/CreateCheckout.js:248
-#: checkouts/CreateCheckout.js:351
+#: checkouts/CreateCheckout.js:230
+#: checkouts/CreateCheckout.js:243
+#: checkouts/CreateCheckout.js:346
 msgid "Create Order"
 msgstr ""
 
-#: checkouts/CreateCheckout.js:311
+#: checkouts/CreateCheckout.js:306
 #: subscriptions/show/modules/modals/ConfirmRevokeModal.js:95
 #: subscriptions/show/modules/modals/PayOffSubscriptionModal.js:60
 #: subscriptions/show/modules/modals/RestoreSubscriptionModal.js:58
@@ -17949,20 +17997,20 @@ msgstr ""
 msgid "Confirm Charge"
 msgstr ""
 
-#: checkouts/CreateCheckout.js:312
-#: checkouts/CreateCheckout.js:332
+#: checkouts/CreateCheckout.js:307
+#: checkouts/CreateCheckout.js:327
 msgid "Confirm Manual Payment"
 msgstr ""
 
-#: checkouts/CreateCheckout.js:319
+#: checkouts/CreateCheckout.js:314
 msgid "This will charge the customer %s."
 msgstr ""
 
-#: checkouts/CreateCheckout.js:327
+#: checkouts/CreateCheckout.js:322
 msgid "Are you sure you want to continue?"
 msgstr ""
 
-#: checkouts/CreateCheckout.js:336
+#: checkouts/CreateCheckout.js:331
 msgid "This will create an order that requires a manual payment (i.e. cash or check). Once you create this order it is not possible to pay it another way. Do you want to continue?"
 msgstr ""
 
@@ -18027,7 +18075,7 @@ msgstr ""
 #: orders/modules/LineItems/index.js:284
 #: products/components/price/parts/Trial.js:23
 #: products/modules/Prices/Price/Header.js:42
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:245
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:237
 #: subscriptions/edit/modules/Trial.js:8
 #: subscriptions/edit/modules/Trial.js:14
 #: subscriptions/edit/modules/UpcomingPeriod.js:69
@@ -18104,7 +18152,7 @@ msgstr ""
 #: products/modules/SingleDownload.js:330
 #: settings/brand/Logo.js:112
 #: settings/shipping/profile/Products.js:314
-#: settings/shipping/zone/ShippingZone.js:266
+#: settings/shipping/zone/ShippingZone.js:260
 #: shipping-labels/components/RateRow.js:193
 #: subscriptions/edit/modules/Trial.js:32
 #: Blocks/CheckoutForm/components/PriceChoice.js:80
@@ -18154,7 +18202,7 @@ msgstr ""
 #: checkouts/modules/PaymentMethods.js:150
 #: components/DatePicker.js:101
 #: components/DateTimePicker.js:110
-#: components/MediaLibrary/index.js:381
+#: components/MediaLibrary/index.js:358
 #: invoices/modules/PaymentMethods.js:164
 #: Blocks/CheckoutForm/components/Empty.js:143
 #: src/blocks/product-list-related/list-placeholder.js:90
@@ -18316,7 +18364,7 @@ msgstr ""
 
 #: components/affiliates/commission/CommissionStructure.js:50
 #: settings/shipping/rate/ShippingRateCondition.js:108
-#: settings/shipping/rate/ShippingRateForm.js:597
+#: settings/shipping/rate/ShippingRateForm.js:565
 msgid "Flat Rate"
 msgstr ""
 
@@ -18350,7 +18398,7 @@ msgstr ""
 
 #: components/affiliates/commission/CommissionStructure.js:149
 #: components/affiliates/commission/CommissionStructure.js:191
-#: products/components/price/parts/Trial.js:54
+#: products/components/price/parts/Trial.js:48
 #: settings/abandoned/AbandonedSettings.js:251
 #: settings/abandoned/AbandonedSettings.js:380
 msgid "Days"
@@ -18380,7 +18428,7 @@ msgstr ""
 #: setup-guide/components/WooImportDialog.js:127
 #: index.php:204
 #: src/blocks/customer-saved-items/view.php:305
-#: src/blocks/saved-items-dialog/view.php:22
+#: src/blocks/saved-items-dialog/view.php:20
 #: src/blocks/cart-close-button/edit.js:83
 #: sc-dialog2.js:164
 #: sc-drawer2.js:149
@@ -18510,7 +18558,7 @@ msgstr ""
 #: orders/modules/LineItems/index.js:214
 #: orders/modules/Refund/CreateRefund.js:464
 #: orders/Order.js:419
-#: settings/customer/CustomerSettings.js:450
+#: settings/customer/CustomerSettings.js:416
 #: store/add-entities.js:358
 msgid "Refund"
 msgstr ""
@@ -18540,7 +18588,7 @@ msgstr ""
 #: components/data-tables/purchases-data-table/purchase-item.js:33
 #: reviews/modules/Product.js:57
 #: Blocks/CheckoutForm/components/ProductChoice.js:220
-#: src/blocks/cart-items/view.php:40
+#: src/blocks/cart-items/view.php:38
 #: src/blocks/cart-line-item-quantity/static.php:2
 #: src/blocks/checkout-line-item-quantity/view.php:11
 #: src/blocks/checkout-line-item-quantity/view.php:66
@@ -18582,7 +18630,7 @@ msgstr ""
 
 #: components/data-tables/subscriptions-data-table/Cancel.js:111
 #: components/subscriptions/Cancel.js:61
-#: settings/subscription/SubscriptionSettings.js:131
+#: settings/subscription/SubscriptionSettings.js:129
 #: subscriptions/show/modules/modals/CancelSubscriptionModal.js:60
 msgid "Immediately"
 msgstr ""
@@ -18591,7 +18639,7 @@ msgstr ""
 #: components/data-tables/subscriptions-data-table/subscription-item.js:113
 #: components/data-tables/subscriptions-data-table/UnCancel.js:61
 #: components/subscriptions/Cancel.js:92
-#: subscriptions/show/ShowSubscription.js:212
+#: subscriptions/show/ShowSubscription.js:210
 msgid "Don't Cancel"
 msgstr ""
 
@@ -18641,7 +18689,7 @@ msgstr ""
 #: components/data-tables/subscriptions-data-table/subscription-item.js:112
 #: components/data-tables/subscriptions-data-table/UnCancel.js:60
 #: subscriptions/show/modules/modals/PauseSubscriptionUntilModal.js:158
-#: subscriptions/show/ShowSubscription.js:298
+#: subscriptions/show/ShowSubscription.js:296
 #: sc-subscription.js:199
 msgid "Don't Pause"
 msgstr ""
@@ -18707,13 +18755,13 @@ msgstr ""
 #: onboarding/complete-site/PreviewModal.js:196
 #: ui/SimplePagination.js:26
 #: ui/SimplePagination.js:38
-#: src/blocks/cart-order-bump-pagination-previous/view.php:15
+#: src/blocks/cart-order-bump-pagination-previous/view.php:13
 msgid "Previous page"
 msgstr ""
 
 #: components/dataview-list/ListFooter.js:155
 #: onboarding/complete-site/PreviewModal.js:223
-#: src/blocks/cart-order-bump-pagination-next/view.php:15
+#: src/blocks/cart-order-bump-pagination-next/view.php:13
 msgid "Next page"
 msgstr ""
 
@@ -18765,9 +18813,9 @@ msgstr ""
 #: onboarding/steps/Selling.js:85
 #: onboarding/steps/StoreDetails.js:117
 #: settings/mcp/connect/ConnectWizard.js:251
-#: settings/shipping/rate/ShippingRateForm.js:453
-#: shipping-labels/components/BulkShippingDrawer.js:483
-#: shipping-labels/components/OrderConfigModal.js:189
+#: settings/shipping/rate/ShippingRateForm.js:438
+#: shipping-labels/components/BulkShippingDrawer.js:489
+#: shipping-labels/components/OrderConfigModal.js:204
 #: Blocks/Form/components/Setup.js:64
 msgid "Back"
 msgstr ""
@@ -18797,11 +18845,11 @@ msgstr ""
 msgid "Could not download the file."
 msgstr ""
 
-#: components/MediaLibrary/index.js:115
+#: components/MediaLibrary/index.js:116
 msgid "Drop files to upload"
 msgstr ""
 
-#: components/MediaLibrary/index.js:117
+#: components/MediaLibrary/index.js:118
 #: onboarding/steps/Details.js:121
 #: Blocks/ExpressPayment/Block.php:23
 #: Blocks/ExpressPayment/edit.js:19
@@ -18809,60 +18857,56 @@ msgstr ""
 msgid "or"
 msgstr ""
 
-#: components/MediaLibrary/index.js:123
+#: components/MediaLibrary/index.js:124
 msgid "Select Files"
 msgstr ""
 
-#: components/MediaLibrary/index.js:132
-msgid "Maximum upload file size:"
-msgstr ""
-
-#: components/MediaLibrary/index.js:148
+#: components/MediaLibrary/index.js:138
 #: components/MediaLibrary/Preview.js:160
 msgid "Added"
 msgstr ""
 
-#: components/MediaLibrary/index.js:226
+#: components/MediaLibrary/index.js:216
 msgid "Upload Media"
 msgstr ""
 
-#: components/MediaLibrary/index.js:228
+#: components/MediaLibrary/index.js:218
 msgid "or drag and drop a file to upload."
 msgstr ""
 
-#: components/MediaLibrary/index.js:232
-msgid "Max"
+#: components/MediaLibrary/index.js:227
+msgid "Storage limits"
 msgstr ""
 
-#: components/MediaLibrary/index.js:293
+#: components/MediaLibrary/index.js:278
 #: src/blocks/product-media/slideshow.php:45
-#: src/blocks/product-pagination-previous/view.php:11
-#: src/blocks/product-review-pagination-previous/view.php:11
+#: src/blocks/product-pagination-previous/view.php:10
+#: src/blocks/product-review-pagination-previous/view.php:10
 msgid "Previous Page"
 msgstr ""
 
-#: components/MediaLibrary/index.js:301
+#: components/MediaLibrary/index.js:286
 #: src/blocks/product-media/slideshow.php:83
-#: src/blocks/product-pagination-next/view.php:11
-#: src/blocks/product-review-pagination-next/view.php:11
+#: src/blocks/product-pagination-next/view.php:10
+#: src/blocks/product-review-pagination-next/view.php:10
 msgid "Next Page"
 msgstr ""
 
-#: components/MediaLibrary/index.js:333
+#: components/MediaLibrary/index.js:318
 msgid "SureCart Media"
 msgstr ""
 
-#: components/MediaLibrary/index.js:339
+#: components/MediaLibrary/index.js:324
 #: components/MediaLibrary/MediaItem.js:97
 msgid "Private"
 msgstr ""
 
-#: components/MediaLibrary/index.js:346
+#: components/MediaLibrary/index.js:331
 #: components/MediaLibrary/MediaItem.js:95
 msgid "Public"
 msgstr ""
 
-#: components/MediaLibrary/index.js:383
+#: components/MediaLibrary/index.js:360
 #: sc-purchase-downloads-list2.js:59
 msgid "%s file"
 msgid_plural "%s files"
@@ -18888,8 +18932,8 @@ msgstr ""
 #: components/MediaLibrary/Preview.js:186
 #: forms/list/fields/index.js:43
 #: reviews/modules/Details.js:37
-#: settings/subscription-preservation/PreservationSettings.js:232
-#: settings/subscription-preservation/PreservationSettings.js:279
+#: settings/subscription-preservation/PreservationSettings.js:221
+#: settings/subscription-preservation/PreservationSettings.js:268
 #: upsell-funnels/modules/Upsell/EditUpsell.js:126
 #: Blocks/Card/edit.js:34
 #: Blocks/Dashboard/CustomerBillingDetails/edit.js:24
@@ -19009,14 +19053,6 @@ msgstr ""
 msgid "Search for a product..."
 msgstr ""
 
-#: components/StorageLimitWarning.js:70
-msgid "of"
-msgstr ""
-
-#: components/StorageLimitWarning.js:91
-msgid "Your storage space is low"
-msgstr ""
-
 #: components/subscriptions/CancelPendingUpdate.js:62
 msgid "Change Product And Increase Quantity"
 msgstr ""
@@ -19055,23 +19091,6 @@ msgstr ""
 #: templates/UpdateModel/UnsavedChangesWarning.js:38
 #: upsell-funnels/modules/Upsell/EditUpsell.js:72
 msgid "You have unsaved changes. If you proceed, they will be lost."
-msgstr ""
-
-#: components/UpgradeModal.js:19
-#: sc-upgrade-required.js:24
-#: sc-upgrade-required.js:27
-msgid "Boost Your Revenue"
-msgstr ""
-
-#: components/UpgradeModal.js:25
-#: sc-upgrade-required.js:27
-msgid "Unlock revenue boosting features when you upgrade your plan!"
-msgstr ""
-
-#: components/UpgradeModal.js:41
-#: templates/UpdateModel/index.js:41
-#: sc-feature-demo-banner.js:13
-msgid "Upgrade Your Plan"
 msgstr ""
 
 #: components/UserSelect.js:57
@@ -19642,8 +19661,8 @@ msgid "Update Address"
 msgstr ""
 
 #: customers/modules/Notifications.js:9
-#: settings/customer/CustomerSettings.js:62
-#: settings/customer/CustomerSettings.js:111
+#: settings/customer/CustomerSettings.js:56
+#: settings/customer/CustomerSettings.js:105
 #: settings/SettingsSidebar.js:76
 #: shipping-labels/components/NotificationsSection.js:29
 #: index2.js:63
@@ -20027,7 +20046,7 @@ msgstr ""
 #: orders/modules/OrderCancelConfirmModal.js:57
 #: orders/modules/OrderStatusConfirmModal.js:61
 #: orders/modules/ReturnRequest/ReturnCancelConfirmModal.js:51
-#: settings/subscription/SubscriptionSettings.js:658
+#: settings/subscription/SubscriptionSettings.js:621
 #: subscriptions/show/modules/modals/CancelSubscriptionModal.js:42
 #: subscriptions/show/modules/modals/CancelUpdateModal.js:44
 #: subscriptions/show/modules/modals/CompleteSubscriptionModal.js:41
@@ -20150,11 +20169,11 @@ msgstr ""
 msgid "View Invoice Payment Page"
 msgstr ""
 
-#: invoices/Invoice.js:347
+#: invoices/Invoice.js:344
 msgid "This will charge the customer immediately and create a new order."
 msgstr ""
 
-#: invoices/Invoice.js:351
+#: invoices/Invoice.js:348
 msgid "This will lock the invoice and prepare it for payment."
 msgstr ""
 
@@ -20544,7 +20563,7 @@ msgid "Edit License Key"
 msgstr ""
 
 #: licenses/modules/Details/index.js:75
-#: products/modules/Licensing.js:63
+#: products/modules/Licensing.js:59
 #: products/modules/Variations/Licensing.js:76
 msgid "Activation Limit"
 msgstr ""
@@ -21104,14 +21123,14 @@ msgstr ""
 
 #: orders/list/fields/index.js:41
 #: orders/modules/Fulfillment/components/ShipmentConfirmation.js:37
-#: orders/modules/Fulfillment/utils.js:14
+#: orders/modules/Fulfillment/utils.js:19
 #: sc-fulfillment-shipping-status-badge2.js:11
 #: sc-order-shipment-badge2.js:12
 msgid "Label Purchased"
 msgstr ""
 
 #: orders/list/fields/index.js:44
-#: orders/modules/Fulfillment/utils.js:16
+#: orders/modules/Fulfillment/utils.js:21
 #: sc-fulfillment-shipping-status-badge2.js:12
 #: sc-order-shipment-badge2.js:13
 msgid "In Transit"
@@ -21130,7 +21149,7 @@ msgid "Partially Returned"
 msgstr ""
 
 #: orders/list/fields/index.js:55
-#: orders/modules/Fulfillment/utils.js:18
+#: orders/modules/Fulfillment/utils.js:23
 #: sc-fulfillment-shipping-status-badge2.js:13
 #: sc-order-return-badge.js:9
 msgid "Returned"
@@ -21192,19 +21211,19 @@ msgstr ""
 msgid "Send notification"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/CarrierMessages.js:96
+#: orders/modules/Fulfillment/components/CarrierMessages.js:103
 msgid "%d shipping issue"
 msgid_plural "%d shipping issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: orders/modules/Fulfillment/components/CarrierMessages.js:105
+#: orders/modules/Fulfillment/components/CarrierMessages.js:112
 msgid "%d carrier note"
 msgid_plural "%d carrier notes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: orders/modules/Fulfillment/components/CarrierMessages.js:168
+#: orders/modules/Fulfillment/components/CarrierMessages.js:176
 msgid "Notes from carriers that returned rates"
 msgstr ""
 
@@ -21310,6 +21329,117 @@ msgstr ""
 
 #: orders/modules/Fulfillment/components/CustomFulfillmentTab.js:45
 msgid "No shipping required."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:34
+msgid "Consumer"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:35
+msgid "Business"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:197
+#: shipping-labels/utils.js:170
+msgid "Customs"
+msgstr ""
+
+#. translators: 1: origin country name, 2: destination country name
+#: orders/modules/Fulfillment/components/CustomsSection.js:202
+msgid "Shipping from %1$s to %2$s needs a customs declaration. We filled it in from your products."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:216
+msgid "Contents"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:223
+msgid "Recipient"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:239
+msgid "Describe contents"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:240
+msgid "For example, protein powder and candles"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:250
+msgid "Customs officers read this. Use plain words."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:273
+msgid "Items being declared"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:286
+msgid "Origin"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:289
+msgid "Mfr code"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:333
+msgid "Missing"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:349
+#: orders/modules/Fulfillment/components/ShipmentForm.js:244
+msgid "Add origin"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:374
+msgid "Consumer shipments into the EU need a SKU and a manufacturer code on every item. Some carriers refuse the label without them. Add them, or set Recipient to Business."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:416
+msgid "More options"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:441
+msgid "Incoterm"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:442
+msgid "Optional. Some carriers only return rates with one."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:453
+msgid "EEL / PFC"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:454
+msgid "US exports only. Automatic picks the usual exemption."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:466
+msgid "AES ITN"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:467
+msgid "X + 14 digits"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:474
+msgid "The Internal Transaction Number from your AES filing."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:483
+msgid "If undeliverable"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:494
+msgid "Signed by"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:498
+msgid "The person certifying this declaration."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/CustomsSection.js:506
+msgid "By buying this label you certify this declaration is accurate."
 msgstr ""
 
 #: orders/modules/Fulfillment/components/FulfilledCardActions.js:43
@@ -21468,7 +21598,7 @@ msgstr ""
 #: orders/modules/Fulfillment/components/PackageSelector/index.js:382
 #: settings/shipping/parcel/CarrierParcelSelect.js:85
 #: settings/shipping/parcel/ParcelTemplateForm.js:68
-#: shipping-labels/utils.js:48
+#: shipping-labels/utils.js:58
 msgid "Carrier package"
 msgstr ""
 
@@ -21513,7 +21643,7 @@ msgid "Clear selected package"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/ShipmentConfirmation.js:36
-#: orders/modules/Fulfillment/utils.js:11
+#: orders/modules/Fulfillment/utils.js:16
 #: sc-fulfillment-shipping-status-badge2.js:15
 msgid "Label Voided"
 msgstr ""
@@ -21536,7 +21666,7 @@ msgstr ""
 #: products/modules/Variations/EditVariant.js:232
 #: products/modules/Variations/VariantOption.js:226
 #: shipping-labels/components/BulkEditPopover.js:151
-#: shipping-labels/components/BulkShippingDrawer.js:470
+#: shipping-labels/components/BulkShippingDrawer.js:476
 #: Blocks/ProductCollection/modules/EditLayoutConfig.js:60
 #: Blocks/ProductItemList/modules/EditLayoutConfig.js:58
 #: src/blocks/saved-items-dialog/controller.php:2
@@ -21545,60 +21675,88 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:342
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:517
 msgid "Shipment details"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:343
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:518
 msgid "Buy shipping label"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:344
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:519
 #: shipping-labels/components/RateRow.js:190
 msgid "Edit shipment"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:431
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:649
 #: shipping-labels/components/BulkEditBar.js:194
-#: shipping-labels/components/OrderConfigModal.js:284
+#: shipping-labels/components/OrderConfigModal.js:311
 msgid "Label file type"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:469
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:691
 msgid "Purchase label"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentDrawer.js:489
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:713
+msgid "Re-quote to apply customs changes."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:728
+msgid "Rates were updated for your changes. Check the selected rate, then purchase again."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/ShipmentDrawer.js:732
 msgid "Select a shipping rate to continue."
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentForm.js:130
+#: orders/modules/Fulfillment/components/ShipmentForm.js:132
 #: settings/shipping-providers/ShippingProvidersSettings.js:71
 #: settings/shipping/rate/constants.js:20
 msgid "Shippo"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentForm.js:151
+#: orders/modules/Fulfillment/components/ShipmentForm.js:153
 #: orders/modules/Fulfillment/components/ShippingDateSelector.js:211
 #: Blocks/CheckoutForm/components/PriceChoice.js:46
 #: components/SelectProduct.js:52
 msgid "Custom"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentForm.js:200
+#: orders/modules/Fulfillment/components/ShipmentForm.js:202
 msgid "Rates will be quoted for this carrier only — change the package to compare other carriers."
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentForm.js:237
+#: orders/modules/Fulfillment/components/ShipmentForm.js:240
+msgid "International shipments need a country of origin for every product."
+msgstr ""
+
+#: orders/modules/Fulfillment/components/ShipmentForm.js:259
 msgid "Notify customer of shipment"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/ShipmentForm.js:239
+#: orders/modules/Fulfillment/components/ShipmentForm.js:261
 msgid "Send shipment details to your customer now"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/ShipmentFulfillmentTab.js:53
 msgid "default"
+msgstr ""
+
+#. translators: %d: number of distinct products
+#: orders/modules/Fulfillment/components/ShipmentItems.js:87
+#: settings/shipping/profile/ShippingProfileListItem.js:40
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: orders/modules/Fulfillment/components/ShipmentItems.js:121
+msgid "Hide items"
+msgstr ""
+
+#: orders/modules/Fulfillment/components/ShipmentItems.js:122
+msgid "Show items"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/ShipmentRates.js:74
@@ -21663,32 +21821,32 @@ msgid "Add another tracking number"
 msgstr ""
 
 #: orders/modules/Fulfillment/constants.js:14
-#: products/modules/Shipping.js:21
-#: products/modules/Variations/Shipping.js:32
+#: products/modules/Shipping.js:22
+#: products/modules/Variations/Shipping.js:33
 #: settings/shipping/parcel/ParcelTemplateForm.js:34
 #: settings/shipping/rate/constants.js:30
 msgid "oz"
 msgstr ""
 
 #: orders/modules/Fulfillment/constants.js:15
-#: products/modules/Shipping.js:19
-#: products/modules/Variations/Shipping.js:30
+#: products/modules/Shipping.js:20
+#: products/modules/Variations/Shipping.js:31
 #: settings/shipping/parcel/ParcelTemplateForm.js:32
 #: settings/shipping/rate/constants.js:28
 msgid "lb"
 msgstr ""
 
 #: orders/modules/Fulfillment/constants.js:16
-#: products/modules/Shipping.js:22
-#: products/modules/Variations/Shipping.js:33
+#: products/modules/Shipping.js:23
+#: products/modules/Variations/Shipping.js:34
 #: settings/shipping/parcel/ParcelTemplateForm.js:35
 #: settings/shipping/rate/constants.js:31
 msgid "g"
 msgstr ""
 
 #: orders/modules/Fulfillment/constants.js:17
-#: products/modules/Shipping.js:20
-#: products/modules/Variations/Shipping.js:31
+#: products/modules/Shipping.js:21
+#: products/modules/Variations/Shipping.js:32
 #: settings/shipping/parcel/ParcelTemplateForm.js:33
 #: settings/shipping/rate/constants.js:29
 msgid "kg"
@@ -21704,78 +21862,82 @@ msgstr ""
 msgid "cm"
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:53
-#: shipping-labels/hooks/useBulkShipmentValidation.js:24
+#: orders/modules/Fulfillment/CreateFulfillment.js:55
+#: shipping-labels/hooks/useBulkShipmentValidation.js:29
 msgid "Select at least one item to fulfill before proceeding."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:57
+#: orders/modules/Fulfillment/CreateFulfillment.js:59
 msgid "Loading shipping providers…"
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:59
+#: orders/modules/Fulfillment/CreateFulfillment.js:61
 msgid "Shipping provider is required. Please configure it in <a>Settings → Shipping</a>."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:66
+#: orders/modules/Fulfillment/CreateFulfillment.js:68
 msgid "Shippo is connected but not enabled, so labels cannot be purchased. Enable it in <a>Settings → Shipping</a>, or enter tracking manually in the Tracking fields above."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:77
+#: orders/modules/Fulfillment/CreateFulfillment.js:79
 msgid "This is a live order, but no live-mode shipping provider is connected. Connect Shippo in live mode from <a>Settings → Shipping</a>, or enter tracking manually in the Tracking fields above."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:81
+#: orders/modules/Fulfillment/CreateFulfillment.js:83
 msgid "This is a test order, but no test-mode shipping provider is connected. Connect Shippo in test mode from <a>Settings → Shipping</a>, or enter tracking manually in the Tracking fields above."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:87
+#: orders/modules/Fulfillment/CreateFulfillment.js:89
 msgid "Choose a carrier package, saved template, or custom size to continue."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:91
+#: orders/modules/Fulfillment/CreateFulfillment.js:93
 msgid "From address is incomplete. Add a street address, city, and country for the sender."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:95
+#: orders/modules/Fulfillment/CreateFulfillment.js:97
 msgid "From address needs a phone number — carriers require one for the sender."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:99
+#: orders/modules/Fulfillment/CreateFulfillment.js:101
 msgid "To address is incomplete. Add a street address, city, and country for the recipient."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:103
+#: orders/modules/Fulfillment/CreateFulfillment.js:105
 msgid "Most carriers require a recipient phone number and may not return rates without one."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:107
+#: orders/modules/Fulfillment/CreateFulfillment.js:109
+msgid "A product in this shipment has no country of origin. Add it to the products listed above to get rates."
+msgstr ""
+
+#: orders/modules/Fulfillment/CreateFulfillment.js:113
 msgid "To address needs an email — carriers require one for the recipient."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:224
+#: orders/modules/Fulfillment/CreateFulfillment.js:240
 #: products/modules/BuyLink.js:97
 #: products/modules/Prices/Price/CopyInput.js:17
 msgid "Error copying to clipboard."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:286
+#: orders/modules/Fulfillment/CreateFulfillment.js:308
 msgid "Fulfillment created. Buy a label to finish."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:321
+#: orders/modules/Fulfillment/CreateFulfillment.js:343
 msgid "Fulfillment created."
 msgstr ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:356
-#: orders/modules/Fulfillment/CreateFulfillment.js:405
+#: orders/modules/Fulfillment/CreateFulfillment.js:378
+#: orders/modules/Fulfillment/CreateFulfillment.js:427
 #: orders/modules/Fulfillment/Unfulfilled.js:118
 msgid "Fulfill Item"
 msgid_plural "Fulfill Items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: orders/modules/Fulfillment/CreateFulfillment.js:404
+#: orders/modules/Fulfillment/CreateFulfillment.js:426
 msgid "Fulfill & get rates"
 msgstr ""
 
@@ -21831,24 +21993,119 @@ msgid_plural "Fulfill %d Items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: orders/modules/Fulfillment/utils.js:12
+#: orders/modules/Fulfillment/utils.js:17
 msgid "Unshippable"
 msgstr ""
 
-#: orders/modules/Fulfillment/utils.js:380
+#: orders/modules/Fulfillment/utils.js:449
 msgid "Cheapest"
 msgstr ""
 
-#: orders/modules/Fulfillment/utils.js:381
+#: orders/modules/Fulfillment/utils.js:450
 msgid "Best Value"
 msgstr ""
 
-#: orders/modules/Fulfillment/utils.js:382
+#: orders/modules/Fulfillment/utils.js:451
 msgid "Fastest"
 msgstr ""
 
-#: orders/modules/Fulfillment/utils.js:438
+#: orders/modules/Fulfillment/utils.js:507
 msgid "%d days"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:10
+msgid "Merchandise"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:11
+msgid "Gift"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:12
+msgid "Sample"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:13
+msgid "Documents"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:14
+msgid "Returned goods"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:17
+msgid "Humanitarian donation"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:27
+msgid "Exempt: under $2,500 (NOEEI 30.37a)"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:29
+msgid "NOEEI 30.37(h)"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:30
+msgid "NOEEI 30.37(f)"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:33
+msgid "Exempt: shipping to Canada (NOEEI 30.36)"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:37
+msgid "I filed with AES (enter ITN)"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:42
+msgid "Return to sender"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:43
+msgid "Abandon"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:48
+msgid "DDP — Delivered duty paid"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:49
+msgid "DDU — Delivered duty unpaid"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:50
+msgid "FCA — Free carrier"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:51
+msgid "DAP — Delivered at place"
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:52
+msgid "eDAP"
+msgstr ""
+
+#. translators: %s: Incoterm, e.g. None
+#: orders/modules/Fulfillment/utils/customs.js:214
+msgid "Incoterm: %s"
+msgstr ""
+
+#. translators: %s: EEL/PFC option, e.g. Automatic
+#: orders/modules/Fulfillment/utils/customs.js:219
+msgid "Export filing: %s"
+msgstr ""
+
+#. translators: %s: one or more product names
+#: orders/modules/Fulfillment/utils/customs.js:494
+msgid "USPS accepts only letters and digits in a Manufacturer code. Remove other characters from the code for %s, or choose another carrier."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:500
+msgid "USPS accepts only letters and digits in a Manufacturer code, and a product's Manufacturer code in this shipment has other characters. Remove them, or choose another carrier."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/customs.js:520
+msgid "USPS limits each customs item description to 30 characters. It's built from the product name and its variant options, and an item in this shipment is longer. Choose another carrier, or shorten the product or variant option names."
 msgstr ""
 
 #: orders/modules/Fulfillment/utils/package.js:122
@@ -21901,10 +22158,42 @@ msgid "Open the From address panel and add a phone number for the sender."
 msgstr ""
 
 #: orders/modules/Fulfillment/utils/validationMessages.js:56
-msgid "To contact email is required for shipping labels."
+msgid "Every product in an international shipment needs a country of origin."
 msgstr ""
 
 #: orders/modules/Fulfillment/utils/validationMessages.js:60
+msgid "Open each product flagged as missing a country of origin and set it under Shipping."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:66
+msgid "Add who is signing the declaration."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:70
+msgid "Enter the name of the person certifying it under Signed by in the Customs section."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:74
+msgid "Describe what is in the package."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:78
+msgid "Contents is set to Other, so the Customs section needs a plain description."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:82
+msgid "Enter the ITN from your AES filing."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:86
+msgid "Add it under More options in the Customs section, or choose a different EEL/PFC option."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:90
+msgid "To contact email is required for shipping labels."
+msgstr ""
+
+#: orders/modules/Fulfillment/utils/validationMessages.js:94
 msgid "Open the To address panel and add an email for the recipient."
 msgstr ""
 
@@ -22339,7 +22628,7 @@ msgstr ""
 #: products/components/SelectInstantCheckoutTemplate/index.js:111
 #: products/components/SelectInstantCheckoutTemplate/index.js:158
 #: products/modules/Template.js:124
-#: shipping-labels/utils.js:42
+#: shipping-labels/utils.js:52
 #: upsell-funnels/components/SelectTemplate/index.js:63
 #: upsell-funnels/components/SelectTemplatePart/index.js:64
 #: src/blocks/cart-order-bump-template/index.js:24
@@ -22395,7 +22684,7 @@ msgid "Manage all template parts"
 msgstr ""
 
 #: product-collections/components/SelectTemplatePart/index.js:124
-#: settings/brand/BrandSettings.js:104
+#: settings/brand/BrandSettings.js:100
 msgid "Theme"
 msgstr ""
 
@@ -22744,6 +23033,18 @@ msgstr ""
 msgid "Save your changes before going to the editor?"
 msgstr ""
 
+#: products/components/CustomsFields.js:29
+msgid "Harmonized System tariff code: 6 to 10 digits, for example 8518.30. Needed for international shipping labels."
+msgstr ""
+
+#: products/components/CustomsFields.js:42
+msgid "Required with the SKU for consumer shipments into the EU. USPS accepts only letters and digits."
+msgstr ""
+
+#: products/components/CustomsFields.js:54
+msgid "Where the product was made, not where it ships from."
+msgstr ""
+
 #: products/components/DuplicateModel.js:20
 #: products/components/product/ActionsDropdown.js:88
 msgid "Are you sure you wish to duplicate?"
@@ -22783,7 +23084,7 @@ msgstr ""
 msgid "Maximum price"
 msgstr ""
 
-#: products/components/price/parts/Advanced.js:9
+#: products/components/price/parts/Advanced.js:10
 #: products/modules/Advanced.js:7
 #: settings/SettingsSidebar.js:169
 msgid "Advanced"
@@ -22858,6 +23159,15 @@ msgstr ""
 msgid "Monthly, Basic Plan, etc."
 msgstr ""
 
+#: products/components/price/parts/ProrationMethod.js:15
+#: subscriptions/edit/modules/ProrationMethodSelect.js:33
+msgid "Proration method"
+msgstr ""
+
+#: products/components/price/parts/ProrationMethod.js:16
+msgid "Applies to every future switch to this price, including updates already scheduled."
+msgstr ""
+
 #: products/components/price/parts/RecurringAmount.js:23
 msgid "then cancels"
 msgstr ""
@@ -22898,23 +23208,23 @@ msgstr ""
 msgid "Compare at price"
 msgstr ""
 
-#: products/components/price/parts/SetupFee.js:18
+#: products/components/price/parts/SetupFee.js:17
 msgid "Setup fee"
 msgstr ""
 
-#: products/components/price/parts/SetupFee.js:19
+#: products/components/price/parts/SetupFee.js:18
 msgid "Setup discount"
 msgstr ""
 
-#: products/components/price/parts/SetupFee.js:46
+#: products/components/price/parts/SetupFee.js:45
 msgid "Setup fee or discount"
 msgstr ""
 
-#: products/components/price/parts/SetupFee.js:56
+#: products/components/price/parts/SetupFee.js:48
 msgid "Charge an initial fee or offer a discount for the first payment."
 msgstr ""
 
-#: products/components/price/parts/SetupFee.js:76
+#: products/components/price/parts/SetupFee.js:68
 msgid "%s name"
 msgstr ""
 
@@ -22969,19 +23279,19 @@ msgstr ""
 msgid "i.e. Pay yearly and save 20%"
 msgstr ""
 
-#: products/components/price/parts/Trial.js:32
+#: products/components/price/parts/Trial.js:26
 msgid "Offer a trial period before charging the first payment."
 msgstr ""
 
-#: products/components/price/parts/Trial.js:41
+#: products/components/price/parts/Trial.js:35
 msgid "Trial Days"
 msgstr ""
 
-#: products/components/price/parts/Trial.js:69
+#: products/components/price/parts/Trial.js:63
 msgid "Paid trial"
 msgstr ""
 
-#: products/components/price/parts/Trial.js:71
+#: products/components/price/parts/Trial.js:65
 msgid "Charge the setup fee during the free trial period."
 msgstr ""
 
@@ -23435,7 +23745,7 @@ msgid "All Variants"
 msgstr ""
 
 #: products/modules/integrations/IntegrationForm.js:165
-#: sc-checkout-product-price-variant-selector.js:194
+#: sc-checkout-product-price-variant-selector.js:197
 msgid "(unavailable)"
 msgstr ""
 
@@ -23471,7 +23781,7 @@ msgid "Optionally select a variant to sync with this integration."
 msgstr ""
 
 #: products/modules/integrations/IntegrationForm.js:315
-#: settings/subscription/SubscriptionSettings.js:584
+#: settings/subscription/SubscriptionSettings.js:547
 #: settings/tax-region/RegistrationForm.js:632
 msgid "Save Changes"
 msgstr ""
@@ -23593,28 +23903,28 @@ msgstr ""
 msgid "Adjust"
 msgstr ""
 
-#: products/modules/Licensing.js:44
+#: products/modules/Licensing.js:40
 #: products/modules/Variations/Licensing.js:49
 #: setup-guide/components/GrowCard.js:81
 msgid "Licensing"
 msgstr ""
 
-#: products/modules/Licensing.js:56
+#: products/modules/Licensing.js:52
 msgid "Enable license creation"
 msgstr ""
 
-#: products/modules/Licensing.js:64
+#: products/modules/Licensing.js:60
 #: products/modules/Variations/Licensing.js:77
 msgid "Set the default limit for unique activations per license key, applying to all prices. Specify at the price level to override. Leave blank for unlimited activations."
 msgstr ""
 
-#: products/modules/Licensing.js:78
+#: products/modules/Licensing.js:74
 #: products/modules/SingleDownload.js:227
 #: products/modules/Variations/Licensing.js:93
 msgid "Current Release"
 msgstr ""
 
-#: products/modules/Licensing.js:79
+#: products/modules/Licensing.js:75
 #: products/modules/Variations/Licensing.js:94
 msgid "This is the current release zip of your software."
 msgstr ""
@@ -23925,37 +24235,37 @@ msgstr ""
 msgid "Meta description"
 msgstr ""
 
-#: products/modules/Shipping.js:32
+#: products/modules/Shipping.js:33
 msgid "Shipping for a bundle is determined by the products inside it. Set shipping on each of those products."
 msgstr ""
 
-#: products/modules/Shipping.js:58
-#: products/modules/Variations/Shipping.js:94
+#: products/modules/Shipping.js:59
+#: products/modules/Variations/Shipping.js:107
 msgid "Physical product"
 msgstr ""
 
-#: products/modules/Shipping.js:71
-#: products/modules/Variations/Shipping.js:149
+#: products/modules/Shipping.js:72
+#: products/modules/Variations/Shipping.js:162
 msgid "Shipping Weight"
 msgstr ""
 
-#: products/modules/Shipping.js:114
-#: products/modules/Variations/Shipping.js:118
+#: products/modules/Shipping.js:121
+#: products/modules/Variations/Shipping.js:131
 msgid "Digital product or service"
 msgstr ""
 
-#: products/modules/Shipping.js:130
-#: products/modules/Variations/Shipping.js:125
+#: products/modules/Shipping.js:137
+#: products/modules/Variations/Shipping.js:138
 msgid "Customers won’t enter shipping details at checkout."
 msgstr ""
 
-#: products/modules/Shipping.js:144
-#: products/modules/Variations/Shipping.js:196
+#: products/modules/Shipping.js:151
+#: products/modules/Variations/Shipping.js:218
 msgid "Auto Fulfill"
 msgstr ""
 
-#: products/modules/Shipping.js:146
-#: products/modules/Variations/Shipping.js:198
+#: products/modules/Shipping.js:153
+#: products/modules/Variations/Shipping.js:220
 msgid "Turn this off if you do not wish to automatically fulfill this product when an order is placed."
 msgstr ""
 
@@ -24198,36 +24508,36 @@ msgstr ""
 msgid "Reset Variant Overrides"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:51
+#: products/modules/Variations/Shipping.js:52
 msgid "Shipping enabled"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:55
+#: products/modules/Variations/Shipping.js:56
 #: settings/shipping/parcel/ParcelTemplateForm.js:373
 #: shipping-labels/components/BulkEditBar.js:132
 #: shipping-labels/components/RateTable.js:98
-#: shipping-labels/utils.js:112
+#: shipping-labels/utils.js:122
 msgid "Weight"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:59
-#: settings/shipping/rate/ShippingRateForm.js:293
+#: products/modules/Variations/Shipping.js:60
+#: settings/shipping/rate/ShippingRateForm.js:289
 msgid "Weight unit"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:63
+#: products/modules/Variations/Shipping.js:64
 msgid "Auto fulfill"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:67
+#: products/modules/Variations/Shipping.js:68
 msgid "Dimensions"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:75
+#: products/modules/Variations/Shipping.js:88
 msgid "Product type"
 msgstr ""
 
-#: products/modules/Variations/Shipping.js:101
+#: products/modules/Variations/Shipping.js:114
 msgid "Customers will enter shipping details at checkout."
 msgstr ""
 
@@ -24373,7 +24683,7 @@ msgstr ""
 msgid "Add, edit, and manage the products you sell in your store."
 msgstr ""
 
-#: products/utility.js:7
+#: products/utility.js:13
 #: util/templates.js:7
 msgid "Default (Customized)"
 msgstr ""
@@ -24518,17 +24828,17 @@ msgstr ""
 #: settings/account/AccountSettings.js:56
 #: settings/advanced/AdvancedSettings.js:126
 #: settings/affiliation-protocol/AffiliationProtocolSettings.js:91
-#: settings/brand/BrandSettings.js:62
+#: settings/brand/BrandSettings.js:58
 #: settings/connection/ConnectionSettings.js:38
-#: settings/customer/CustomerSettings.js:36
+#: settings/customer/CustomerSettings.js:30
 #: settings/display-currency/DisplayCurrencySettings.js:48
 #: settings/dynamic-pricing/DynamicPricingSettings.js:28
 #: settings/mcp/MCPSettings.js:88
 #: settings/order/OrderProtocol.js:77
 #: settings/review-protocol/ReviewProtocolSettings.js:39
-#: settings/shipping/ShippingSettings.js:166
-#: settings/subscription-preservation/PreservationSettings.js:135
-#: settings/subscription/SubscriptionSettings.js:94
+#: settings/shipping/ShippingSettings.js:164
+#: settings/subscription-preservation/PreservationSettings.js:134
+#: settings/subscription/SubscriptionSettings.js:92
 #: settings/tax-region/TaxRegionSettings.js:143
 #: settings/tax/TaxSettings.js:32
 msgid "Settings Updated."
@@ -24541,7 +24851,7 @@ msgstr ""
 
 #: settings/abandoned/AbandonedSettings.js:95
 #: settings/account/AccountSettings.js:326
-#: settings/customer/CustomerSettings.js:73
+#: settings/customer/CustomerSettings.js:67
 msgid "Notification Settings"
 msgstr ""
 
@@ -24817,27 +25127,27 @@ msgid "A link to your privacy policy page."
 msgstr ""
 
 #: settings/account/AccountSettings.js:327
-#: settings/customer/CustomerSettings.js:74
+#: settings/customer/CustomerSettings.js:68
 msgid "Use these settings to configure how notifications are sent to your customers."
 msgstr ""
 
 #: settings/account/AccountSettings.js:341
-#: settings/customer/CustomerSettings.js:88
+#: settings/customer/CustomerSettings.js:82
 msgid "Sender Name"
 msgstr ""
 
 #: settings/account/AccountSettings.js:342
-#: settings/customer/CustomerSettings.js:89
+#: settings/customer/CustomerSettings.js:83
 msgid "Enter the sender name"
 msgstr ""
 
 #: settings/account/AccountSettings.js:349
-#: settings/customer/CustomerSettings.js:96
+#: settings/customer/CustomerSettings.js:90
 msgid "Reply To Email"
 msgstr ""
 
 #: settings/account/AccountSettings.js:350
-#: settings/customer/CustomerSettings.js:97
+#: settings/customer/CustomerSettings.js:91
 msgid "notifications@surecart.com"
 msgstr ""
 
@@ -24902,12 +25212,12 @@ msgid "Enable Recaptcha spam protection on checkout forms."
 msgstr ""
 
 #: settings/advanced/AdvancedSettings.js:265
-#: settings/shipping/ShippingSettings.js:255
+#: settings/shipping/ShippingSettings.js:242
 msgid "Important"
 msgstr ""
 
 #: settings/advanced/AdvancedSettings.js:266
-#: settings/shipping/ShippingSettings.js:257
+#: settings/shipping/ShippingSettings.js:244
 msgid "Please clear checkout page cache after changing this setting."
 msgstr ""
 
@@ -25308,44 +25618,44 @@ msgstr ""
 msgid "Let affiliates know how they will be paid, how often, and any terms or conditions for payment. These details will be shown to affiliates so they know what to expect."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:74
+#: settings/brand/BrandSettings.js:70
 #: settings/SettingsSidebar.js:58
 msgid "Design & Branding"
 msgstr ""
 
-#: settings/brand/BrandSettings.js:85
+#: settings/brand/BrandSettings.js:81
 msgid "Brand Settings"
 msgstr ""
 
-#: settings/brand/BrandSettings.js:86
+#: settings/brand/BrandSettings.js:82
 msgid "Customize how your brand appears globally across SureCart. Your logo and colors will be used on hosted pages and emails that are sent to your customers."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:113
+#: settings/brand/BrandSettings.js:109
 msgid "This applies to your WordPress site, emails and affiliate portal."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:169
+#: settings/brand/BrandSettings.js:153
 msgid "Remove SureCart Branding"
 msgstr ""
 
-#: settings/brand/BrandSettings.js:174
+#: settings/brand/BrandSettings.js:155
 msgid "Remove \"Powered By SureCart\" in the footer of emails, invoices and receipts."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:186
+#: settings/brand/BrandSettings.js:166
 msgid "Change cart settings."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:198
+#: settings/brand/BrandSettings.js:178
 msgid "Enable Cart"
 msgstr ""
 
-#: settings/brand/BrandSettings.js:200
+#: settings/brand/BrandSettings.js:180
 msgid "This will enable slide-out cart. If you do not wish to use the cart, you can disable this to prevent cart scripts from loading on your pages."
 msgstr ""
 
-#: settings/brand/BrandSettings.js:213
+#: settings/brand/BrandSettings.js:193
 msgid "Change saved items (wishlist) settings."
 msgstr ""
 
@@ -25540,7 +25850,7 @@ msgid "Enter your api token"
 msgstr ""
 
 #: settings/connection/ConnectionSettings.js:79
-#: settings/shipping/profile/ShippingProfile.js:231
+#: settings/shipping/profile/ShippingProfile.js:232
 msgid "Advanced Options"
 msgstr ""
 
@@ -25588,273 +25898,273 @@ msgstr ""
 msgid "Webhook Details"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:112
+#: settings/customer/CustomerSettings.js:106
 msgid "Manage which notifications are sent to your customers."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:123
+#: settings/customer/CustomerSettings.js:117
 msgid "Product Access Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:125
+#: settings/customer/CustomerSettings.js:119
 msgid "Send a product access email to your customer when a purchase is made for a licensed and/or downloadable product."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:137
+#: settings/customer/CustomerSettings.js:131
 msgid "Order Confirmation Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:139
+#: settings/customer/CustomerSettings.js:133
 msgid "Send a general order confirmation email to your customers when an order is paid. These emails include a breakdown of the order, and a link to a page where they can download their receipt."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:152
+#: settings/customer/CustomerSettings.js:146
 msgid "Free Order Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:154
+#: settings/customer/CustomerSettings.js:148
 msgid "Send an order email to customers even when the order is free."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:167
+#: settings/customer/CustomerSettings.js:161
 msgid "Post Purchase Offer Accepted Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:169
-#: settings/customer/CustomerSettings.js:343
+#: settings/customer/CustomerSettings.js:163
+#: settings/customer/CustomerSettings.js:313
 msgid "Sent when a post purchase offer is accepted and the order is updated."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:181
+#: settings/customer/CustomerSettings.js:175
 msgid "Refund Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:183
+#: settings/customer/CustomerSettings.js:177
 msgid "Send a quick reminder when a refund is created for a customer. These emails contain the amount and payment method being refunded."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:195
+#: settings/customer/CustomerSettings.js:189
 msgid "Subscription Renewal Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:197
+#: settings/customer/CustomerSettings.js:191
 msgid "Send an email customers when their subscription renews."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:209
+#: settings/customer/CustomerSettings.js:203
 msgid "Subscription Cancellation Notification"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:211
+#: settings/customer/CustomerSettings.js:205
 msgid "Send a general subscription cancellation confirmation email to your customers when subscription canceled."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:228
+#: settings/customer/CustomerSettings.js:222
 msgid "Subscription Reminder Notifications"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:230
+#: settings/customer/CustomerSettings.js:224
 msgid "Send a reminder to your subscribers based on the percentage of the subscription period remaining."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:259
+#: settings/customer/CustomerSettings.js:241
 msgid "Subscription Recovery Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:263
+#: settings/customer/CustomerSettings.js:243
 msgid "Subscription payments fail all the time. Don't leave your recurring revenue to chance - turn on recovery emails to increase your chances of recovering subscriptions with failed payments."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:273
+#: settings/customer/CustomerSettings.js:252
 msgid "Customer Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:274
+#: settings/customer/CustomerSettings.js:253
 msgid "Customize the content of each notification that is sent to your customers."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:285
+#: settings/customer/CustomerSettings.js:264
 msgid "Abandoned Checkout #1"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:286
+#: settings/customer/CustomerSettings.js:265
 msgid "First email sent when a checkout is abandoned."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:297
+#: settings/customer/CustomerSettings.js:273
 msgid "Abandoned Checkout #2"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:298
+#: settings/customer/CustomerSettings.js:274
 msgid "Second email sent when a checkout is abandoned."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:309
+#: settings/customer/CustomerSettings.js:282
 msgid "Abandoned Checkout #3"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:310
+#: settings/customer/CustomerSettings.js:283
 msgid "Third (final) email sent when a checkout is abandoned."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:321
+#: settings/customer/CustomerSettings.js:291
 msgid "Card Expiration"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:322
+#: settings/customer/CustomerSettings.js:292
 msgid "Sent one month before a customer's card expires."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:331
+#: settings/customer/CustomerSettings.js:301
 msgid "Sent after an order is placed."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:339
+#: settings/customer/CustomerSettings.js:309
 msgid "Post Purchase Offer Accepted"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:351
+#: settings/customer/CustomerSettings.js:321
 msgid "Email Verification Code"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:352
+#: settings/customer/CustomerSettings.js:322
 msgid "Sent to customers to login to the customer portal without a password."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:359
+#: settings/customer/CustomerSettings.js:329
 msgid "Fulfillment Confirmation"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:360
+#: settings/customer/CustomerSettings.js:330
 msgid "Sent to when a fulfillment is created (i.e. your order is on the way)."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:368
+#: settings/customer/CustomerSettings.js:338
 msgid "Fulfillment Updated"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:369
+#: settings/customer/CustomerSettings.js:339
 msgid "Sent to when a fulfillment is updated or a tracking number is added."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:377
+#: settings/customer/CustomerSettings.js:347
 msgid "Fulfillment Delivered"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:378
+#: settings/customer/CustomerSettings.js:348
 msgid "Sent when a fulfillment is marked as delivered."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:386
+#: settings/customer/CustomerSettings.js:356
 msgid "Invoice Opened"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:387
+#: settings/customer/CustomerSettings.js:357
 msgid "Sent after an invoice is opened."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:394
+#: settings/customer/CustomerSettings.js:364
 msgid "Invoice Reminder"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:395
+#: settings/customer/CustomerSettings.js:365
 msgid "Sent after an invoice hits the due date and is not paid yet."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:403
+#: settings/customer/CustomerSettings.js:373
 msgid "Subscription Recovery"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:404
+#: settings/customer/CustomerSettings.js:374
 msgid "Sent to customers when their subscription's payment method fails."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:415
+#: settings/customer/CustomerSettings.js:381
 msgid "Subscription Reminder"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:416
+#: settings/customer/CustomerSettings.js:382
 msgid "Sent to customers based on the percentage of the subscription period remaining."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:424
+#: settings/customer/CustomerSettings.js:390
 msgid "Subscription Renewal"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:425
+#: settings/customer/CustomerSettings.js:391
 msgid "Sent to customers when their subscription renews."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:433
-#: settings/customer/CustomerSettings.js:503
+#: settings/customer/CustomerSettings.js:399
+#: settings/customer/CustomerSettings.js:469
 msgid "Subscription Cancellation"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:434
+#: settings/customer/CustomerSettings.js:400
 msgid "Sent to customers when their subscription cancellation."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:442
+#: settings/customer/CustomerSettings.js:408
 msgid "Product Access"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:443
+#: settings/customer/CustomerSettings.js:409
 msgid "Sent to customers when a purchase is downloadable or has a license."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:451
+#: settings/customer/CustomerSettings.js:417
 msgid "Sent to customers when a charge is refunded."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:458
+#: settings/customer/CustomerSettings.js:424
 msgid "Review Request"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:459
+#: settings/customer/CustomerSettings.js:425
 msgid "Sent to customers after order fulfillment to request a review."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:471
+#: settings/customer/CustomerSettings.js:437
 msgid "Store Emails"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:472
+#: settings/customer/CustomerSettings.js:438
 msgid "These are the emails that are sent to you and other team members of this store."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:483
+#: settings/customer/CustomerSettings.js:449
 msgid "New Order"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:484
+#: settings/customer/CustomerSettings.js:450
 msgid "Sent when an order is created."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:493
+#: settings/customer/CustomerSettings.js:459
 msgid "New Review"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:494
+#: settings/customer/CustomerSettings.js:460
 msgid "Sent when a new review is submitted."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:504
+#: settings/customer/CustomerSettings.js:470
 msgid "Sent when a subscription is canceled."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:513
+#: settings/customer/CustomerSettings.js:479
 msgid "Subscription Payment"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:514
+#: settings/customer/CustomerSettings.js:480
 msgid "Sent when a subscription renews."
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:523
+#: settings/customer/CustomerSettings.js:489
 msgid "Subscription Payment Failure"
 msgstr ""
 
-#: settings/customer/CustomerSettings.js:527
+#: settings/customer/CustomerSettings.js:493
 msgid "Sent when a subscription payment fails."
 msgstr ""
 
@@ -27628,28 +27938,24 @@ msgid "Add Shipping Method"
 msgstr ""
 
 #: settings/shipping/method/ShippingMethodForm.js:127
-#: settings/shipping/rate/ShippingRateForm.js:504
+#: settings/shipping/rate/ShippingRateForm.js:489
 msgid "E.g. 1-2 days"
 msgstr ""
 
 #: settings/shipping/method/ShippingMethodForm.js:128
-#: settings/shipping/rate/ShippingRateForm.js:505
+#: settings/shipping/rate/ShippingRateForm.js:490
 msgid "A description to let the customer know the average time it takes for shipping."
 msgstr ""
 
-#: settings/shipping/method/ShippingMethods.js:81
+#: settings/shipping/method/ShippingMethods.js:79
 msgid "Shipping method removed"
 msgstr ""
 
-#: settings/shipping/method/ShippingMethods.js:107
+#: settings/shipping/method/ShippingMethods.js:96
 msgid "Shipping Methods"
 msgstr ""
 
-#: settings/shipping/method/ShippingMethods.js:118
-msgid "Upgrade to SureCart Premium to add unlimited shipping methods."
-msgstr ""
-
-#: settings/shipping/method/ShippingMethods.js:128
+#: settings/shipping/method/ShippingMethods.js:108
 msgid "Shipping methods represent the different speeds or classes of shipping that your store offers."
 msgstr ""
 
@@ -27790,7 +28096,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: settings/shipping/profile/Products.js:256
-#: settings/shipping/ShippingSettings.js:339
+#: settings/shipping/ShippingSettings.js:326
 msgid "All products not in other profiles"
 msgstr ""
 
@@ -27814,38 +28120,32 @@ msgstr ""
 msgid "shipping settings"
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:116
+#: settings/shipping/profile/ShippingProfile.js:117
 msgid "Saving failed."
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:136
+#: settings/shipping/profile/ShippingProfile.js:137
 msgid "Manage Shipping Profile"
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:176
-#: settings/shipping/ShippingSettings.js:207
-#: settings/shipping/zone/ShippingZone.js:146
+#: settings/shipping/profile/ShippingProfile.js:177
+#: settings/shipping/ShippingSettings.js:194
+#: settings/shipping/zone/ShippingZone.js:140
 msgid "No shipping rates"
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:178
-#: settings/shipping/zone/ShippingZones.js:79
+#: settings/shipping/profile/ShippingProfile.js:179
+#: settings/shipping/zone/ShippingZones.js:77
 msgid "First create a shipping zone (where you ship to) and then a shipping rate (the cost to ship there)."
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:185
+#: settings/shipping/profile/ShippingProfile.js:186
 msgid "Profile Details"
 msgstr ""
 
-#: settings/shipping/profile/ShippingProfile.js:196
+#: settings/shipping/profile/ShippingProfile.js:197
 msgid "Customers won't see this."
 msgstr ""
-
-#: settings/shipping/profile/ShippingProfileListItem.js:40
-msgid "%d product"
-msgid_plural "%d products"
-msgstr[0] ""
-msgstr[1] ""
 
 #: settings/shipping/profile/ShippingProfileListItem.js:53
 msgid "Rates for"
@@ -27855,7 +28155,7 @@ msgstr ""
 msgid "No shipping rates available for customers to choose from."
 msgstr ""
 
-#: settings/shipping/rate/AddShippingRate.js:17
+#: settings/shipping/rate/AddShippingRate.js:12
 msgid "Add New Shipping Rate"
 msgstr ""
 
@@ -27897,7 +28197,7 @@ msgstr ""
 msgid "Carrier services list"
 msgstr ""
 
-#: settings/shipping/rate/EditShippingRate.js:18
+#: settings/shipping/rate/EditShippingRate.js:17
 msgid "Edit Shipping Rate"
 msgstr ""
 
@@ -27970,10 +28270,6 @@ msgstr ""
 msgid "Optional flat amount or percentage added to the carrier’s rate."
 msgstr ""
 
-#: settings/shipping/rate/PremiumChoice.js:63
-msgid "(Premium)"
-msgstr ""
-
 #: settings/shipping/rate/ShippingRateCondition.js:78
 msgid "Live Rates"
 msgstr ""
@@ -27993,174 +28289,174 @@ msgstr ""
 msgid "Provider inactive"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:207
+#: settings/shipping/rate/ShippingRateForm.js:203
 msgid "Please enter a shipping method name"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:225
+#: settings/shipping/rate/ShippingRateForm.js:221
 msgid "Failed to create shipping method"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:232
+#: settings/shipping/rate/ShippingRateForm.js:228
 msgid "Select a shipping provider to continue."
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:247
+#: settings/shipping/rate/ShippingRateForm.js:243
 msgid "The selected shipping provider is no longer connected. Reconnect it or switch modes before saving."
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:257
+#: settings/shipping/rate/ShippingRateForm.js:253
 msgid "Choose at least one carrier service."
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:265
+#: settings/shipping/rate/ShippingRateForm.js:261
 msgid "Shipping rate updated"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:270
+#: settings/shipping/rate/ShippingRateForm.js:266
 msgid "Shipping rate added"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:322
+#: settings/shipping/rate/ShippingRateForm.js:318
 msgid "Update rate"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:324
+#: settings/shipping/rate/ShippingRateForm.js:320
 msgid "Add rate"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:332
+#: settings/shipping/rate/ShippingRateForm.js:328
 msgid "Minimum Price"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:343
+#: settings/shipping/rate/ShippingRateForm.js:339
 msgid "Maximum Price"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:348
-#: settings/shipping/rate/ShippingRateForm.js:372
+#: settings/shipping/rate/ShippingRateForm.js:344
+#: settings/shipping/rate/ShippingRateForm.js:368
 msgid "No limit"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:360
+#: settings/shipping/rate/ShippingRateForm.js:356
 msgid "Minimum weight"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:370
+#: settings/shipping/rate/ShippingRateForm.js:366
 msgid "Maximum weight"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:521
+#: settings/shipping/rate/ShippingRateForm.js:506
 #: store/add-entities.js:489
 msgid "Shipping Method"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:527
+#: settings/shipping/rate/ShippingRateForm.js:512
 msgid "Select"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:578
+#: settings/shipping/rate/ShippingRateForm.js:546
 msgid "Rate type"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:601
+#: settings/shipping/rate/ShippingRateForm.js:579
 msgid "Based on item weight"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:612
+#: settings/shipping/rate/ShippingRateForm.js:593
 msgid "Based on order price"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:629
+#: settings/shipping/rate/ShippingRateForm.js:611
 msgid "Live carrier rates"
 msgstr ""
 
-#: settings/shipping/rate/ShippingRateForm.js:641
+#: settings/shipping/rate/ShippingRateForm.js:617
 msgid "Rate type is locked while a different shipping method is selected."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:125
+#: settings/shipping/ShippingSettings.js:123
 msgid "Google Map API Key Error: %s"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:135
+#: settings/shipping/ShippingSettings.js:133
 msgid "An error occurred while validating the API key."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:154
+#: settings/shipping/ShippingSettings.js:152
 msgid "Please enter a Google Maps API key or disable the Google Maps API."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:209
+#: settings/shipping/ShippingSettings.js:196
 msgid "To complete the shipping setup, please add shipping rates to a shipping profile below."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:217
+#: settings/shipping/ShippingSettings.js:204
 msgid "Shipping Settings"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:223
+#: settings/shipping/ShippingSettings.js:210
 msgid "Enable Shipping Rates"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:225
+#: settings/shipping/ShippingSettings.js:212
 msgid "Enabling shipping rates allows you to charge shipping costs and restrict purchase areas."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:233
+#: settings/shipping/ShippingSettings.js:220
 msgid "Address Autocomplete"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:243
+#: settings/shipping/ShippingSettings.js:230
 msgid "Google Maps API"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:245
+#: settings/shipping/ShippingSettings.js:232
 msgid "Enable Google Maps API for the shipping address field autocompletion."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:268
-#: settings/shipping/ShippingSettings.js:269
+#: settings/shipping/ShippingSettings.js:255
+#: settings/shipping/ShippingSettings.js:256
 msgid "Google Maps API Key"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:277
+#: settings/shipping/ShippingSettings.js:264
 msgid "Restrict this key by HTTP referrer in Google Cloud Console to prevent unauthorized usage."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:284
+#: settings/shipping/ShippingSettings.js:271
 msgid "To use Google Maps features, you need an API key."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:293
+#: settings/shipping/ShippingSettings.js:280
 msgid "Get your API key from Google Cloud Platform"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:299
+#: settings/shipping/ShippingSettings.js:286
 msgid "Create a new project and enable the Places, Geocoding, and Geolocation API for it. Then, create a new API key and add it here."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:310
+#: settings/shipping/ShippingSettings.js:297
 msgid "Shipping Profiles"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:311
+#: settings/shipping/ShippingSettings.js:298
 msgid "Set where you ship and how much you charge for shipping."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:343
+#: settings/shipping/ShippingSettings.js:330
 msgid "All products"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:349
+#: settings/shipping/ShippingSettings.js:336
 msgid "Custom Shipping Profiles"
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:383
+#: settings/shipping/ShippingSettings.js:367
 msgid "Add custom rates or destination restrictions for groups of products."
 msgstr ""
 
-#: settings/shipping/ShippingSettings.js:399
+#: settings/shipping/ShippingSettings.js:380
 msgid "Add New Profile"
 msgstr ""
 
@@ -28230,164 +28526,164 @@ msgstr ""
 msgid "Fallback Zone"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:122
+#: settings/shipping/zone/ShippingZone.js:120
 msgid "Shipping rate deleted"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:148
+#: settings/shipping/zone/ShippingZone.js:142
 msgid "Customers won't be able to complete checkout for products in this zone."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:165
+#: settings/shipping/zone/ShippingZone.js:159
 msgid "Condition"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:178
+#: settings/shipping/zone/ShippingZone.js:172
 msgid "Only the cheapest rate for this method is shown at checkout."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:205
+#: settings/shipping/zone/ShippingZone.js:199
 msgid "Calculated at checkout"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:298
+#: settings/shipping/zone/ShippingZone.js:292
 msgid "Fallback"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:344
+#: settings/shipping/zone/ShippingZone.js:338
 msgid "Live rates aren't being offered"
 msgstr ""
 
 #. translators: %d: number of shipping rates with an inactive provider.
-#: settings/shipping/zone/ShippingZone.js:351
+#: settings/shipping/zone/ShippingZone.js:345
 msgid "The shipping provider for %d rate in this zone isn't active, so it won't be offered at checkout."
 msgid_plural "The shipping provider for %d rates in this zone isn't active, so they won't be offered at checkout."
 msgstr[0] ""
 msgstr[1] ""
 
-#: settings/shipping/zone/ShippingZone.js:360
+#: settings/shipping/zone/ShippingZone.js:354
 msgid "Manage shipping providers"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:368
+#: settings/shipping/zone/ShippingZone.js:362
 msgid "Multiple rates on the same method"
 msgstr ""
 
 #. translators: %s: shipping method name.
-#: settings/shipping/zone/ShippingZone.js:379
+#: settings/shipping/zone/ShippingZone.js:373
 msgid "The \"%s\" method has more than one rate in this zone. At checkout, customers see only the cheapest rate for this method."
 msgstr ""
 
 #. translators: %s: comma-separated list of shipping method names.
-#: settings/shipping/zone/ShippingZone.js:387
+#: settings/shipping/zone/ShippingZone.js:381
 msgid "These methods have more than one rate in this zone: %s. At checkout, customers see only the cheapest rate for each."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZone.js:398
+#: settings/shipping/zone/ShippingZone.js:392
 msgid "Add Rate"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:115
+#: settings/shipping/zone/ShippingZoneForm.js:114
 msgid "Select at least one country or region."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:127
+#: settings/shipping/zone/ShippingZoneForm.js:126
 msgid "Zone updated"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:133
+#: settings/shipping/zone/ShippingZoneForm.js:132
 msgid "Zone added"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:175
+#: settings/shipping/zone/ShippingZoneForm.js:174
 msgid "Zone Name"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:179
+#: settings/shipping/zone/ShippingZoneForm.js:178
 msgid "United States,  United Kingdom, Global ..."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:186
+#: settings/shipping/zone/ShippingZoneForm.js:185
 msgid "Select Countries"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:195
+#: settings/shipping/zone/ShippingZoneForm.js:194
 msgid "Limit to specific ZIP/postal codes"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:199
+#: settings/shipping/zone/ShippingZoneForm.js:198
 msgid "Enter one postal code or range per line. Supports exact codes, ranges (90210...99000), and wildcards (902*)."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:208
+#: settings/shipping/zone/ShippingZoneForm.js:207
 msgid "Postal code filtering"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:214
+#: settings/shipping/zone/ShippingZoneForm.js:213
 msgid "Postal code filtering is applied in addition to territory filtering - an address must match both a territory and a postal code pattern (if provided) to be included in this shipping zone. If left empty, no postal code filtering is applied and all addresses within the territories will match."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:220
+#: settings/shipping/zone/ShippingZoneForm.js:219
 msgid "Supports three matching modes:"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:228
+#: settings/shipping/zone/ShippingZoneForm.js:227
 msgid "Exact match: "
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:233
+#: settings/shipping/zone/ShippingZoneForm.js:232
 msgid "Provide the complete postal code (e.g., 90210 or SW1A 1AA)."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:240
+#: settings/shipping/zone/ShippingZoneForm.js:239
 msgid "Range match: "
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:245
+#: settings/shipping/zone/ShippingZoneForm.js:244
 msgid "Use three dots (\"...\") to specify a numeric range (e.g., 90210...99000 matches all postal codes from 90210 to 99000). Only numeric postal codes are supported for ranges."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:252
+#: settings/shipping/zone/ShippingZoneForm.js:251
 msgid "Wildcard match: "
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:257
+#: settings/shipping/zone/ShippingZoneForm.js:256
 msgid "Use asterisk (*) for partial matching (e.g., \"902*\" matches \"90210\", \"90211\", \"902AB\", etc.). All postal codes are normalized (uppercased and trimmed) before matching."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:277
+#: settings/shipping/zone/ShippingZoneForm.js:276
 msgid "Add one postal code per line"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:306
+#: settings/shipping/zone/ShippingZoneForm.js:305
 msgid "Edit Zone"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:307
+#: settings/shipping/zone/ShippingZoneForm.js:306
 msgid "Add Zone"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:333
+#: settings/shipping/zone/ShippingZoneForm.js:332
 msgid "1. Create Zone"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZoneForm.js:337
+#: settings/shipping/zone/ShippingZoneForm.js:336
 msgid "2. Create Rate"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZones.js:35
+#: settings/shipping/zone/ShippingZones.js:33
 msgid "Shipping Zones & Rates"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZones.js:36
+#: settings/shipping/zone/ShippingZones.js:34
 msgid "Shipping zones are geographic regions where you ship products."
 msgstr ""
 
-#: settings/shipping/zone/ShippingZones.js:46
+#: settings/shipping/zone/ShippingZones.js:44
 msgid "Create Zone"
 msgstr ""
 
-#: settings/shipping/zone/ShippingZones.js:74
+#: settings/shipping/zone/ShippingZones.js:72
 msgid "No shipping zones or rates"
 msgstr ""
 
@@ -28452,40 +28748,36 @@ msgstr ""
 msgid "The prompt that will appear when you request more information."
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:156
-#: settings/subscription-preservation/PreservationSettings.js:167
+#: settings/subscription-preservation/PreservationSettings.js:155
+#: settings/subscription-preservation/PreservationSettings.js:166
 msgid "Subscription Saver & Cancellation Insights"
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:190
-msgid "Pro"
-msgstr ""
-
-#: settings/subscription-preservation/PreservationSettings.js:194
+#: settings/subscription-preservation/PreservationSettings.js:183
 msgid "Turning this on will collect subscription cancellation reasons and optionally offer a discount to keep their subscription active."
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:205
+#: settings/subscription-preservation/PreservationSettings.js:194
 msgid "Cancellation Survey"
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:206
+#: settings/subscription-preservation/PreservationSettings.js:195
 msgid "Cancellation survey options."
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:248
+#: settings/subscription-preservation/PreservationSettings.js:237
 msgid "Skip Link"
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:256
+#: settings/subscription-preservation/PreservationSettings.js:245
 msgid "Renewal Discount"
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:257
+#: settings/subscription-preservation/PreservationSettings.js:246
 msgid "Provide a discount to keep a subscription."
 msgstr ""
 
-#: settings/subscription-preservation/PreservationSettings.js:304
+#: settings/subscription-preservation/PreservationSettings.js:293
 msgid "Cancel Link"
 msgstr ""
 
@@ -28501,207 +28793,207 @@ msgstr ""
 msgid "You don't have any survey answers. Please add at least one to collect cancellation feedback."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:135
+#: settings/subscription/SubscriptionSettings.js:133
 #: subscriptions/edit/modules/UpcomingPeriod.js:33
 msgid "Next Billing Period"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:153
+#: settings/subscription/SubscriptionSettings.js:151
 msgid "Upgrades, Downgrades, and Cancellations"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:157
+#: settings/subscription/SubscriptionSettings.js:155
 msgid "Manage how your store handles subscription upgrades, downgrades, and cancellations."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:171
-#: settings/subscription/SubscriptionSettings.js:172
+#: settings/subscription/SubscriptionSettings.js:169
+#: settings/subscription/SubscriptionSettings.js:170
 msgid "Downgrades Happen"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:182
-#: settings/subscription/SubscriptionSettings.js:183
+#: settings/subscription/SubscriptionSettings.js:180
+#: settings/subscription/SubscriptionSettings.js:181
 msgid "Upgrades Happen"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:194
+#: settings/subscription/SubscriptionSettings.js:192
 msgid "When an upgrade or downgrade happens immediately, the prorated amount will be charged. If the payment fails, the subscription will not be updated. In the case of a downgrade, the amount due will likely be $0 and a credit may be applied to the customer. When an upgrade or downgrade happens at the next billing period, the subscription won't be updated until the next payment date."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:208
-#: settings/subscription/SubscriptionSettings.js:209
+#: settings/subscription/SubscriptionSettings.js:206
+#: settings/subscription/SubscriptionSettings.js:207
 msgid "Cancellations Happen"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:220
+#: settings/subscription/SubscriptionSettings.js:218
 msgid "When a cancellation happens immediately, the subscription is canceled right away. When a cancellation happens at the billing period end, the subscription remains active until the end of the current billing period."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:241
+#: settings/subscription/SubscriptionSettings.js:235
 msgid "Delay Self-Service Cancellations"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:246
+#: settings/subscription/SubscriptionSettings.js:237
 msgid "The number of days prior to a subscription renewing that the cancel option will be visible to customers."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:256
+#: settings/subscription/SubscriptionSettings.js:246
 msgid "Allow Self-Service Cancellations"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:264
+#: settings/subscription/SubscriptionSettings.js:254
 msgid "Choose how many days before the subscription renewal customers can cancel their plan through the customer dashboard. For example, if you set this to 7 days, customers will only be able to cancel their subscription during the week it renews. Please check for the legality of this setting in your region before enabling."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:271
+#: settings/subscription/SubscriptionSettings.js:261
 msgid "Days Before Renewal"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:278
+#: settings/subscription/SubscriptionSettings.js:268
 msgid "Subscription Renewals"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:279
+#: settings/subscription/SubscriptionSettings.js:269
 msgid "Manage your store subscription renewal behavior."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:287
+#: settings/subscription/SubscriptionSettings.js:277
 msgid "Subscription Renewal Reminders"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:296
+#: settings/subscription/SubscriptionSettings.js:286
 msgid "Specify the percentage of the subscription period remaining when a reminder should be sent to customers. For instance, entering 25% will trigger the reminder when 25% of the period is left."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:303
+#: settings/subscription/SubscriptionSettings.js:293
 msgid "% of Period Remaining"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:309
+#: settings/subscription/SubscriptionSettings.js:299
 msgid "Minimum Days Between Reminders"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:310
+#: settings/subscription/SubscriptionSettings.js:300
 msgid "(no limit)"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:321
+#: settings/subscription/SubscriptionSettings.js:311
 msgid "Set how long to wait between reminders. For example, 180 days means customers get at most one reminder every 180 days, regardless of renewal frequency."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:333
+#: settings/subscription/SubscriptionSettings.js:323
 msgid "Failed Payments"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:334
+#: settings/subscription/SubscriptionSettings.js:324
 msgid "Manage how your store handles failed subscription payments."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:348
+#: settings/subscription/SubscriptionSettings.js:338
 msgid "Cancel Subscriptions After"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:359
+#: settings/subscription/SubscriptionSettings.js:349
 msgid "One Week"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:363
+#: settings/subscription/SubscriptionSettings.js:353
 msgid "Two Weeks"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:367
+#: settings/subscription/SubscriptionSettings.js:357
 msgid "Three Weeks"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:375
+#: settings/subscription/SubscriptionSettings.js:365
 msgid "If a subscription payment fails, the subscription is marked past due. When this happens we automatically retry the payment based on our smart retry logic. If the payment is still unsuccessful after the duration set above, the subscription will be canceled."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:383
+#: settings/subscription/SubscriptionSettings.js:373
 msgid "Purchase Behavior"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:384
+#: settings/subscription/SubscriptionSettings.js:374
 msgid "Manage your subscription purchase behavior."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:413
+#: settings/subscription/SubscriptionSettings.js:390
 msgid "Require Upfront Payment Method"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:419
+#: settings/subscription/SubscriptionSettings.js:392
 msgid "Whether or not a payment method should be required for subscriptions that have an initial period amount of $0 (free trial or coupon). This is useful if you want to offer a \"no credit card required\" free trials."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:436
+#: settings/subscription/SubscriptionSettings.js:408
 msgid "Prevent Duplicate Trials"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:438
+#: settings/subscription/SubscriptionSettings.js:410
 msgid "When enabled, this setting prevents customers from receiving multiple trial periods for the same product. If a customer has previously used a trial for the product, they will be charged the full price instead of receiving another trial."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:453
+#: settings/subscription/SubscriptionSettings.js:425
 msgid "Purchase Revoke Behavior"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:481
+#: settings/subscription/SubscriptionSettings.js:444
 msgid "Revoke Immediately"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:485
+#: settings/subscription/SubscriptionSettings.js:448
 msgid "Revoke Purchase After All Payment Retries Fail"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:496
+#: settings/subscription/SubscriptionSettings.js:459
 msgid "Customer Portal"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:497
+#: settings/subscription/SubscriptionSettings.js:460
 msgid "Manage what your customers are able to see and do from the customer portal."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:513
+#: settings/subscription/SubscriptionSettings.js:476
 msgid "Allow Subscription Changes"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:515
+#: settings/subscription/SubscriptionSettings.js:478
 msgid "Customers will be able to switch pricing plans from the customer portal. You can configure what happens when a subscription change happens from the Subscriptions settings page."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:532
+#: settings/subscription/SubscriptionSettings.js:495
 msgid "Allow Subscription Quantity Changes"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:534
+#: settings/subscription/SubscriptionSettings.js:497
 msgid "Customers will be able to change subscription quantities from the customer portal."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:551
+#: settings/subscription/SubscriptionSettings.js:514
 msgid "Allow Subscription Cancellations"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:553
+#: settings/subscription/SubscriptionSettings.js:516
 msgid "Customers will be able to cancel their subscriptions from the customer portal. You can configure what happens when a subscription cancellation happens from the Subscriptions settings page."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:569
+#: settings/subscription/SubscriptionSettings.js:532
 msgid "Allow Customers To Remove Default Payment Method"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:574
+#: settings/subscription/SubscriptionSettings.js:537
 msgid "When enabled, customers are allowed to remove their default payment method on file. This can lead to subscription payments failing since there is no payment method on file."
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:594
+#: settings/subscription/SubscriptionSettings.js:557
 msgid "These changes will affect to all new subscription reminders. Should we include existing subscription reminders too?"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:609
+#: settings/subscription/SubscriptionSettings.js:572
 msgid "Reschedule Existing Reminders"
 msgstr ""
 
-#: settings/subscription/SubscriptionSettings.js:638
+#: settings/subscription/SubscriptionSettings.js:601
 msgid "Reminders within 2 hours won't be affected."
 msgstr ""
 
@@ -29785,7 +30077,7 @@ msgid "None of the selected orders are eligible for new shipping labels."
 msgstr ""
 
 #: shipping-labels/components/BulkEditBar.js:77
-#: shipping-labels/utils.js:60
+#: shipping-labels/utils.js:70
 msgid "Not selected"
 msgstr ""
 
@@ -29806,52 +30098,52 @@ msgstr ""
 msgid "Warehouse"
 msgstr ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:166
+#: shipping-labels/components/BulkShippingDrawer.js:172
 msgid "Select at least one order to continue."
 msgstr ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:301
+#: shipping-labels/components/BulkShippingDrawer.js:307
 msgid "Configure shipment"
 msgid_plural "Configure shipments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:310
+#: shipping-labels/components/BulkShippingDrawer.js:316
 msgid "Purchase completed"
 msgstr ""
 
 #. translators: 1: success, 2: total
-#: shipping-labels/components/BulkShippingDrawer.js:314
+#: shipping-labels/components/BulkShippingDrawer.js:320
 msgid "%1$d of %2$d succeeded"
 msgstr ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:320
+#: shipping-labels/components/BulkShippingDrawer.js:326
 msgid "Review shipments"
 msgstr ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:322
+#: shipping-labels/components/BulkShippingDrawer.js:328
 msgid "Getting rates"
 msgstr ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:494
+#: shipping-labels/components/BulkShippingDrawer.js:500
 msgid "Continue to rates"
 msgstr ""
 
 #. translators: %d: ready count
-#: shipping-labels/components/BulkShippingDrawer.js:508
+#: shipping-labels/components/BulkShippingDrawer.js:514
 msgid "Re-quote & purchase %d label"
 msgid_plural "Re-quote & purchase %d labels"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: ready count
-#: shipping-labels/components/BulkShippingDrawer.js:518
+#: shipping-labels/components/BulkShippingDrawer.js:524
 msgid "Purchase %d label"
 msgid_plural "Purchase %d labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shipping-labels/components/BulkShippingDrawer.js:536
+#: shipping-labels/components/BulkShippingDrawer.js:542
 msgid "Retry failed"
 msgstr ""
 
@@ -29873,7 +30165,7 @@ msgid "From"
 msgstr ""
 
 #: shipping-labels/components/OrderConfigCard.js:246
-#: shipping-labels/utils.js:166
+#: shipping-labels/utils.js:189
 msgid "No from address"
 msgstr ""
 
@@ -29882,7 +30174,7 @@ msgid "To"
 msgstr ""
 
 #: shipping-labels/components/OrderConfigCard.js:267
-#: shipping-labels/utils.js:177
+#: shipping-labels/utils.js:200
 msgid "No to address"
 msgstr ""
 
@@ -29891,45 +30183,49 @@ msgid "Contact"
 msgstr ""
 
 #. translators: %s: order number
-#: shipping-labels/components/OrderConfigModal.js:115
+#: shipping-labels/components/OrderConfigModal.js:129
 msgid "Edit package %s"
 msgstr ""
 
-#: shipping-labels/components/OrderConfigModal.js:253
+#: shipping-labels/components/OrderConfigModal.js:268
 msgid "Items to fulfill"
 msgstr ""
 
-#: shipping-labels/components/OrderConfigModal.js:302
+#: shipping-labels/components/OrderConfigModal.js:329
 msgid "Save Package"
 msgstr ""
 
 #. translators: 1: carrier name, 2: count of labels for this carrier
-#: shipping-labels/components/PurchaseConfirmDialog.js:26
+#: shipping-labels/components/PurchaseConfirmDialog.js:27
 msgid "%1$s × %2$d label"
 msgid_plural "%1$s × %2$d labels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shipping-labels/components/PurchaseConfirmDialog.js:37
+#: shipping-labels/components/PurchaseConfirmDialog.js:38
 msgid "Confirm purchase"
 msgstr ""
 
 #. translators: %d: label count
-#: shipping-labels/components/PurchaseConfirmDialog.js:54
+#: shipping-labels/components/PurchaseConfirmDialog.js:55
 msgid "You are about to purchase %d label."
 msgid_plural "You are about to purchase %d labels."
 msgstr[0] ""
 msgstr[1] ""
 
-#: shipping-labels/components/PurchaseConfirmDialog.js:90
+#: shipping-labels/components/PurchaseConfirmDialog.js:91
 msgid "Estimated total"
 msgstr ""
 
-#: shipping-labels/components/PurchaseConfirmDialog.js:126
+#: shipping-labels/components/PurchaseConfirmDialog.js:127
 msgid "Each label is billed to your Shippo account now. An unused label can be voided later from its order for a refund."
 msgstr ""
 
-#: shipping-labels/components/PurchaseConfirmDialog.js:145
+#: shipping-labels/components/PurchaseConfirmDialog.js:143
+msgid "By buying these labels you certify their customs declarations are accurate."
+msgstr ""
+
+#: shipping-labels/components/PurchaseConfirmDialog.js:163
 msgid "Purchase labels"
 msgstr ""
 
@@ -29948,7 +30244,7 @@ msgid "Shipping service"
 msgstr ""
 
 #: shipping-labels/components/RateRow.js:65
-#: shipping-labels/utils.js:70
+#: shipping-labels/utils.js:80
 msgid "From product"
 msgstr ""
 
@@ -30122,7 +30418,7 @@ msgid_plural "%d need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shipping-labels/hooks/useBulkShippingFlow.js:177
+#: shipping-labels/hooks/useBulkShippingFlow.js:175
 msgid "Refreshing data"
 msgstr ""
 
@@ -30153,7 +30449,7 @@ msgid "No orders matched your search. Try a different keyword or clear the searc
 msgstr ""
 
 #: shipping-labels/list/EmptyState.js:53
-#: src/blocks/product-list-search/view.php:57
+#: src/blocks/product-list-search/view.php:55
 msgid "Clear search"
 msgstr ""
 
@@ -30214,32 +30510,36 @@ msgstr ""
 msgid "Bulk-purchase shipping labels for orders that are ready to ship."
 msgstr ""
 
-#: shipping-labels/utils.js:17
+#: shipping-labels/utils.js:26
+msgid "Customs incomplete"
+msgstr ""
+
+#: shipping-labels/utils.js:27
 msgid "Rate expired"
 msgstr ""
 
-#: shipping-labels/utils.js:18
+#: shipping-labels/utils.js:28
 msgid "Already fulfilled"
 msgstr ""
 
-#: shipping-labels/utils.js:106
+#: shipping-labels/utils.js:116
 msgid "Parcel"
 msgstr ""
 
 #. translators: 1: selected item quantity, 2: total available quantity
-#: shipping-labels/utils.js:146
+#: shipping-labels/utils.js:156
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: shipping-labels/utils.js:171
+#: shipping-labels/utils.js:194
 msgid "From address set"
 msgstr ""
 
-#: shipping-labels/utils.js:184
+#: shipping-labels/utils.js:207
 msgid "To address set"
 msgstr ""
 
-#: shipping-labels/utils.js:238
+#: shipping-labels/utils.js:263
 msgid "Unknown carrier"
 msgstr ""
 
@@ -30482,32 +30782,32 @@ msgstr ""
 msgid "Integration Providers"
 msgstr ""
 
-#: subscriptions/edit/EditSubscription.js:133
+#: subscriptions/edit/EditSubscription.js:145
 #: subscriptions/show/modules/modals/RenewSubscriptionAtModal.js:55
 #: subscriptions/show/modules/modals/RestoreSubscriptionAtModal.js:62
 msgid "Subscription updated."
 msgstr ""
 
-#: subscriptions/edit/EditSubscription.js:272
-#: subscriptions/show/ShowSubscription.js:541
+#: subscriptions/edit/EditSubscription.js:288
+#: subscriptions/show/ShowSubscription.js:519
 msgid "Subscription Details"
 msgstr ""
 
-#: subscriptions/edit/EditSubscription.js:310
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:178
+#: subscriptions/edit/EditSubscription.js:326
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:179
 msgid "Update Immediately"
 msgstr ""
 
-#: subscriptions/edit/EditSubscription.js:318
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:336
+#: subscriptions/edit/EditSubscription.js:334
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:328
 #: subscriptions/show/modules/modals/RenewSubscriptionAtModal.js:123
 #: subscriptions/show/modules/modals/RestoreSubscriptionAtModal.js:150
-#: subscriptions/show/ShowSubscription.js:278
+#: subscriptions/show/ShowSubscription.js:276
 msgid "Update Subscription"
 msgstr ""
 
-#: subscriptions/edit/EditSubscription.js:319
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:337
+#: subscriptions/edit/EditSubscription.js:335
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:329
 msgid "Schedule Update"
 msgstr ""
 
@@ -30521,37 +30821,28 @@ msgstr ""
 msgid "Update Subscription Price"
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:102
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:103
 msgid "Confirm Price Change"
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:115
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:116
 msgid "Are you sure you want to update this subscription to use the current price? This will update this users subscription to use the current price."
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:133
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:134
 msgid "Price Change:"
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:180
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:181
 msgid "Immediately updates the subscription to this new price, instead of waiting until renewal."
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:201
-#: subscriptions/edit/modules/UpcomingPeriod.js:103
-msgid "Prorate Charges"
-msgstr ""
-
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:203
-msgid "Apply a credit of unused time from the current billing period."
-msgstr ""
-
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:308
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:300
 #: subscriptions/edit/modules/UpcomingPeriod.js:54
 msgid "Customer Credit"
 msgstr ""
 
-#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:311
+#: subscriptions/edit/modules/Modals/UpdateRecentPrice.js:303
 #: subscriptions/edit/modules/UpcomingPeriod.js:57
 msgid "Applied to balance"
 msgstr ""
@@ -30580,8 +30871,17 @@ msgstr ""
 msgid "Use Current Version"
 msgstr ""
 
-#: subscriptions/edit/modules/Price.js:159
+#: subscriptions/edit/modules/Price.js:169
 msgid "Previous Price Version"
+msgstr ""
+
+#. translators: %s: the price's proration method, e.g. "No credit".
+#: subscriptions/edit/modules/ProrationMethodSelect.js:27
+msgid "This price uses: %s."
+msgstr ""
+
+#: subscriptions/edit/modules/ProrationMethodSelect.js:39
+msgid "Use price setting"
 msgstr ""
 
 #: subscriptions/edit/modules/Trial.js:13
@@ -30716,7 +31016,7 @@ msgid "Are you sure you want to complete this payment plan? This will eliminate 
 msgstr ""
 
 #: subscriptions/show/modules/modals/CompleteSubscriptionModal.js:63
-#: subscriptions/show/ShowSubscription.js:248
+#: subscriptions/show/ShowSubscription.js:246
 msgid "Complete Subscription"
 msgstr ""
 
@@ -30766,7 +31066,7 @@ msgid "Resume Subscription"
 msgstr ""
 
 #: subscriptions/show/modules/modals/ForceCancelModal.js:51
-#: subscriptions/show/ShowSubscription.js:485
+#: subscriptions/show/ShowSubscription.js:463
 msgid "Subscription canceled."
 msgstr ""
 
@@ -30779,7 +31079,7 @@ msgid "Subscription paused."
 msgstr ""
 
 #: subscriptions/show/modules/modals/PauseSubscriptionUntilModal.js:115
-#: subscriptions/show/ShowSubscription.js:314
+#: subscriptions/show/ShowSubscription.js:303
 msgid "Pause Subscription"
 msgstr ""
 
@@ -30788,7 +31088,6 @@ msgid "This will automatically pause the subscription on %s. Please choose a res
 msgstr ""
 
 #: subscriptions/show/modules/modals/PauseSubscriptionUntilModal.js:167
-#: subscriptions/show/ShowSubscription.js:313
 msgid "Pause"
 msgstr ""
 
@@ -30849,7 +31148,7 @@ msgid "Are you sure you want to retry the payment? This will attempt to charge t
 msgstr ""
 
 #: subscriptions/show/modules/modals/RetryPaymentModal.js:96
-#: subscriptions/show/modules/Periods.js:174
+#: subscriptions/show/modules/Periods.js:156
 msgid "Retry Payment"
 msgstr ""
 
@@ -30857,23 +31156,19 @@ msgstr ""
 msgid "Pending Update"
 msgstr ""
 
-#: subscriptions/show/modules/Periods.js:78
+#: subscriptions/show/modules/Periods.js:74
 msgid "Billing Periods"
 msgstr ""
 
-#: subscriptions/show/modules/Periods.js:82
-msgid "Enable Automatic Retries"
-msgstr ""
-
-#: subscriptions/show/modules/Periods.js:101
+#: subscriptions/show/modules/Periods.js:83
 msgid "Time Period"
 msgstr ""
 
-#: subscriptions/show/modules/Periods.js:112
+#: subscriptions/show/modules/Periods.js:94
 msgid "No billing periods"
 msgstr ""
 
-#: subscriptions/show/modules/Periods.js:149
+#: subscriptions/show/modules/Periods.js:131
 msgid "Next retry:"
 msgstr ""
 
@@ -30897,59 +31192,55 @@ msgstr ""
 msgid "Tax disabled."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:104
+#: subscriptions/show/ShowSubscription.js:102
 msgid "Payment method updated."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:215
+#: subscriptions/show/ShowSubscription.js:213
 msgid "Cancel Now"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:257
+#: subscriptions/show/ShowSubscription.js:255
 msgid "Restore Now"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:335
-msgid "Pay Off"
-msgstr ""
-
-#: subscriptions/show/ShowSubscription.js:336
+#: subscriptions/show/ShowSubscription.js:315
 msgid "Pay Off Subscription"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:352
+#: subscriptions/show/ShowSubscription.js:330
 msgid "Restore At..."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:370
+#: subscriptions/show/ShowSubscription.js:348
 msgid "Change Renewal Date"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:378
+#: subscriptions/show/ShowSubscription.js:356
 msgid "To change the renewal date on a past due subscription, please add a trial period instead."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:441
+#: subscriptions/show/ShowSubscription.js:419
 msgid "Cancel Pending Update"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:486
+#: subscriptions/show/ShowSubscription.js:464
 msgid "Subscription scheduled for cancellation."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:563
+#: subscriptions/show/ShowSubscription.js:541
 msgid "Subscription settings updated."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:573
+#: subscriptions/show/ShowSubscription.js:551
 msgid "Affiliate commissions updated."
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:577
+#: subscriptions/show/ShowSubscription.js:555
 msgid "Commission On This Subscription"
 msgstr ""
 
-#: subscriptions/show/ShowSubscription.js:648
+#: subscriptions/show/ShowSubscription.js:626
 msgid "Are you sure? Subscription will be canceled immediately."
 msgstr ""
 
@@ -30960,14 +31251,6 @@ msgstr ""
 #: templates/Model.js:177
 #: templates/SingleModel.js:148
 msgid "Go back."
-msgstr ""
-
-#: templates/UpdateModel/index.js:45
-msgid "This is a demo of a premium feature. To get this feature, complete your setup and upgrade your plan."
-msgstr ""
-
-#: templates/UpdateModel/index.js:49
-msgid "This is a demo of a premium feature. To get this feature, please upgrade your plan."
 msgstr ""
 
 #: ui/Dimensions.js:15
@@ -31274,7 +31557,7 @@ msgstr ""
 #: Blocks/BumpLineItem/edit.js:31
 #: Blocks/CartBumpLineItem/edit.js:37
 #: Blocks/CartBumpLineItem/edit.js:47
-#: src/blocks/cart-bump-line-item/view.php:18
+#: src/blocks/cart-bump-line-item/view.php:16
 #: src/blocks/checkout-summary-extras/view.php:11
 #: src/blocks/cart-bump-line-item/edit.js:40
 #: src/blocks/cart-bump-line-item/edit.js:55
@@ -31446,6 +31729,38 @@ msgstr ""
 msgid "Max %s"
 msgstr ""
 
+#: util/proration.js:13
+msgid "Unused time of what was paid"
+msgstr ""
+
+#: util/proration.js:14
+msgid "Credits the unused part of what the customer actually paid."
+msgstr ""
+
+#: util/proration.js:21
+msgid "Unused time at the renewal price"
+msgstr ""
+
+#: util/proration.js:22
+msgid "Credits the unused part of the current plan's renewal price. Coupons on the current plan don't reduce the credit."
+msgstr ""
+
+#: util/proration.js:29
+msgid "Charge only the difference"
+msgstr ""
+
+#: util/proration.js:30
+msgid "Credits the current plan's full renewal price. Recommended for lifetime or one-time prices."
+msgstr ""
+
+#: util/proration.js:37
+msgid "No credit"
+msgstr ""
+
+#: util/proration.js:38
+msgid "The customer pays the full new price."
+msgstr ""
+
 #: util/refunds.js:8
 msgid "Fraudulent"
 msgstr ""
@@ -31615,7 +31930,7 @@ msgstr ""
 #: Blocks/Subtotal/Block.php:21
 #: Blocks/Subtotal/edit.js:37
 #: Blocks/Subtotal/edit.js:62
-#: src/blocks/cart-subtotal/view.php:39
+#: src/blocks/cart-subtotal/view.php:37
 #: src/blocks/checkout-subtotal/view.php:2
 #: src/blocks/checkout-subtotal/edit.js:70
 #: sc-line-item-total.js:94
@@ -35724,18 +36039,18 @@ msgid "Account menu"
 msgstr ""
 
 #: src/blocks/cart-close-button/view.php:7
-#: src/blocks/cart-header/view.php:15
+#: src/blocks/cart-header/view.php:13
 #: src/blocks/cart-close-button/edit.js:74
 #: src/blocks/cart-close-button/edit.js:82
 msgid "Close cart"
 msgstr ""
 
-#: src/blocks/cart-coupon/view.php:39
+#: src/blocks/cart-coupon/view.php:37
 msgid "Delete discount"
 msgstr ""
 
-#: src/blocks/cart-coupon/view.php:99
-#: src/blocks/cart-coupon/view.php:130
+#: src/blocks/cart-coupon/view.php:97
+#: src/blocks/cart-coupon/view.php:128
 #: src/blocks/checkout-coupon/view.php:81
 #: src/blocks/cart-coupon/edit.js:111
 msgid "Coupon code"
@@ -35745,7 +36060,7 @@ msgstr ""
 msgid "Cart Button."
 msgstr ""
 
-#: src/blocks/cart-line-item-details/view.php:34
+#: src/blocks/cart-line-item-details/view.php:32
 msgid "Toggle line item details"
 msgstr ""
 
@@ -35753,11 +36068,11 @@ msgstr ""
 msgid "Toggle note visibility"
 msgstr ""
 
-#: src/blocks/cart-line-items/view.php:21
+#: src/blocks/cart-line-items/view.php:19
 msgid "Use setting"
 msgstr ""
 
-#: src/blocks/cart-order-bump-add-button/view.php:19
+#: src/blocks/cart-order-bump-add-button/view.php:17
 msgid "Add to cart"
 msgstr ""
 
@@ -35770,7 +36085,7 @@ msgstr ""
 msgid "Order bumps carousel. Use left and right arrow keys to navigate."
 msgstr ""
 
-#: src/blocks/cart-subtotal/view.php:41
+#: src/blocks/cart-subtotal/view.php:39
 #: src/blocks/checkout-subtotal/view.php:3
 #: sc-line-item-total.js:94
 msgid "(before discounts)"
@@ -36155,12 +36470,12 @@ msgid "Scratch Price: %1$s"
 msgstr ""
 
 #. translators: You are currently on a %s collection link.
-#: src/blocks/product-collection-tag/view.php:14
+#: src/blocks/product-collection-tag/view.php:12
 msgid "%s collection"
 msgstr ""
 
-#: src/blocks/product-list-filter-tag/view.php:16
-#: src/blocks/product-review-list-filter-tag/view.php:15
+#: src/blocks/product-list-filter-tag/view.php:14
+#: src/blocks/product-review-list-filter-tag/view.php:13
 msgid "Press enter to remove this filter."
 msgstr ""
 
@@ -36169,20 +36484,20 @@ msgstr ""
 msgid "Filter by: %s"
 msgstr ""
 
-#: src/blocks/product-list-sidebar/view.php:49
+#: src/blocks/product-list-sidebar/view.php:45
 #: src/scripts/sidebar/index.js:45
 msgid "Close sidebar"
 msgstr ""
 
 #. translators: %d is the current count of posts.
 #. translators: %d is the current count of reviews.
-#: src/blocks/product-list-sidebar/view.php:67
-#: src/blocks/product-review-list-sidebar/view.php:71
+#: src/blocks/product-list-sidebar/view.php:63
+#: src/blocks/product-review-list-sidebar/view.php:67
 msgid "View Results (%d)"
 msgstr ""
 
-#: src/blocks/product-list-sidebar/view.php:73
-#: src/blocks/product-review-list-sidebar/view.php:77
+#: src/blocks/product-list-sidebar/view.php:69
+#: src/blocks/product-review-list-sidebar/view.php:73
 msgid "Loading filters"
 msgstr ""
 
@@ -36238,8 +36553,8 @@ msgid "Video: %s"
 msgstr ""
 
 #. translators: %s: page number.
-#: src/blocks/product-pagination-numbers/view.php:14
-#: src/blocks/product-review-pagination-numbers/view.php:14
+#: src/blocks/product-pagination-numbers/view.php:13
+#: src/blocks/product-review-pagination-numbers/view.php:13
 msgid "Page %s"
 msgstr ""
 
@@ -36247,12 +36562,12 @@ msgstr ""
 msgid "Close quick add"
 msgstr ""
 
-#: src/blocks/product-quick-view/view.php:30
+#: src/blocks/product-quick-view/view.php:28
 msgid "Quick view product details"
 msgstr ""
 
 #. translators: %s: average star rating (e.g. 4.5).
-#: src/blocks/product-review-average-rating-stars/view.php:11
+#: src/blocks/product-review-average-rating-stars/view.php:10
 msgid "%s out of 5 stars"
 msgstr ""
 
@@ -36308,7 +36623,7 @@ msgstr ""
 msgid "Your rating"
 msgstr ""
 
-#: src/blocks/product-review-form-submit-button/view.php:20
+#: src/blocks/product-review-form-submit-button/view.php:18
 #: src/blocks/product-review-form-submit-button/edit.js:75
 msgid "Submit Review"
 msgstr ""
@@ -36319,11 +36634,11 @@ msgstr ""
 msgid "Enter a title for your review"
 msgstr ""
 
-#: src/blocks/product-review-form/view.php:37
+#: src/blocks/product-review-form/view.php:35
 msgid "Write a product review"
 msgstr ""
 
-#: src/blocks/product-review-form/view.php:55
+#: src/blocks/product-review-form/view.php:53
 msgid "Thanks for your review! Your review has been submitted successfully."
 msgstr ""
 
@@ -36347,7 +36662,7 @@ msgid_plural "Filter by %1$d star reviews, %2$d results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/blocks/product-review-list-sidebar/view.php:53
+#: src/blocks/product-review-list-sidebar/view.php:49
 msgid "Close filters"
 msgstr ""
 
@@ -36399,7 +36714,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of reviews, 2: label "review" or "reviews".
-#: src/blocks/product-review-total-rating/view.php:25
+#: src/blocks/product-review-total-rating/view.php:23
 msgid "review"
 msgid_plural "reviews"
 msgstr[0] ""
@@ -37797,8 +38112,8 @@ msgstr ""
 msgid "Cart closed."
 msgstr ""
 
-#: src/scripts/checkout-actions/index.js:219
-#: index5.js:196
+#: src/scripts/checkout-actions/index.js:224
+#: index5.js:199
 msgid "Failed to delete"
 msgstr ""
 
@@ -40328,22 +40643,22 @@ msgstr ""
 msgid "Menu Selection Dropdown closed."
 msgstr ""
 
-#: fetch.js:42
-#: fetch.js:82
+#: fetch.js:44
+#: fetch.js:84
 #: index4.js:426
 msgid "The response is not a valid JSON response."
 msgstr ""
 
 #. translators: %s: URL to debug settings page
-#: fetch.js:49
+#: fetch.js:51
 msgid "Please ensure that your site is not in debug mode as this may interfere with API responses. %s"
 msgstr ""
 
-#: fetch.js:49
+#: fetch.js:51
 msgid "More Information"
 msgstr ""
 
-#: fetch.js:65
+#: fetch.js:67
 msgid "We were not able to process this order"
 msgstr ""
 
@@ -40522,7 +40837,7 @@ msgid "Select %1$s: %2$s for %3$s"
 msgstr ""
 
 #: sc-checkout-product-bundle-component-variants.js:234
-#: sc-checkout-product-price-variant-selector.js:213
+#: sc-checkout-product-price-variant-selector.js:216
 #: sc-product-pills-variant-option.js:26
 msgid "(option unavailable)"
 msgstr ""
@@ -40531,7 +40846,7 @@ msgstr ""
 msgid "This selection is not available."
 msgstr ""
 
-#: sc-checkout-product-price-variant-selector.js:213
+#: sc-checkout-product-price-variant-selector.js:216
 msgid "Select %s: %s"
 msgstr ""
 
@@ -40688,6 +41003,10 @@ msgstr ""
 #: sc-downloads-list.js:182
 #: sc-purchase-downloads-list2.js:35
 msgid "You don't have any downloads."
+msgstr ""
+
+#: sc-feature-demo-banner.js:13
+msgid "Upgrade Your Plan"
 msgstr ""
 
 #: sc-feature-demo-banner.js:16
@@ -40918,7 +41237,7 @@ msgstr ""
 msgid "Order has been confirmed. Please select continue to go to the next step."
 msgstr ""
 
-#: sc-order-confirm-provider2.js:104
+#: sc-order-confirm-provider2.js:105
 msgid "Thanks for your order!"
 msgstr ""
 
@@ -41327,7 +41646,7 @@ msgstr ""
 msgid "Nothing Found"
 msgstr ""
 
-#: sc-session-provider2.js:231
+#: sc-session-provider2.js:233
 msgid "Could not find checkout. Please contact us before attempting to purchase again."
 msgstr ""
 
@@ -41470,11 +41789,6 @@ msgstr ""
 msgid "Your next payment is"
 msgstr ""
 
-#: sc-subscription-next-payment2.js:121
-#: sc-upcoming-invoice.js:231
-msgid "Proration Credit"
-msgstr ""
-
 #: sc-subscription-payment-method.js:52
 msgid "You do not have any payment methods."
 msgstr ""
@@ -41611,6 +41925,15 @@ msgstr ""
 
 #: sc-upcoming-invoice.js:196
 msgid "immediately"
+msgstr ""
+
+#: sc-upgrade-required.js:24
+#: sc-upgrade-required.js:27
+msgid "Boost Your Revenue"
+msgstr ""
+
+#: sc-upgrade-required.js:27
+msgid "Unlock revenue boosting features when you upgrade your plan!"
 msgstr ""
 
 #: sc-upgrade-required.js:27

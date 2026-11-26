@@ -1,11 +1,9 @@
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'class' => 'has-arrow-type-' . $pagination_arrow,
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'class' => 'has-arrow-type-' . $pagination_arrow,
+		]
 	);
 	?>
 	data-wp-on--click="surecart/order-bumps::actions.nextPage"

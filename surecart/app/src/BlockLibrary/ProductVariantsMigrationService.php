@@ -56,7 +56,7 @@ class ProductVariantsMigrationService {
 			'padding' => $block_attributes['style']['spacing']['padding'] ?? '',
 		);
 
-		$this->block_html .= '<!-- wp:surecart/product-variant-pill ' . wp_json_encode( $block_attributes ) . '  /-->';
+		$this->block_html .= '<!-- wp:surecart/product-variant-pill ' . serialize_block_attributes( $block_attributes ) . '  /-->';
 	}
 
 	/**
@@ -67,7 +67,7 @@ class ProductVariantsMigrationService {
 	public function renderProductVariants() {
 		$wrapper_attributes['style']['spacing']['margin'] = $this->attributes['style']['spacing']['margin'] ?? '';
 
-		$this->block_html = '<!-- wp:surecart/product-variant-pills ' . wp_json_encode( $wrapper_attributes ) . ' -->';
+		$this->block_html = '<!-- wp:surecart/product-variant-pills ' . serialize_block_attributes( $wrapper_attributes ) . ' -->';
 		$this->renderVariantPill();
 		$this->block_html .= '<!-- /wp:surecart/product-variant-pills -->';
 	}

@@ -341,7 +341,8 @@ class SavedItemsController extends RestController {
 	 * The current user's customer id, creating and linking a live customer if they have none.
 	 *
 	 * Same approach as reviews: saving shouldn't wait for a first purchase. An existing test
-	 * customer is reused; only users with neither get a live one.
+	 * customer is reused; only users with neither get a live one, and only when no customer
+	 * already owns their email (that one must be claimed through an email code or login link).
 	 *
 	 * @return string|\WP_Error
 	 */
@@ -394,6 +395,10 @@ class SavedItemsController extends RestController {
 		$user = User::current();
 		if ( $service->isInvalidCustomer( $result ) && $user->customerId( 'live' ) !== $customer_id ) {
 			$live_id = $user->getOrCreateLiveCustomerId();
+			// Tell the user how to claim their account instead of the misleading invalid-customer error.
+			if ( is_wp_error( $live_id ) && 'sc_email_requires_verification' === $live_id->get_error_code() ) {
+				return $live_id;
+			}
 			if ( $live_id && ! is_wp_error( $live_id ) ) {
 				return $write( $live_id );
 			}

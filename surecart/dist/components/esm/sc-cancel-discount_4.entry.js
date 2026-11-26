@@ -1,9 +1,10 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, a as getElement } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { a as getHumanDiscount } from './price-39d60d32.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
 import { F as FormSubmitController } from './form-data-76641f16.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 import './currency-eb33deae.js';
 

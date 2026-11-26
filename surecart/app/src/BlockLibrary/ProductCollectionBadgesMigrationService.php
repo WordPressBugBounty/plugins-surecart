@@ -53,8 +53,8 @@ class ProductCollectionBadgesMigrationService {
 			),
 		);
 
-		$this->block_html  = '<!-- wp:surecart/product-collection-tags ' . wp_json_encode( $layout_attributes ) . ' -->';
-		$this->block_html .= '<!-- wp:surecart/product-collection-tag ' . wp_json_encode( $this->attributes ) . ' /-->';
+		$this->block_html  = '<!-- wp:surecart/product-collection-tags ' . serialize_block_attributes( $layout_attributes ) . ' -->';
+		$this->block_html .= '<!-- wp:surecart/product-collection-tag ' . serialize_block_attributes( $this->attributes ) . ' /-->';
 		$this->block_html .= '<!-- /wp:surecart/product-collection-tags -->';
 	}
 

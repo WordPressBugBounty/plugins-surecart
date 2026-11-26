@@ -1,10 +1,8 @@
 <div
 	class="wp-block-surecart-cart-items__wrapper"
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'style' => $style,
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'style' => $style,
 		)
 	); ?>
 	role="list"

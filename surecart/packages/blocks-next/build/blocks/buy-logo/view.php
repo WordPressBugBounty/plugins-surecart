@@ -13,7 +13,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	]
 );
 ?>
-<a <?php echo wp_kses_data( $wrapper_attrs ); ?>>
+<a <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<?php if ( empty( $logo_url ) ) : ?>
 		<?php echo esc_html( $site_name ); ?>
 	<?php else : ?>

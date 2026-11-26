@@ -7,7 +7,7 @@
 // The Line Items block's "Allow editing quantity" toggle; off renders the read-only count only.
 if ( isset( $block->context['editable'] ) && ! $block->context['editable'] ) :
 	?>
-	<span <?php echo wp_kses_data( get_block_wrapper_attributes( array( 'class' => 'sc-product-line-item__description' ) ) ); ?>>
+	<span <?php echo get_block_wrapper_attributes( array( 'class' => 'sc-product-line-item__description' ) ); ?>>
 		<?php esc_html_e( 'Qty:', 'surecart' ); ?>
 		<span data-wp-text="context.line_item.quantity"></span>
 	</span>
@@ -20,7 +20,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 );
 ?>
 <div
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	data-wp-class--quantity--disabled="state.isQuantityDisabled"
 	data-wp-bind--hidden="!state.lineItemIsEditable"
 	hidden

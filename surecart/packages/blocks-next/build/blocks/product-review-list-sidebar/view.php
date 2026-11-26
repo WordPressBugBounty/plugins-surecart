@@ -1,11 +1,9 @@
 <?php $label = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Filters', 'surecart' ); ?>
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => 'sc-sidebar-desktop',
-			)
+	echo get_block_wrapper_attributes(
+		array(
+			'class' => 'sc-sidebar-desktop',
 		)
 	);
 	?>
@@ -31,11 +29,9 @@
 >
 	<div
 		<?php
-		echo wp_kses_data(
-			get_block_wrapper_attributes(
-				array(
-					'class' => 'sc-drawer__wrapper',
-				)
+		echo get_block_wrapper_attributes(
+			array(
+				'class' => 'sc-drawer__wrapper',
 			)
 		);
 		?>

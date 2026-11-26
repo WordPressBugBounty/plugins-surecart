@@ -1,6 +1,6 @@
 <div
 	id="reviews"
-	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	<?php echo get_block_wrapper_attributes(); ?>
 	data-wp-interactive='{ "namespace": "surecart/product-review" }'
 	data-wp-router-region="<?php echo esc_attr( 'product-reviews-' . $product->id ); ?>"
 	role="region"

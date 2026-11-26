@@ -1,12 +1,10 @@
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class'    => 'sc-cart-order-bump-add-button',
-				'role'     => 'button',
-				'tabindex' => '0',
-			)
+	echo get_block_wrapper_attributes(
+		array(
+			'class'    => 'sc-cart-order-bump-add-button',
+			'role'     => 'button',
+			'tabindex' => '0',
 		)
 	);
 	?>

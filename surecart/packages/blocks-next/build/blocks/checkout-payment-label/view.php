@@ -19,7 +19,7 @@ if ( isset( $show_label ) && ! $show_label ) : ?>
 	return;
 endif;
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes( array( 'class' => 'sc-checkout-payment__label' ) ) ); ?>>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'sc-checkout-payment__label' ) ); ?>>
 	<?php // Fixed id: the payment block names its methods group with it. ?>
 	<div id="sc-checkout-payment-label" class="sc-form-label"><?php echo esc_html( $label ); ?></div>
 	<?php if ( $is_test ) : ?>

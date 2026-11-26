@@ -1,4 +1,4 @@
-<div <?php echo wp_kses_data( get_block_wrapper_attributes( [ 'class' => 'sc-saved-items-picker' ] ) ); ?> data-wp-interactive='{ "namespace": "surecart/saved-items" }'>
+<div <?php echo get_block_wrapper_attributes( [ 'class' => 'sc-saved-items-picker' ] ); ?> data-wp-interactive='{ "namespace": "surecart/saved-items" }'>
 	<ul class="sc-saved-items-picker__lists" data-wp-bind--aria-busy="state.picker.busy">
 		<template data-wp-each--list="state.pickerLists" data-wp-each-key="context.list.key">
 			<li data-wp-class--is-pending="context.list.pending">

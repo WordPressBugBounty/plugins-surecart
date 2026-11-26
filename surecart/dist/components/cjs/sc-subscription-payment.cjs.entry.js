@@ -3,9 +3,10 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
-require('./fetch-5e8dc1d5.js');
+require('./fetch-6fe76a07.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 const index$1 = require('./index-7ced8198.js');
+require('./util-65825c33.js');
 require('./remove-query-args-b57e8cd3.js');
 
 const scSubscriptionPaymentCss = ":host{display:block;position:relative}.subscription-payment{display:grid;gap:0.5em}";
@@ -45,7 +46,7 @@ const ScSubscriptionPayment = class {
         if (!this.subscriptionId)
             return;
         this.subscription = (await index$1.apiFetch({
-            path: addQueryArgs.addQueryArgs(`/surecart/v1/subscriptions/${this.subscriptionId}`, {
+            path: addQueryArgs.addQueryArgs(`/surecart/v1/subscriptions/${encodeURIComponent(this.subscriptionId)}`, {
                 expand: ['price', 'price.product', 'current_period', 'product'],
             }),
         }));
@@ -130,7 +131,7 @@ const ScSubscriptionPayment = class {
         }))), index.h("sc-button", { type: "primary", full: true, submit: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Update', 'surecart')), !!this.backUrl && (index.h("sc-button", { href: this.backUrl, full: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Go Back', 'surecart')))));
     }
     render() {
-        return (index.h("sc-dashboard-module", { key: 'f5aa7ce8ff25e2863b6ab3ac7b3e7de88701ed7b', heading: wp.i18n.__('Select a payment method', 'surecart'), class: "subscription-payment", error: this.error }, index.h("sc-form", { key: 'f9e2add6efb331b1e3f11579234a7da0be90ab77', onScFormSubmit: e => this.handleSubmit(e) }, index.h("sc-card", { key: '83f15f3368ac39aaa59a48893c66ce6e36b34f10' }, this.renderContent())), this.busy && index.h("sc-block-ui", { key: 'b6d1c1295dc94183abad4b1831e720abdea9f6b1' })));
+        return (index.h("sc-dashboard-module", { key: '728b9c25854a33ddd17d5b5dab078fbe85555e32', heading: wp.i18n.__('Select a payment method', 'surecart'), class: "subscription-payment", error: this.error }, index.h("sc-form", { key: '6bca55172c2c234fc8c4e717596a2e6d3fb677da', onScFormSubmit: e => this.handleSubmit(e) }, index.h("sc-card", { key: '0bf1318e7ce05644281b4dc576584434984da21e' }, this.renderContent())), this.busy && index.h("sc-block-ui", { key: '71daa5bd98389b64da036d13e62580d15f9565b4' })));
     }
 };
 ScSubscriptionPayment.style = ScSubscriptionPaymentStyle0;

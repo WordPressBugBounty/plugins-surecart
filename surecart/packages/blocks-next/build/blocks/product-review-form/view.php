@@ -1,14 +1,12 @@
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'data-wp-interactive'            => '{ "namespace": "surecart/product-review-form" }',
-				'data-wp-class--sc-modal-active' => 'state.open',
-				'data-wp-watch---open'           => 'callbacks.handleOpenChange',
-				'data-wp-init'                   => 'callbacks.handleInit',
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'data-wp-interactive'            => 'surecart/product-review-form',
+			'data-wp-class--sc-modal-active' => 'state.open',
+			'data-wp-watch---open'           => 'callbacks.handleOpenChange',
+			'data-wp-init'                   => 'callbacks.handleInit',
+		]
 	);
 	?>
 

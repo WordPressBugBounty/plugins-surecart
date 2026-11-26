@@ -1,6 +1,6 @@
 import { r as registerInstance, h, c as createEvent, H as Host, a as getElement } from './index-25e5af33.js';
 import { F as FormSubmitController } from './form-data-76641f16.js';
-import { c as isValidURL } from './util-dfbf863e.js';
+import { d as isValidURL } from './util-0b1dee9b.js';
 
 const scMenuLabelCss = ":host{display:block}.menu-label{font-family:var(--sc-font-sans);font-size:var(--sc-font-size-x-small);font-weight:var(--sc-font-weight-semibold);line-height:var(--sc-line-height-normal);letter-spacing:var(--sc-letter-spacing-normal);color:var(--sc-color-gray-500);padding:var(--sc-spacing-small) var(--sc-spacing-large);user-select:none;text-transform:uppercase}";
 const ScMenuLabelStyle0 = scMenuLabelCss;

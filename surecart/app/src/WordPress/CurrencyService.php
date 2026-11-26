@@ -2,6 +2,8 @@
 
 namespace SureCart\WordPress;
 
+use SureCart\Support\Currency;
+
 /**
  * Currency Service
  */
@@ -79,8 +81,9 @@ class CurrencyService {
 	 * @return void
 	 */
 	public function setCurrencyCookie() {
-		if ( isset( $_GET['currency'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			sc_setcookie( 'sc_current_currency', $_GET['currency'], time() + 7 * DAY_IN_SECONDS ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$currency = Currency::sanitizeCurrencyCode( $_GET['currency'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( '' !== $currency ) {
+			sc_setcookie( 'sc_current_currency', $currency, time() + 7 * DAY_IN_SECONDS );
 		}
 	}
 
@@ -156,10 +159,10 @@ class CurrencyService {
 	 */
 	public function addCurrencyParam( $permalink ) {
 		if ( apply_filters( 'surecart/currency/filter_url', self::$filter_url, $permalink ) && ! $this->isSitemapOrFeedRequest() ) {
-			// we can't use the Currency::getCurrencyFromRequest here because we don't want to fetch display currencies potentially multiple times per request.
-			$currency = strtolower( sanitize_text_field( $_GET['currency'] ?? $_COOKIE['sc_current_currency'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( ! empty( $currency ) && strtolower( $currency ) !== strtolower( \SureCart::account()->currency ?? '' ) ) {
-				$permalink = add_query_arg( compact( 'currency' ), $permalink );
+			// Not getCurrencyFromRequest(): that fetches display currencies, and this runs for every link.
+			$currency = Currency::getRequestedCurrency();
+			if ( '' !== $currency && strtolower( \SureCart::account()->currency ?? '' ) !== $currency ) {
+				$permalink = add_query_arg( 'currency', $currency, $permalink );
 			}
 		}
 

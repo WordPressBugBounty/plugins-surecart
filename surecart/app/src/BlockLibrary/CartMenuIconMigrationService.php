@@ -44,7 +44,7 @@ class CartMenuIconMigrationService {
 	 * @return string
 	 */
 	public function render(): string {
-		$cart_menu_icon_block_attrs = wp_json_encode( $this->attributes, JSON_FORCE_OBJECT );
+		$cart_menu_icon_block_attrs = serialize_block_attributes( (object) $this->attributes );
 		$this->block_html          .= '<!-- wp:surecart/cart-menu-icon-button ' . $cart_menu_icon_block_attrs . ' /-->';
 
 		return do_blocks( $this->block_html );

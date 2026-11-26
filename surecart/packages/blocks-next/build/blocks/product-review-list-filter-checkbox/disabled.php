@@ -1,13 +1,11 @@
 <span
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'aria-label'    => esc_html( $aria_label_disabled ),
-				'aria-checked'  => 'false',
-				'aria-disabled' => 'true',
-				'class'         => 'sc-form-check is-disabled',
-			]
-		)
+	<?php echo get_block_wrapper_attributes(
+		[
+			'aria-label'    => esc_html( $aria_label_disabled ),
+			'aria-checked'  => 'false',
+			'aria-disabled' => 'true',
+			'class'         => 'sc-form-check is-disabled',
+		]
 	); ?>
 	role="checkbox"
 >

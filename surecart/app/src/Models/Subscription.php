@@ -339,7 +339,7 @@ class Subscription extends Model {
 				'method' => 'PATCH',
 				'query'  => $this->query,
 				'body'   => [
-					$this->object_name => $args,
+					$this->object_name => empty( $args ) ? null : $args,
 				],
 			],
 			$this->endpoint . '/' . $this->attributes['id'] . '/upcoming_period/'

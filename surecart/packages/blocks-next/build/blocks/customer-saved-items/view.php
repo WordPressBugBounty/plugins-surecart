@@ -4,7 +4,7 @@ use SureCart\SavedItems\SavedItemsList;
 $more_icon = wp_kses( SureCart::svg()->get( 'more-horizontal', [ 'aria-hidden' => 'true' ] ), sc_allowed_svg_html() );
 ?>
 <div
-	<?php echo wp_kses_data( get_block_wrapper_attributes( [ 'class' => 'sc-saved-items' ] ) ); ?>
+	<?php echo get_block_wrapper_attributes( [ 'class' => 'sc-saved-items' ] ); ?>
 	data-wp-interactive='{ "namespace": "surecart/saved-items" }'
 	<?php // The cart's "Save for later" asks it to reload its rows, since they render once. ?>
 	data-wp-on--surecart-saved-items-refresh="actions.refreshRows"

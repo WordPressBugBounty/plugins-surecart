@@ -5,8 +5,8 @@ Object.defineProperty(exports, '__esModule', { value: true });
 const index = require('./index-be4abba1.js');
 const getters = require('./getters-03f118bc.js');
 const mutations = require('./mutations-4133422f.js');
-const util = require('./util-a15c420c.js');
-const index$1 = require('./index-7e8821a7.js');
+const util = require('./util-65825c33.js');
+const index$1 = require('./index-95107149.js');
 const mutations$1 = require('./mutations-d5d6ddf1.js');
 const utils = require('./utils-f5ea3c23.js');
 require('./store-5cd165ea.js');
@@ -19,7 +19,7 @@ require('./google-8dbad1a6.js');
 require('./currency-b438c76d.js');
 require('./store-29627d6b.js');
 require('./price-9dddd853.js');
-require('./fetch-5e8dc1d5.js');
+require('./fetch-6fe76a07.js');
 require('./index-7ced8198.js');
 
 const scCheckoutProductPriceVariantSelectorCss = "sc-checkout-product-price-variant-selector{display:block}.sc-form-label{font-family:var(--sc-font-sans);font-size:var(--sc-font-size-medium);font-weight:var(--sc-font-weight-normal);margin-bottom:var(--sc-input-label-margin);display:inline-block;color:var(--sc-input-label-color);font-weight:var(--sc-input-label-font-weight);text-transform:var(--sc-input-label-text-transform, none);letter-spacing:var(--sc-input-label-letter-spacing, 0)}.sc-form-select{--sc-form-select-bg-img:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23374151' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e\");display:block;width:100%;padding:0 var(--sc-input-spacing-medium);height:calc(var(--sc-input-height-medium) - var(--sc-input-border-width) * 2);font-size:var(--sc-input-font-size-medium);font-family:var(--sc-input-font-family);font-weight:var(--sc-input-font-weight);color:var(--sc-color-gray-700);box-sizing:border-box;background-color:var(--sc-input-background-color);background-image:var(--sc-form-select-bg-img), var(--sc-form-select-bg-icon, none);background-repeat:no-repeat;background-position:right calc(var(--sc-input-spacing-medium) - 2px) center;background-size:16px 12px;border:var(--sc-input-border-width) solid var(--sc-input-border-color);border-radius:var(--sc-border-radius-medium);box-shadow:var(--sc-input-box-shadow);transition:var(--sc-input-transition, var(--sc-transition-medium)) color, var(--sc-input-transition, var(--sc-transition-medium)) border, var(--sc-input-transition, var(--sc-transition-medium)) box-shadow;appearance:none}.sc-form-select:hover{color:var(--sc-input-color-hover);background-color:var(--sc-input-background-color-hover);border-color:var(--sc-input-border-color-hover);z-index:7}.sc-form-select:focus{color:var(--sc-input-color-focus);background-color:var(--sc-input-background-color-focus) !important;border-color:var(--sc-input-border-color-focus) !important;outline:0;box-shadow:0 0 0 var(--sc-focus-ring-width) var(--sc-focus-ring-color-primary)}.sc-form-select[multiple],.sc-form-select[size]:not([size=\"1\"]){padding-right:var(--sc-input-spacing-medium);background-image:none}.sc-form-select:disabled{color:var(--sc-input-color-disabled);background-color:var(--sc-input-background-color-disabled);border-color:var(--sc-input-border-color-disabled)}.sc-form-select:-moz-focusring{color:transparent;text-shadow:0 0 0 var(--sc-input-color)}.form-select-sm{padding-top:var(--sc-input-spacing-small);padding-bottom:var(--sc-input-spacing-small);padding-left:var(--sc-input-spacing-small);font-size:var(--sc-input-font-size-small);border-radius:var(--sc-border-radius-small)}.form-select-lg{padding-top:var(--sc-input-spacing-large);padding-bottom:var(--sc-input-spacing-large);padding-left:var(--sc-input-spacing-large);font-size:var(--sc-input-font-size-large);border-radius:var(--sc-border-radius-large)}.sc-checkout-product-price-variant-selector{position:relative}.sc-checkout-product-price-variant-selector>*:not(:last-child){display:block;margin-bottom:var(--sc-form-row-spacing, 0.75em)}.sc-checkout-product-price-variant-selector__pills-wrapper{display:flex;flex-wrap:wrap;gap:var(--sc-spacing-x-small)}.sc-checkout-product-price-variant-selector__hidden-input{position:absolute !important;top:0 !important;left:0 !important;opacity:0 !important;padding:0px !important;margin:0px !important;pointer-events:none !important;width:0 !important}";
@@ -97,15 +97,18 @@ const ScProductCheckoutSelectVariantOption = class {
     }
     /** When selected variant and selected price are set, we can update the checkout. */
     async updateLineItems() {
-        var _a, _b, _c, _d, _e;
+        var _a, _b, _c, _d, _e, _f;
         const selectedPrice = this.getSelectedPrice();
         // We need a price.
         if (!(selectedPrice === null || selectedPrice === void 0 ? void 0 : selectedPrice.id))
             return;
+        // The session provider creates the checkout; adding here would start a stray test-mode draft.
+        if (!((_a = mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.id))
+            return;
         // get the existing line item.
         const lineItem = this.lineItem();
         // no changes.
-        if (((_a = lineItem === null || lineItem === void 0 ? void 0 : lineItem.price) === null || _a === void 0 ? void 0 : _a.id) === (selectedPrice === null || selectedPrice === void 0 ? void 0 : selectedPrice.id) && ((_b = lineItem === null || lineItem === void 0 ? void 0 : lineItem.variant) === null || _b === void 0 ? void 0 : _b.id) === ((_c = this.selectedVariant) === null || _c === void 0 ? void 0 : _c.id))
+        if (((_b = lineItem === null || lineItem === void 0 ? void 0 : lineItem.price) === null || _b === void 0 ? void 0 : _b.id) === (selectedPrice === null || selectedPrice === void 0 ? void 0 : selectedPrice.id) && ((_c = lineItem === null || lineItem === void 0 ? void 0 : lineItem.variant) === null || _c === void 0 ? void 0 : _c.id) === ((_d = this.selectedVariant) === null || _d === void 0 ? void 0 : _d.id))
             return;
         // We need a selected variant if this product has variants.
         if (!this.hasRequiredSelectedVariant())
@@ -120,7 +123,7 @@ const ScProductCheckoutSelectVariantOption = class {
                 mutations.state.checkout = await index$1.updateLineItem({
                     id: lineItem === null || lineItem === void 0 ? void 0 : lineItem.id,
                     data: {
-                        variant: (_d = this.selectedVariant) === null || _d === void 0 ? void 0 : _d.id,
+                        variant: (_e = this.selectedVariant) === null || _e === void 0 ? void 0 : _e.id,
                         price: selectedPrice === null || selectedPrice === void 0 ? void 0 : selectedPrice.id,
                         quantity: 1,
                     },
@@ -130,7 +133,7 @@ const ScProductCheckoutSelectVariantOption = class {
                 mutations.state.checkout = await index$1.addLineItem({
                     checkout: mutations.state.checkout,
                     data: {
-                        variant: (_e = this.selectedVariant) === null || _e === void 0 ? void 0 : _e.id,
+                        variant: (_f = this.selectedVariant) === null || _f === void 0 ? void 0 : _f.id,
                         price: selectedPrice === null || selectedPrice === void 0 ? void 0 : selectedPrice.id,
                         quantity: 1,
                     },
@@ -222,12 +225,12 @@ const ScProductCheckoutSelectVariantOption = class {
     }
     render() {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j;
-        return (index.h("sc-form-control", { key: '0b991cc8246b155d363376a138a6e241919418a2', class: "sc-checkout-product-price-variant-selector", label: this.selectorTitle }, (((_b = (_a = this.product) === null || _a === void 0 ? void 0 : _a.variant_options) === null || _b === void 0 ? void 0 : _b.data) || []).map(({ name, values, display_type }, index) => {
+        return (index.h("sc-form-control", { key: '527e721fc5386f82245c30092fbafa1792e3af5e', class: "sc-checkout-product-price-variant-selector", label: this.selectorTitle }, (((_b = (_a = this.product) === null || _a === void 0 ? void 0 : _a.variant_options) === null || _b === void 0 ? void 0 : _b.data) || []).map(({ name, values, display_type }, index) => {
             if (display_type === 'dropdown') {
                 return this.renderDropdown({ name, values, index });
             }
             return this.renderPills({ name, values, index });
-        }), ((_e = (_d = (_c = this.product) === null || _c === void 0 ? void 0 : _c.prices) === null || _d === void 0 ? void 0 : _d.data) === null || _e === void 0 ? void 0 : _e.length) > 1 && (index.h("sc-form-control", { key: '6b0b1ca14a43220c09478b60f2ba9d8ce54ab4f9', label: !!((_h = (_g = (_f = this.product) === null || _f === void 0 ? void 0 : _f.variant_options) === null || _g === void 0 ? void 0 : _g.data) === null || _h === void 0 ? void 0 : _h.length) ? this.label : null }, index.h("sc-choices", { key: 'a6e58b92054bfa142509e2d8ad49aa11ee8a6783' }, (this.product.prices.data || [])
+        }), ((_e = (_d = (_c = this.product) === null || _c === void 0 ? void 0 : _c.prices) === null || _d === void 0 ? void 0 : _d.data) === null || _e === void 0 ? void 0 : _e.length) > 1 && (index.h("sc-form-control", { key: 'bde9cf4d43a6d01a8a8a67da29092eb06a4b9c67', label: !!((_h = (_g = (_f = this.product) === null || _f === void 0 ? void 0 : _f.variant_options) === null || _g === void 0 ? void 0 : _g.data) === null || _h === void 0 ? void 0 : _h.length) ? this.label : null }, index.h("sc-choices", { key: 'd39e507fc0f82e7994a9b34d867c7e7e1e9532e7' }, (this.product.prices.data || [])
             .sort((a, b) => (a === null || a === void 0 ? void 0 : a.position) - (b === null || b === void 0 ? void 0 : b.position))
             .map(price => {
             var _a, _b, _c;
@@ -236,7 +239,7 @@ const ScProductCheckoutSelectVariantOption = class {
                         this.selectedPrice = price;
                     }
                 } }));
-        })))), index.h("input", { key: 'b05da12233bd262febb8a9d5191c1476e3ae718c', class: "sc-checkout-product-price-variant-selector__hidden-input", ref: el => (this.input = el), value: (_j = this.selectedVariant) === null || _j === void 0 ? void 0 : _j.id })));
+        })))), index.h("input", { key: '7bd95032299ab7b7652683e4f5ac130e89560185', class: "sc-checkout-product-price-variant-selector__hidden-input", ref: el => (this.input = el), value: (_j = this.selectedVariant) === null || _j === void 0 ? void 0 : _j.id })));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

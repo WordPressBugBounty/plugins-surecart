@@ -69,7 +69,7 @@ class ProductSelectedPriceMigrationService {
 			),
 		);
 
-		$this->block_html .= '<!-- wp:surecart/product-sale-badge ' . wp_json_encode( $badge_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-sale-badge ' . serialize_block_attributes( $badge_attributes ) . ' /-->';
 	}
 
 	/**
@@ -123,11 +123,25 @@ class ProductSelectedPriceMigrationService {
 			)
 		);
 
-		$this->block_html .= '<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"' . $this->getContentAlignment() . '","verticalAlignment":"bottom"}} -->';
+		$group_attributes = array(
+			'style'  => array(
+				'spacing' => array(
+					'blockGap' => '0.5em',
+				),
+			),
+			'layout' => array(
+				'type'              => 'flex',
+				'flexWrap'          => 'nowrap',
+				'justifyContent'    => $this->getContentAlignment(),
+				'verticalAlignment' => 'bottom',
+			),
+		);
+
+		$this->block_html .= '<!-- wp:group ' . serialize_block_attributes( $group_attributes ) . ' -->';
 		$this->block_html .= '<div class="wp-block-group">';
-		$this->block_html .= '<!-- wp:surecart/product-selected-price-scratch-amount ' . wp_json_encode( $scratch_block_attributes ) . ' /-->';
-		$this->block_html .= '<!-- wp:surecart/product-selected-price-amount ' . wp_json_encode( $amount_block_attributes ) . ' /-->';
-		$this->block_html .= '<!-- wp:surecart/product-selected-price-interval ' . wp_json_encode( $interval_block_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-selected-price-scratch-amount ' . serialize_block_attributes( $scratch_block_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-selected-price-amount ' . serialize_block_attributes( $amount_block_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-selected-price-interval ' . serialize_block_attributes( $interval_block_attributes ) . ' /-->';
 
 		$this->renderSalesBadge();
 		$this->block_html .= '</div>';
@@ -158,10 +172,23 @@ class ProductSelectedPriceMigrationService {
 			)
 		);
 
-		$this->block_html .= '<!-- wp:group {"style":{"spacing":{"blockGap":"0.5em"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"' . $this->getContentAlignment() . '"}} -->';
+		$group_attributes = array(
+			'style'  => array(
+				'spacing' => array(
+					'blockGap' => '0.5em',
+				),
+			),
+			'layout' => array(
+				'type'           => 'flex',
+				'flexWrap'       => 'wrap',
+				'justifyContent' => $this->getContentAlignment(),
+			),
+		);
+
+		$this->block_html .= '<!-- wp:group ' . serialize_block_attributes( $group_attributes ) . ' -->';
 		$this->block_html .= '<div class="wp-block-group" >';
-		$this->block_html .= '<!-- wp:surecart/product-selected-price-trial ' . wp_json_encode( $child_block_attributes ) . ' /-->';
-		$this->block_html .= '<!-- wp:surecart/product-selected-price-fees ' . wp_json_encode( $child_block_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-selected-price-trial ' . serialize_block_attributes( $child_block_attributes ) . ' /-->';
+		$this->block_html .= '<!-- wp:surecart/product-selected-price-fees ' . serialize_block_attributes( $child_block_attributes ) . ' /-->';
 		$this->block_html .= '</div>';
 		$this->block_html .= '<!-- /wp:group -->';
 	}
@@ -188,12 +215,13 @@ class ProductSelectedPriceMigrationService {
 			$group_attributes['style']['color']['background'] = $this->attributes['style']['color']['background'];
 		}
 
-		$group_block      = parse_blocks( '<!-- wp:group ' . wp_json_encode( $group_attributes ) . ' -->' ) [0] ?? null;
+		$group_comment    = '<!-- wp:group ' . serialize_block_attributes( $group_attributes ) . ' -->';
+		$group_block      = parse_blocks( $group_comment ) [0] ?? null;
 		$group_styles     = sc_get_block_styles( true, $group_block );
 		$group_classnames = $group_styles['classnames'] ?? '';
 		$group_css        = $group_styles['css'] ?? '';
 
-		$this->block_html .= '<!-- wp:group ' . wp_json_encode( $group_attributes ) . ' -->';
+		$this->block_html .= $group_comment;
 		$this->block_html .= '<div class="wp-block-group ' . $group_classnames . '" style="' . $group_css . '">';
 		$this->renderAmountLine();
 		$this->renderSelectedPriceTrialAndFees();

@@ -167,11 +167,13 @@ export interface Price {
     product?: Product | string;
     position: number;
     portal_subscription_update_enabled: boolean;
+    proration_method: ProrationMethod;
     metadata: {
         [key: string]: string;
     };
     current_swap?: Swap;
 }
+export type ProrationMethod = 'unused_amount_paid' | 'unused_renewal_price' | 'price_difference' | 'none';
 export interface VariantOption {
     id: string;
     object: string;
@@ -324,6 +326,8 @@ export interface Period {
     purchase_id: string | Purchase;
     quantity: number;
     renewal: boolean;
+    proration_method: ProrationMethod;
+    /** @deprecated Use `proration_method`; kept for older plugin versions. */
     skip_proration: boolean;
     start_at: number;
     start_at_date?: string;
@@ -363,6 +367,9 @@ export interface Variant {
     position: number;
     product: string | Product;
     sku?: string | null;
+    hs_code?: string | null;
+    country_of_origin?: string | null;
+    manufacturer_code?: string | null;
     display_amount?: string;
     has_unlimited_stock?: boolean | null;
     downloads_enabled?: boolean | null;
@@ -399,6 +406,9 @@ export interface Product extends Object {
     weight: number;
     weight_unit: 'kg' | 'lb' | 'g' | 'oz';
     shipping_enabled?: boolean;
+    hs_code?: string | null;
+    country_of_origin?: string | null;
+    manufacturer_code?: string | null;
     featured_product_media?: string | ProductMedia;
     prices: {
         object: 'list';
@@ -821,6 +831,8 @@ export interface Checkout extends Object {
     inherited_email?: string;
     phone?: string;
     live_mode?: boolean;
+    /** Signed proof the checkout is live, letting finalize skip the server's persisted-mode fetch. */
+    live_mode_token?: string;
     currency?: string;
     current_currency?: string;
     discounts_display_amount?: string;
@@ -1387,6 +1399,20 @@ export interface Shipment {
     tracking_url?: string;
     carrier?: string;
     label_url?: string;
+    customs_declaration?: CustomsDeclaration | null;
+    customs_required?: boolean;
+    international?: boolean;
+}
+export interface CustomsDeclaration {
+    certify?: boolean;
+    certify_signer?: string;
+    contents_type?: 'DOCUMENTS' | 'GIFT' | 'SAMPLE' | 'MERCHANDISE' | 'HUMANITARIAN_DONATION' | 'RETURN_MERCHANDISE' | 'OTHER';
+    contents_explanation?: string;
+    non_delivery_option?: 'ABANDON' | 'RETURN';
+    eel_pfc?: 'NOEEI_30_37_a' | 'NOEEI_30_37_h' | 'NOEEI_30_37_f' | 'NOEEI_30_36' | 'AES_ITN';
+    aes_itn?: string;
+    incoterm?: 'DDP' | 'DDU' | 'FCA' | 'DAP' | 'eDAP';
+    business_recipient?: boolean;
 }
 export interface FulfillmentItem {
     id: string;

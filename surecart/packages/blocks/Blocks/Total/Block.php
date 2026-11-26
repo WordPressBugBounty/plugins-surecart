@@ -26,7 +26,7 @@ class Block extends BaseBlock {
 		ob_start();
 		?>
 		<sc-line-item-total
-			<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+			<?php echo get_block_wrapper_attributes(); ?>
 			total="total"
 			size="large"
 			show-currency="1"

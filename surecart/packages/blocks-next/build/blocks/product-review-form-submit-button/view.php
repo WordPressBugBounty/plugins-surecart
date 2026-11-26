@@ -1,10 +1,8 @@
 <div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => 'wp-block-button ' . esc_attr( $width_class ),
-			)
+	echo get_block_wrapper_attributes(
+		array(
+			'class' => 'wp-block-button ' . esc_attr( $width_class ),
 		)
 	);
 	?>

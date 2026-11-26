@@ -1,13 +1,11 @@
 <div class="wp-block-buttons">
 <div <?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			[
-				'class'               => 'wp-block-button ' . esc_attr( $width_class ),
-				'data-sc-block-id'    => 'product-review-add-button',
-				'data-wp-interactive' => '{ "namespace": "surecart/product-review-form" }',
-			]
-		)
+	echo get_block_wrapper_attributes(
+		[
+			'class'               => 'wp-block-button ' . esc_attr( $width_class ),
+			'data-sc-block-id'    => 'product-review-add-button',
+			'data-wp-interactive' => 'surecart/product-review-form',
+		]
 	);
 	?>
 	<?php

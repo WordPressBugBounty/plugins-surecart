@@ -99,6 +99,6 @@ if ( '' === $bundle_pickers ) {
 	return;
 }
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes( array( 'class' => 'sc-bundle-picker' ) ) ); ?>>
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'sc-bundle-picker' ) ); ?>>
 	<?php echo $bundle_pickers; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>

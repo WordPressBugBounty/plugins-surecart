@@ -21,7 +21,7 @@ class Block extends CartBlock {
 		$text = ! empty( $attributes['text'] ) ? $attributes['text'] : __( 'Cart', 'surecart' );
 		ob_start();
 		?>
-		<div <?php echo wp_kses_data( get_block_wrapper_attributes( [ 'style' => $this->getStyle( $attributes ) ] ) ); ?>>
+		<div <?php echo get_block_wrapper_attributes( [ 'style' => $this->getStyle( $attributes ) ] ); ?>>
 			<sc-cart-header>
 				<span><?php echo wp_kses_post( $text ); ?></span>
 			</sc-cart-header>

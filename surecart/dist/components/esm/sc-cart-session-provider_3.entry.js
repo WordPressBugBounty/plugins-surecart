@@ -1,8 +1,8 @@
 import { r as registerInstance, c as createEvent, h, a as getElement } from './index-25e5af33.js';
 import { u as updateFormState, s as state } from './mutations-54fc7af1.js';
-import { d as updateCheckout } from './index-5658daa7.js';
+import { d as updateCheckout } from './index-51f673c2.js';
 import { c as createErrorNotice, s as state$1 } from './mutations-7458343f.js';
-import { c as clearCheckout } from './mutations-b69dbe80.js';
+import { c as clearCheckout } from './mutations-e8e15ebe.js';
 import { s as setDefaultAnimation, g as getAnimation, b as animateTo, a as stopAnimations } from './animation-registry-de37bd7e.js';
 import { g as getAdditionalErrorMessages } from './getters-1049a6f8.js';
 import './index-18f5a1bc.js';
@@ -14,8 +14,9 @@ import './google-e9085e27.js';
 import './currency-eb33deae.js';
 import './store-fd165874.js';
 import './price-39d60d32.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import './index-824c562b.js';
+import './util-0b1dee9b.js';
 
 const ScCartSessionProvider = class {
     constructor(hostRef) {

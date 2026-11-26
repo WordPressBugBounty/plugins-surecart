@@ -44,14 +44,12 @@ $labels = ob_get_clean();
 	<?php // Same markup as the buy buttons, so theme button styles and the outline variation apply. ?>
 	<div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'class' => 'wp-block-button is-style-outline wp-block-button__width-100',
-					'style' => $wrapper_style,
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'class' => 'wp-block-button is-style-outline wp-block-button__width-100',
+				'style' => $wrapper_style,
+			]
 		)
 	);
 	?>
@@ -66,14 +64,12 @@ $labels = ob_get_clean();
 	<?php // A text link with "· Change list" beside it once saved; the wrapper holds both buttons. ?>
 	<div
 	<?php
-	echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array_filter(
-				[
-					'class' => 'is-labelled',
-					'style' => $wrapper_style,
-				]
-			)
+	echo get_block_wrapper_attributes(
+		array_filter(
+			[
+				'class' => 'is-labelled',
+				'style' => $wrapper_style,
+			]
 		)
 	);
 	?>
@@ -85,7 +81,7 @@ $labels = ob_get_clean();
 		<?php echo $show_change_list ? \SureCart::saved_items()->changeButton( $product, [ 'inline' => true ] ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 	</div>
 <?php else : ?>
-	<button <?php echo wp_kses_data( get_block_wrapper_attributes( $wrapper_style ? [ 'style' => $wrapper_style ] : [] ) ); ?> <?php echo $button_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
+	<button <?php echo get_block_wrapper_attributes( $wrapper_style ? [ 'style' => $wrapper_style ] : [] ); ?> <?php echo $button_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 		<?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses above. ?>
 	</button>
 <?php endif; ?>

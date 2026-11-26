@@ -1,7 +1,8 @@
 import { r as registerInstance, h, F as Fragment } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 
 const scSubscriptionPaymentCss = ":host{display:block;position:relative}.subscription-payment{display:grid;gap:0.5em}";
@@ -41,7 +42,7 @@ const ScSubscriptionPayment = class {
         if (!this.subscriptionId)
             return;
         this.subscription = (await apiFetch({
-            path: addQueryArgs(`/surecart/v1/subscriptions/${this.subscriptionId}`, {
+            path: addQueryArgs(`/surecart/v1/subscriptions/${encodeURIComponent(this.subscriptionId)}`, {
                 expand: ['price', 'price.product', 'current_period', 'product'],
             }),
         }));
@@ -126,7 +127,7 @@ const ScSubscriptionPayment = class {
         }))), h("sc-button", { type: "primary", full: true, submit: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Update', 'surecart')), !!this.backUrl && (h("sc-button", { href: this.backUrl, full: true, loading: this.loading || this.busy, disabled: this.loading || this.busy }, wp.i18n.__('Go Back', 'surecart')))));
     }
     render() {
-        return (h("sc-dashboard-module", { key: 'f5aa7ce8ff25e2863b6ab3ac7b3e7de88701ed7b', heading: wp.i18n.__('Select a payment method', 'surecart'), class: "subscription-payment", error: this.error }, h("sc-form", { key: 'f9e2add6efb331b1e3f11579234a7da0be90ab77', onScFormSubmit: e => this.handleSubmit(e) }, h("sc-card", { key: '83f15f3368ac39aaa59a48893c66ce6e36b34f10' }, this.renderContent())), this.busy && h("sc-block-ui", { key: 'b6d1c1295dc94183abad4b1831e720abdea9f6b1' })));
+        return (h("sc-dashboard-module", { key: '728b9c25854a33ddd17d5b5dab078fbe85555e32', heading: wp.i18n.__('Select a payment method', 'surecart'), class: "subscription-payment", error: this.error }, h("sc-form", { key: '6bca55172c2c234fc8c4e717596a2e6d3fb677da', onScFormSubmit: e => this.handleSubmit(e) }, h("sc-card", { key: '0bf1318e7ce05644281b4dc576584434984da21e' }, this.renderContent())), this.busy && h("sc-block-ui", { key: '71daa5bd98389b64da036d13e62580d15f9565b4' })));
     }
 };
 ScSubscriptionPayment.style = ScSubscriptionPaymentStyle0;

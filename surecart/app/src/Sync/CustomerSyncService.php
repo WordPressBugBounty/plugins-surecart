@@ -5,7 +5,6 @@ namespace SureCart\Sync;
 
 use SureCart\Models\Customer;
 use SureCart\Models\Purchase;
-use SureCart\Models\User;
 
 /**
  * Syncs customer records to WordPress users.
@@ -109,15 +108,10 @@ class CustomerSyncService {
 			return $customer;
 		}
 
-		// Create or link a user.
+		// Only create users for unclaimed emails — an existing account holder claims the customer via login link or email code.
 		$user = $customer->getUser();
-		if ( ! $user ) {
-			$user = User::getUserBy( 'email', $customer->email );
-			if ( $user ) {
-				$user->setCustomerId( $customer->id, $customer->live_mode ? 'live' : 'test', true ); // force update.
-			} elseif ( $create_user ) {
-				$customer->createUser();
-			}
+		if ( ! $user && $create_user && ! email_exists( $customer->email ) ) {
+			$customer->createUser();
 		}
 
 		// run purchase actions.

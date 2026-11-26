@@ -18,7 +18,7 @@ $context_payload = wp_interactivity_data_wp_context(
 );
 ?>
 <div
-	<?php echo wp_kses_data( $wrapper_attrs ); ?>
+	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
 	<?php echo wp_kses_data( $context_payload ); ?>
 	<?php if ( $collapsible ) : ?>
 		data-wp-init="callbacks.initTotalsCollapsed"

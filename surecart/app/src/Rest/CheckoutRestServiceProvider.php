@@ -56,7 +56,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 	public function registerRoutes() {
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/finalize/',
+			$this->endpoint . '/(?P<id>[^/]+)/finalize/',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -69,7 +69,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/confirm/',
+			$this->endpoint . '/(?P<id>[^/]+)/confirm/',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -82,7 +82,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/manually_pay/',
+			$this->endpoint . '/(?P<id>[^/]+)/manually_pay/',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -95,7 +95,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/cancel/',
+			$this->endpoint . '/(?P<id>[^/]+)/cancel/',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -108,7 +108,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/offer_bump/(?P<bump_id>\S+)',
+			$this->endpoint . '/(?P<id>[^/]+)/offer_bump/(?P<bump_id>[^/]+)',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -121,7 +121,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/offer_upsell/(?P<upsell_id>\S+)',
+			$this->endpoint . '/(?P<id>[^/]+)/offer_upsell/(?P<upsell_id>[^/]+)',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -134,7 +134,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		);
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/decline_upsell/(?P<upsell_id>\S+)',
+			$this->endpoint . '/(?P<id>[^/]+)/decline_upsell/(?P<upsell_id>[^/]+)',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
@@ -217,9 +217,24 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 				return true;
 			}
 			if ( empty( \SureCart::settings()->get( 'unrestricted_test_mode' ) ) ) {
-				$errors = new \WP_Error( 'test_mode_restricted', esc_html__( 'Test order successful, but not processed.', 'surecart' ), [ 'status' => 403 ] );
-				$errors->add( 'test_mode_restricted', esc_html__( 'This is a test checkout. No orders were processed. Please contact the store administrator for more information.', 'surecart' ), [ 'status' => 403 ] );
-				return $errors;
+				return $this->testModeRestrictedError();
+			}
+		} elseif ( ! current_user_can( 'edit_sc_checkouts' ) && empty( \SureCart::settings()->get( 'unrestricted_test_mode' ) ) ) {
+			// A valid signed token proves the persisted checkout is live, so skip the GET.
+			// is_string() keeps an array token (live_mode_token[]=x) from reaching hash_equals.
+			$has_valid_live_token = ! empty( $request['live_mode_token'] )
+				&& is_string( $request['live_mode_token'] )
+				&& hash_equals( $this->liveModeToken( $request['id'] ), $request['live_mode_token'] );
+
+			if ( ! $has_valid_live_token ) {
+				// The request's live_mode is client-controlled; finalize acts on the persisted checkout, so check its mode.
+				$checkout = \SureCart\Models\Checkout::find( $request['id'] );
+				if ( is_wp_error( $checkout ) ) {
+					return $checkout;
+				}
+				if ( empty( $checkout->live_mode ) ) {
+					return $this->testModeRestrictedError();
+				}
 			}
 		}
 
@@ -249,6 +264,17 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 	}
 
 	/**
+	 * Error returned when a test checkout is finalized without permission to process test orders.
+	 *
+	 * @return \WP_Error
+	 */
+	private function testModeRestrictedError(): \WP_Error {
+		$errors = new \WP_Error( 'test_mode_restricted', esc_html__( 'Test order successful, but not processed.', 'surecart' ), [ 'status' => 403 ] );
+		$errors->add( 'test_mode_restricted', esc_html__( 'This is a test checkout. No orders were processed. Please contact the store administrator for more information.', 'surecart' ), [ 'status' => 403 ] );
+		return $errors;
+	}
+
+	/**
 	 * Confirming an order was paid for.
 	 *
 	 * @param \WP_REST_Request $request Full details about the request.
@@ -269,24 +295,55 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 	 */
 	public function filter_response_by_context( $data, $context ) {
 		$schema = $this->get_item_schema();
+		$source = is_a( $data, 'WP_REST_Response' ) ? $data->get_data() : $data;
 
 		// if the user can edit customers, show the edit context.
 		if ( current_user_can( 'edit_sc_customers' ) ) {
-			return rest_filter_response_by_context( $data, $schema, 'edit' );
+			return $this->withLiveModeToken( rest_filter_response_by_context( $data, $schema, 'edit' ), $source );
 		}
 
-		$data = is_a( $data, 'WP_REST_Response' ) ? $data->get_data() : $data;
+		$data = $source;
 
 		// if the user is logged in, and we have customer data.
 		// if it matches the current customer, then we can show the edit context.
 		if ( is_user_logged_in() && ! empty( $data['customer'] ) ) {
 			$customer_id = ! empty( $data['customer']['id'] ) ? $data['customer']['id'] : $data['customer'];
 			if ( User::current()->customerId() === $customer_id ) {
-				return rest_filter_response_by_context( $data, $schema, 'edit' );
+				return $this->withLiveModeToken( rest_filter_response_by_context( $data, $schema, 'edit' ), $source );
 			}
 		}
 
-		return rest_filter_response_by_context( PublicCatalogData::response( $data ), $schema, 'view' );
+		return $this->withLiveModeToken( rest_filter_response_by_context( PublicCatalogData::response( $data ), $schema, 'view' ), $source );
+	}
+
+	/**
+	 * Attach a signed token asserting the checkout is in live mode.
+	 *
+	 * Lets a guest skip the persisted-mode GET on finalize. The token is derived
+	 * from the PLATFORM-returned checkout — never the request — and is a one-way
+	 * HMAC over a public fact, so it is safe to emit regardless of login state.
+	 * It is added after context filtering because `live_mode` is not in the
+	 * schema and would otherwise be stripped.
+	 *
+	 * @param array $filtered Context-filtered response.
+	 * @param mixed $source   Unfiltered checkout data from the platform.
+	 * @return array Response with the token attached when the checkout is live.
+	 */
+	protected function withLiveModeToken( $filtered, $source ) {
+		if ( ! empty( $source['id'] ) && ! empty( $source['live_mode'] ) ) {
+			$filtered['live_mode_token'] = $this->liveModeToken( $source['id'] );
+		}
+		return $filtered;
+	}
+
+	/**
+	 * Signed token asserting a checkout is in live mode.
+	 *
+	 * @param string $id Checkout id.
+	 * @return string
+	 */
+	private function liveModeToken( $id ): string {
+		return hash_hmac( 'sha256', 'live|' . $id, wp_salt( 'auth' ) );
 	}
 
 

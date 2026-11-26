@@ -27,7 +27,7 @@ class Block extends BaseBlock {
 			show-control="<?php echo $show_control ? 'true' : 'false'; ?>"
 			show-description="<?php echo $show_description ? 'true' : 'false'; ?>"
 			label="<?php echo esc_attr( $label ); ?>"
-			<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+			<?php echo get_block_wrapper_attributes(); ?>
 		></sc-shipping-choices>
 		<?php
 		return ob_get_clean();

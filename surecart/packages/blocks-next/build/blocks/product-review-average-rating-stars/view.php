@@ -1,16 +1,14 @@
 <<?php echo esc_html( $html_tag ); ?> <?php
-echo wp_kses_data(
-	get_block_wrapper_attributes(
-		array_filter(
-			[
-				'style'      => $style,
-				'class'      => $link_to_reviews ? 'sc-review-link' : null,
-				'href'       => $link_to_reviews ? sc_get_product_review_link() : null,
-				'nofollow'   => $link_to_reviews ? true : false,
-				// translators: %s: average star rating (e.g. 4.5).
-				'aria-label' => sprintf( __( '%s out of 5 stars', 'surecart' ), number_format( $average_rating, 1 ) ),
-			]
-		)
+echo get_block_wrapper_attributes(
+	array_filter(
+		[
+			'style'      => $style,
+			'class'      => $link_to_reviews ? 'sc-review-link' : null,
+			'href'       => $link_to_reviews ? sc_get_product_review_link() : null,
+			'nofollow'   => $link_to_reviews ? true : false,
+			// translators: %s: average star rating (e.g. 4.5).
+			'aria-label' => sprintf( __( '%s out of 5 stars', 'surecart' ), number_format( $average_rating, 1 ) ),
+		]
 	)
 );
 ?>

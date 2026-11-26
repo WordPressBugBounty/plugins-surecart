@@ -72,7 +72,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartHeader(): void {
-		$cart_header_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-header' ), JSON_FORCE_OBJECT );
+		$cart_header_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-header' ) );
 		$this->block_html .= '<!-- wp:surecart/slide-out-cart-header ' . $cart_header_attrs . ' /-->';
 	}
 
@@ -82,7 +82,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartItems(): void {
-		$cart_items_attrs  = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-items' ), JSON_FORCE_OBJECT );
+		$cart_items_attrs  = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-items' ) );
 		$this->block_html .= '<!-- wp:surecart/slide-out-cart-items ' . $cart_items_attrs . ' /-->';
 	}
 
@@ -92,7 +92,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartCoupon(): void {
-		$cart_coupon_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-coupon' ), JSON_FORCE_OBJECT );
+		$cart_coupon_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-coupon' ) );
 		$this->block_html .= '<!-- wp:surecart/slide-out-cart-coupon ' . $cart_coupon_attrs . ' /-->';
 	}
 
@@ -102,7 +102,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartSubtotal(): void {
-		$cart_subtotal_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-subtotal' ), JSON_FORCE_OBJECT );
+		$cart_subtotal_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-subtotal' ) );
 		$this->block_html   .= '<!-- wp:surecart/slide-out-cart-subtotal ' . $cart_subtotal_attrs . ' /-->';
 	}
 
@@ -112,7 +112,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartBumpLineItem(): void {
-		$cart_bump_line_item_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-bump-line-item' ), JSON_FORCE_OBJECT );
+		$cart_bump_line_item_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-bump-line-item' ) );
 		$this->block_html         .= '<!-- wp:surecart/slide-out-cart-bump-line-item ' . $cart_bump_line_item_attrs . ' /-->';
 	}
 
@@ -122,7 +122,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartSubmit(): void {
-		$cart_submit_attrs = wp_json_encode( $this->getChildBlocksAttributes( 'surecart/cart-submit' ), JSON_FORCE_OBJECT );
+		$cart_submit_attrs = serialize_block_attributes( (object) $this->getChildBlocksAttributes( 'surecart/cart-submit' ) );
 		$this->block_html .= '<!-- wp:surecart/slide-out-cart-submit ' . $cart_submit_attrs . ' /-->';
 	}
 
@@ -137,7 +137,7 @@ class CartMigrationService {
 			return;
 		}
 
-		$cart_message_attrs = wp_json_encode( $cart_message_attrs, JSON_FORCE_OBJECT );
+		$cart_message_attrs = serialize_block_attributes( (object) $cart_message_attrs );
 		$this->block_html  .= '<!-- wp:surecart/slide-out-cart-message ' . $cart_message_attrs . ' /-->';
 	}
 
@@ -147,7 +147,7 @@ class CartMigrationService {
 	 * @return void
 	 */
 	public function renderCartTemplate(): void {
-		$cart_block_attrs  = wp_json_encode( $this->attributes, JSON_FORCE_OBJECT );
+		$cart_block_attrs  = serialize_block_attributes( (object) $this->attributes );
 		$this->block_html .= '<!-- wp:surecart/slide-out-cart ' . $cart_block_attrs . ' -->';
 
 		// Render according to the inner blocks order in old block.

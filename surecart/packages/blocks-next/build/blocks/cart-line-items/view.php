@@ -1,9 +1,7 @@
 <div
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'role' => 'list',
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'role' => 'list',
 		)
 	); ?>
 >

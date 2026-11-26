@@ -7,13 +7,13 @@ export declare class ScOrderConfirmation {
     error: string;
     componentWillLoad(): void;
     /** Get session id from url. */
-    getSessionId(): void | import("@wordpress/url/build-types/get-query-arg").QueryArgParsed;
+    getSessionId(): string;
     /** Update a session */
     getSession(): Promise<void>;
     state(): {
         processor: string;
         loading: boolean;
-        orderId: void | import("@wordpress/url/build-types/get-query-arg").QueryArgParsed;
+        orderId: string;
         order: Checkout;
         customer: string | import("../../../../types").Customer;
         manualPaymentTitle: string;

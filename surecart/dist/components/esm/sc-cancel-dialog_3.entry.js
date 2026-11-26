@@ -1,9 +1,10 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-25e5af33.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { a as apiFetch } from './index-824c562b.js';
 import { g as getTaxLines, f as formatTaxDisplay, a as formatTaxLineDetail } from './tax-0d5a82ff.js';
 import { a as groupBundleLineItems } from './index-17aac936.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 
 const scCancelDialogCss = ":host{display:block;font-size:var(--sc-font-size-medium)}.close__button{position:absolute;top:0;right:0;font-size:22px}";

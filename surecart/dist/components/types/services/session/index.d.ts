@@ -23,7 +23,7 @@ export declare const withDefaultQuery: (query?: {}) => {
     form_id: string | number;
 };
 /** Get the checkout id  */
-export declare const findInitialCheckoutId: () => import("@wordpress/url/build-types/get-query-arg").QueryArgParsed;
+export declare const findInitialCheckoutId: () => string;
 /** Parse the path with expansions. */
 export declare const parsePath: (id: any, endpoint?: string) => string;
 /** Fethc a checkout by id */

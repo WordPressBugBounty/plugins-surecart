@@ -1,9 +1,7 @@
 <div 
-	<?php echo wp_kses_data(
-		get_block_wrapper_attributes(
-			array(
-				'class' => 'sc-input-group sc-input-group-sm',
-			)
+	<?php echo get_block_wrapper_attributes(
+		array(
+			'class' => 'sc-input-group sc-input-group-sm',
 		)
 	); ?>
 	data-wp-interactive='{ "namespace": "surecart/product-list" }'
@@ -29,7 +27,7 @@
 		type="search"
 		data-wp-on--input="actions.onSearchInput"
 		placeholder="<?php esc_attr_e( 'Search', 'surecart' ); ?>"
-		value="<?php echo esc_attr( $value ); ?>"
+		value="<?php echo \SureCart::block()->escapeShortcodeBrackets( esc_attr( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"
 	>
 
 	<?php if ( ! empty( $value ) ) : ?>

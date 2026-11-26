@@ -1,12 +1,12 @@
 import { r as registerInstance, h, H as Host } from './index-25e5af33.js';
-import { s as state, b as setProduct } from './watchers-43c9573f.js';
+import { s as state, b as setProduct } from './watchers-285509f5.js';
 import { g as getMaxStockQuantity } from './quantity-5c986f3d.js';
 import './index-18f5a1bc.js';
 import './google-5e2052e8.js';
 import './currency-eb33deae.js';
 import './google-e9085e27.js';
 import './utils-2fd36c2c.js';
-import './util-dfbf863e.js';
+import './util-0b1dee9b.js';
 import './index-c5a96d53.js';
 
 const scProductQuantityCss = ":host{display:block}";

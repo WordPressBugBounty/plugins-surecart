@@ -48,12 +48,8 @@ class ProductListBlock extends AbstractProductListBlock {
 
 		$offset   = absint( $query['offset'] ?? 0 );
 		$per_page = $this->block->parsed_block['attrs']['query']['perPage'] ?? $this->block->parsed_block['attrs']['limit'] ?? $query['perPage'] ?? 15;
-		$order    = ! empty( $this->url->getArg( 'order' ) )
-			? sanitize_text_field( $this->url->getArg( 'order' ) )
-			: ( ! empty( $query['order'] ) ? $query['order'] : 'desc' );
-		$orderby  = ! empty( $this->url->getArg( 'orderby' ) )
-			? sanitize_text_field( $this->url->getArg( 'orderby' ) )
-			: ( ! empty( $query['orderBy'] ) ? $query['orderBy'] : 'date' );
+		$order    = $this->getAllowedUrlArg( 'order', [ 'asc', 'desc' ], ! empty( $query['order'] ) ? $query['order'] : 'desc' );
+		$orderby  = $this->getAllowedUrlArg( 'orderby', [ 'date', 'title', 'price' ], ! empty( $query['orderBy'] ) ? $query['orderBy'] : 'date' );
 		$page     = $this->url->getCurrentPage();
 
 		// build up the query.
@@ -74,12 +70,6 @@ class ProductListBlock extends AbstractProductListBlock {
 		// handle search.
 		if ( ! empty( $query['search'] ) && empty( $query_vars['s'] ) ) {
 			$query_vars['s'] = sanitize_text_field( $query['search'] );
-		}
-
-		// put together price query.
-		if ( 'price' === $this->url->getArg( 'orderby' ) ) {
-			$query_vars['meta_key'] = 'min_price_amount';
-			$query_vars['orderby']  = 'meta_value_num';
 		}
 
 		$tax_query = array(

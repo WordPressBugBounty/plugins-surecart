@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
-const util = require('./util-a15c420c.js');
+const util = require('./util-65825c33.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 
 const scSubscriptionVariationConfirmCss = ":host{display:block}.sc-product-variation-choice-wrap{display:flex;flex-direction:column;gap:var(--sc-variation-gap, 12px)}";

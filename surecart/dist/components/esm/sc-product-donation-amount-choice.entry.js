@@ -1,6 +1,6 @@
 import { r as registerInstance, h, a as getElement, H as Host } from './index-25e5af33.js';
-import { i as isInRange } from './util-dfbf863e.js';
-import { s as state, c as getInRangeAmounts, u as updateDonationState } from './watchers-43125870.js';
+import { i as isInRange } from './util-0b1dee9b.js';
+import { s as state, c as getInRangeAmounts, u as updateDonationState } from './watchers-2b3acc9e.js';
 import './index-18f5a1bc.js';
 import './utils-2fd36c2c.js';
 import './getters-b147a23d.js';
@@ -14,10 +14,10 @@ import './store-fd165874.js';
 import './price-39d60d32.js';
 import './store-ea636731.js';
 import './address-b8e2e4c8.js';
-import './mutations-b69dbe80.js';
+import './mutations-e8e15ebe.js';
 import './mutations-7458343f.js';
-import './index-5658daa7.js';
-import './fetch-cdff67be.js';
+import './index-51f673c2.js';
+import './fetch-b72934ac.js';
 import './index-824c562b.js';
 
 const scProductDonationAmountChoiceCss = "";

@@ -1,8 +1,9 @@
 import { r as registerInstance, h, F as Fragment, a as getElement } from './index-25e5af33.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
-import './fetch-cdff67be.js';
+import './fetch-b72934ac.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
+import './util-0b1dee9b.js';
 import './remove-query-args-938c53ea.js';
 
 const scLicenseCss = ":host{display:block}.license__date{font-weight:var(--sc-font-weight-semibold)}.license__heading{display:flex;align-items:center;gap:1rem}.license__key{display:block}.close__button{position:absolute;top:0;right:0;font-size:22px;z-index:1}.license-cancel{display:grid;gap:0.5em}";
@@ -96,7 +97,7 @@ const ScLicense = class {
     }
     async getLicense() {
         this.license = (await apiFetch({
-            path: addQueryArgs(`surecart/v1/licenses/${this.licenseId}`, {
+            path: addQueryArgs(`surecart/v1/licenses/${encodeURIComponent(this.licenseId)}`, {
                 expand: ['purchase', 'purchase.product'],
             }),
         }));
@@ -172,7 +173,7 @@ const ScLicense = class {
         return (h("sc-dialog", { open: this.showConfirmDelete, style: { '--body-spacing': 'var(--sc-spacing-x-large)' }, noHeader: true, onScRequestClose: this.onCloseDeleteModal }, h("sc-button", { class: "close__button", type: "text", circle: true, onClick: this.onCloseDeleteModal, disabled: this.loading }, h("sc-icon", { name: "x" })), h("sc-dashboard-module", { heading: wp.i18n.__('Delete Activation', 'surecart'), class: "license-cancel", error: this.error, style: { '--sc-dashboard-module-spacing': '1em' } }, h("span", { slot: "description" }, wp.i18n.__('Are you sure you want to delete activation?', 'surecart')), h("sc-flex", { justifyContent: "flex-start" }, h("sc-button", { type: "primary", disabled: this.loading || this.busy, onClick: this.deleteActivation }, wp.i18n.__('Delete Activation', 'surecart')), h("sc-button", { style: { color: 'var(--sc-color-gray-500' }, type: "text", onClick: this.onCloseDeleteModal, disabled: this.loading || this.busy }, wp.i18n.__('Cancel', 'surecart'))), this.busy && h("sc-block-ui", { style: { '--sc-block-ui-opacity': '0.75' }, spinner: true }))));
     }
     render() {
-        return (h("sc-spacing", { key: '6ae911aacecb3de0c71c828ddd574a325f546ddd', style: { '--spacing': 'var(--sc-spacing-large)' } }, this.renderContent(), this.renderConfirmDelete()));
+        return (h("sc-spacing", { key: 'db44ac0e5052d4766ae5a02c5deb636d117ae714', style: { '--spacing': 'var(--sc-spacing-large)' } }, this.renderContent(), this.renderConfirmDelete()));
     }
     get el() { return getElement(this); }
 };
