@@ -2,6 +2,8 @@
 
 namespace SureCart\WordPress\Taxonomies;
 
+use SureCart\Models\ApiToken;
+
 /**
  * Form post type service class.
  */
@@ -40,7 +42,7 @@ class CollectionTaxonomyService {
 			return $args;
 		}
 
-		if ( ! empty( \SureCart::account()->id ) && in_array( $this->slug, $taxonomies, true ) && empty( $args['suppress_filters'] ) ) {
+		if ( in_array( $this->slug, $taxonomies, true ) && empty( $args['suppress_filters'] ) && ApiToken::get() && ! empty( \SureCart::account()->id ) ) {
 			$args['meta_query'] = array(
 				array(
 					'key'   => 'sc_account',
@@ -95,9 +97,10 @@ class CollectionTaxonomyService {
 
 		if ( wp_is_block_theme() && ! empty( $collection->metadata->wp_template_id ) ) {
 			global $_wp_current_template_id, $_wp_current_template_content;
-			$_wp_current_template_id = $collection->metadata->wp_template_id;
-			$block_template          = get_block_template( $collection->metadata->wp_template_id );
+			$block_template = get_block_template( $collection->metadata->wp_template_id );
+			// Templates are theme-scoped, so the id may not resolve after a theme switch.
 			if ( ! empty( $block_template ) ) {
+				$_wp_current_template_id      = $block_template->id;
 				$_wp_current_template_content = $block_template->content ?? '';
 			}
 		}

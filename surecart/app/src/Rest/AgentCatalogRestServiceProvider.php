@@ -32,7 +32,7 @@ class AgentCatalogRestServiceProvider extends RestServiceProvider implements Res
 	 * @return void
 	 */
 	public function registerRoutes() {
-		if ( ! \SureCart::agentCatalog()->isEnabled() ) {
+		if ( ! AgentCatalogService::isEnabled() ) {
 			return;
 		}
 

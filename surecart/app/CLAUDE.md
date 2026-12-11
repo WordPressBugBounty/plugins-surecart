@@ -74,6 +74,8 @@ Settings and protocol providers don't derive the cap from the endpoint name. Gat
 
 **`$filterable = true` routes a `filter` rule tree on the index route to the platform's `POST /{resource}/filter`** (model must use `CanFilter`; tree sanitized by `Support\RuleTree`). That endpoint ignores `customer_ids`, `sort` and `query`, so a provider whose list cap allows own-records access via `customer_ids` must require the unconditional cap when `filter` is present (see `OrderRestServiceProvider::get_items_permissions_check`).
 
+**A provider with a guest-open permission check whose response can carry a checkout or customer must set `$withholds_customer = true`.** The platform attaches a customer by email alone, so without it a guest reads that customer's data. It only covers responses and expands — customer / payment-method params are stripped in the controller (`CheckoutsController::stripParams()`).
+
 ## Error Handling
 
 ```php

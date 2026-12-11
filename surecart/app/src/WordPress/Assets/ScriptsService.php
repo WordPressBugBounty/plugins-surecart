@@ -77,35 +77,35 @@ class ScriptsService {
 		return apply_filters(
 			'surecart-components/scData', // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores,WordPress.NamingConventions.ValidHookName.NotLowercase
 			[
-				'cdn_root'                  => SURECART_CDN_IMAGE_BASE,
-				'root_url'                  => esc_url_raw( get_rest_url() ),
-				'plugin_url'                => \SureCart::core()->assets()->getUrl(),
-				'home_url'                  => esc_url_raw( home_url() ),
-				'api_url'                   => \SureCart::requests()->getBaseUrl(),
-				'locale'                    => str_replace( '_', '-', determine_locale() ),
-				'currency'                  => \SureCart::account()->currency,
-				'currency_symbol'           => html_entity_decode( Currency::getCurrencySymbol( \SureCart::account()->currency ) ),
-				'theme'                     => \SureCart::theme()->mode(),
-				'pages'                     => [
+				'cdn_root'             => SURECART_CDN_IMAGE_BASE,
+				'root_url'             => esc_url_raw( get_rest_url() ),
+				'plugin_url'           => \SureCart::core()->assets()->getUrl(),
+				'home_url'             => esc_url_raw( home_url() ),
+				'api_url'              => \SureCart::requests()->getBaseUrl(),
+				'locale'               => str_replace( '_', '-', determine_locale() ),
+				'currency'             => \SureCart::account()->currency,
+				'currency_symbol'      => html_entity_decode( Currency::getCurrencySymbol( \SureCart::account()->currency ) ),
+				'theme'                => \SureCart::theme()->mode(),
+				'pages'                => [
 					'dashboard' => \SureCart::pages()->url( 'dashboard' ),
 					'checkout'  => \SureCart::pages()->url( 'checkout' ),
 				],
-				'page_id'                   => get_the_ID(),
-				'nonce'                     => ( wp_installing() && ! is_multisite() ) ? '' : wp_create_nonce( 'wp_rest' ),
-				'nonce_endpoint'            => admin_url( 'admin-ajax.php?action=sc-rest-nonce' ),
-				'recaptcha_site_key'        => \SureCart::settings()->recaptcha()->getSiteKey(),
-				'claim_url'                 => ! wp_doing_ajax() && is_admin() && ! \SureCart::account()->claimed ? \SureCart::routeUrl( 'account.claim' ) : '',
-				'admin_url'                 => trailingslashit( admin_url() ),
-				'getting_started_url'       => untrailingslashit( admin_url( 'admin.php?page=sc-getting-started' ) ),
-				'user_permissions'          => array(
+				'page_id'              => get_the_ID(),
+				'nonce'                => ( wp_installing() && ! is_multisite() ) ? '' : wp_create_nonce( 'wp_rest' ),
+				'nonce_endpoint'       => admin_url( 'admin-ajax.php?action=sc-rest-nonce' ),
+				'recaptcha_site_key'   => \SureCart::settings()->recaptcha()->getSiteKey(),
+				'claim_url'            => ! wp_doing_ajax() && is_admin() && ! \SureCart::account()->claimed ? \SureCart::routeUrl( 'account.claim' ) : '',
+				'admin_url'            => trailingslashit( admin_url() ),
+				'getting_started_url'  => untrailingslashit( admin_url( 'admin.php?page=sc-getting-started' ) ),
+				'user_permissions'     => array(
 					'manage_sc_shop_settings' => current_user_can( 'manage_sc_shop_settings' ),
 				),
-				'is_account_connected'      => \SureCart::account()->isConnected(),
-				'modern_order_bump'         => get_option( 'surecart_order_bump_design', 'modern' ) === 'modern',
-				'google_map_api_key'        => \SureCart::googleMaps()->getApiKey(),
+				'is_account_connected' => \SureCart::account()->isConnected(),
+				'modern_order_bump'    => get_option( 'surecart_order_bump_design', 'modern' ) === 'modern',
+				'google_map_api_key'   => \SureCart::googleMaps()->getApiKey(),
 				// Nested so wp_localize_script() keeps the booleans; it string-casts
 				// top-level scalars.
-				'tracking'                  => array(
+				'tracking'             => array(
 					'facebook' => self::isFacebookTrackingEnabled(),
 					'google'   => self::isGoogleTrackingEnabled(),
 				),
@@ -151,13 +151,16 @@ class ScriptsService {
 	 * @return void
 	 */
 	public function register() {
+		$esm_path    = trailingslashit( $this->container[ SURECART_CONFIG_KEY ]['app_core']['path'] ) . 'dist/components/surecart/surecart.esm.js';
+		$esm_version = file_exists( $esm_path ) ? filemtime( $esm_path ) : \SureCart::plugin()->version();
+
 		// should we use the esm loader directly?
 		if ( ! is_admin() && \SureCart::assets()->usesEsmLoader() ) {
 			wp_register_script(
 				'surecart-components',
 				trailingslashit( \SureCart::core()->assets()->getUrl() ) . 'dist/components/surecart/surecart.esm.js',
 				[ 'wp-i18n', 'regenerator-runtime' ],
-				filemtime( trailingslashit( $this->container[ SURECART_CONFIG_KEY ]['app_core']['path'] ) . 'dist/components/surecart/surecart.esm.js' ) . '-' . \SureCart::plugin()->version(),
+				$esm_version . '-' . \SureCart::plugin()->version(),
 				true
 			);
 		} else {
@@ -174,7 +177,7 @@ class ScriptsService {
 				'surecart-components',
 				'surecartComponents',
 				[
-					'url' => trailingslashit( \SureCart::core()->assets()->getUrl() ) . 'dist/components/surecart/surecart.esm.js?ver=' . filemtime( trailingslashit( $this->container[ SURECART_CONFIG_KEY ]['app_core']['path'] ) . 'dist/components/surecart/surecart.esm.js' ),
+					'url' => trailingslashit( \SureCart::core()->assets()->getUrl() ) . 'dist/components/surecart/surecart.esm.js?ver=' . $esm_version,
 				]
 			);
 		}
@@ -370,34 +373,34 @@ class ScriptsService {
 			apply_filters(
 				'surecart-components/scData', // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores,WordPress.NamingConventions.ValidHookName.NotLowercase
 				[
-					'root_url'                  => esc_url_raw( get_rest_url() ),
-					'plugin_url'                => \SureCart::core()->assets()->getUrl(),
-					'api_url'                   => \SureCart::requests()->getBaseUrl(),
-					'currency'                  => \SureCart::account()->currency,
-					'locale'                    => str_replace( '_', '-', determine_locale() ),
-					'currency_symbol'           => html_entity_decode( Currency::getCurrencySymbol( \SureCart::account()->currency ) ),
-					'theme'                     => \SureCart::theme()->mode(),
-					'logo_url'                  => \SureCart::theme()->logoUrl(),
-					'pages'                     => [
+					'root_url'             => esc_url_raw( get_rest_url() ),
+					'plugin_url'           => \SureCart::core()->assets()->getUrl(),
+					'api_url'              => \SureCart::requests()->getBaseUrl(),
+					'currency'             => \SureCart::account()->currency,
+					'locale'               => str_replace( '_', '-', determine_locale() ),
+					'currency_symbol'      => html_entity_decode( Currency::getCurrencySymbol( \SureCart::account()->currency ) ),
+					'theme'                => \SureCart::theme()->mode(),
+					'logo_url'             => \SureCart::theme()->logoUrl(),
+					'pages'                => [
 						'dashboard' => \SureCart::pages()->url( 'dashboard' ),
 						'checkout'  => \SureCart::pages()->url( 'checkout' ),
 					],
-					'default_checkout_id'       => (int) \SureCart::forms()->getDefaultId(),
-					'page_id'                   => get_the_ID(),
-					'nonce'                     => ( wp_installing() && ! is_multisite() ) ? '' : wp_create_nonce( 'wp_rest' ),
-					'nonce_endpoint'            => admin_url( 'admin-ajax.php?action=sc-rest-nonce' ),
-					'recaptcha_site_key'        => \SureCart::settings()->recaptcha()->getSiteKey(),
-					'claim_url'                 => $this->getAccountClaimUrl(),
-					'admin_url'                 => trailingslashit( admin_url() ),
-					'getting_started_url'       => untrailingslashit( admin_url( 'admin.php?page=sc-getting-started' ) ),
-					'user_permissions'          => array(
+					'default_checkout_id'  => (int) \SureCart::forms()->getDefaultId(),
+					'page_id'              => get_the_ID(),
+					'nonce'                => ( wp_installing() && ! is_multisite() ) ? '' : wp_create_nonce( 'wp_rest' ),
+					'nonce_endpoint'       => admin_url( 'admin-ajax.php?action=sc-rest-nonce' ),
+					'recaptcha_site_key'   => \SureCart::settings()->recaptcha()->getSiteKey(),
+					'claim_url'            => $this->getAccountClaimUrl(),
+					'admin_url'            => trailingslashit( admin_url() ),
+					'getting_started_url'  => untrailingslashit( admin_url( 'admin.php?page=sc-getting-started' ) ),
+					'user_permissions'     => array(
 						'manage_sc_shop_settings' => current_user_can( 'manage_sc_shop_settings' ),
 					),
-					'is_account_connected'      => \SureCart::account()->isConnected(),
-					'modern_order_bump'         => get_option( 'surecart_order_bump_design', 'modern' ) === 'modern',
-					'google_map_api_key'        => \SureCart::googleMaps()->getApiKey(),
+					'is_account_connected' => \SureCart::account()->isConnected(),
+					'modern_order_bump'    => get_option( 'surecart_order_bump_design', 'modern' ) === 'modern',
+					'google_map_api_key'   => \SureCart::googleMaps()->getApiKey(),
 					// Nested so wp_localize_script() keeps the booleans — it string-casts top-level scalars.
-					'tracking'                  => array(
+					'tracking'             => array(
 						'facebook' => $this->isFacebookTrackingEnabled(),
 						'google'   => $this->isGoogleTrackingEnabled(),
 					),

@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 4.14.0
+Stable tag: 4.14.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -453,6 +453,14 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 4.14.1 - December 10th, 2026 =
+- Fix: Strengthened security of the customer dashboard.
+- Fix: Strengthened security of checkouts.
+- Fix: Choosing a subscription's own price after that price's amount changed did nothing. It now offers to move the subscription to the new amount.
+- Fix: A custom template picked for a product collection on block themes wasn't saved.
+- Fix: The slide-out cart's Cart Items block didn't show the struck-through compare-at price for sale items.
+- Fix: The Saved Items settings toggle showed as on when the feature was disabled.
 
 = 4.14.0 - November 26th, 2026 =
 - New: International Shippo shipping labels now include a customs declaration, so they can be bought. Products and variants have new HS code, country of origin and manufacturer code fields.

@@ -2,6 +2,7 @@
 
 namespace SureCart\Rest;
 
+use SureCart\Concerns\WithholdsCustomer;
 use SureCart\Models\Model;
 use SureCart\Rest\RestServiceInterface;
 use SureCart\Support\RuleTree;
@@ -10,6 +11,8 @@ use SureCart\Support\RuleTree;
  * Abstract Rest Service Provider interface
  */
 abstract class RestServiceProvider extends \WP_REST_Controller implements RestServiceInterface {
+	use WithholdsCustomer;
+
 	/**
 	 * Whether the rest service provider converts currency.
 	 *
@@ -38,6 +41,16 @@ abstract class RestServiceProvider extends \WP_REST_Controller implements RestSe
 	 * @var boolean
 	 */
 	protected $filterable = false;
+
+	/**
+	 * Whether the routes withhold a customer from callers who do not own it.
+	 *
+	 * For guest-reachable routes whose responses can carry the customer the
+	 * platform attached to a checkout by email match.
+	 *
+	 * @var boolean
+	 */
+	protected $withholds_customer = false;
 
 	/**
 	 * Mark specific properties that need additional permissions checks
@@ -289,6 +302,10 @@ abstract class RestServiceProvider extends \WP_REST_Controller implements RestSe
 			// convert currency if needed.
 			\SureCart::currency()->convert( $converts_currency );
 
+			if ( $this->withholds_customer ) {
+				$this->withholdCustomerExpands( $request );
+			}
+
 			// get and call controller with request.
 			$controller = \SureCart::closure()->method( $class, $method );
 			$model      = $controller( apply_filters( "rest_{$this->endpoint}_request", $request, $method ) );
@@ -316,6 +333,9 @@ abstract class RestServiceProvider extends \WP_REST_Controller implements RestSe
 						)
 					);
 				}
+				if ( $this->withholds_customer ) {
+					$model->set_data( $this->withholdCustomer( $model->get_data() ) );
+				}
 				return $model;
 			}
 
@@ -324,7 +344,14 @@ abstract class RestServiceProvider extends \WP_REST_Controller implements RestSe
 				unset( $model->metadata->wp_created_by );
 			}
 
-			$response = rest_ensure_response( $this->filter_response_by_context( is_a( $model, Model::class ) ? $model->toArray() : $model, $context ) );
+			$data = $this->filter_response_by_context( is_a( $model, Model::class ) ? $model->toArray() : $model, $context );
+
+			// after the context filter: nested customers are not in any schema.
+			if ( $this->withholds_customer ) {
+				$data = $this->withholdCustomer( $data );
+			}
+
+			$response = rest_ensure_response( $data );
 
 			if ( is_a( $model, Model::class ) && ! empty( $model->getCacheStatus() ) ) {
 				$response->header( 'X-SURECART-CACHE-STATUS', $model->getCacheStatus() );

@@ -149,7 +149,7 @@ class SubscriptionController extends BaseController {
 			]
 		)->find( $id );
 
-		if ( is_wp_error( $subscription ) ) {
+		if ( is_wp_error( $subscription ) || ! $subscription->belongsToCurrentUser() ) {
 			return $this->notFound();
 		}
 
@@ -671,6 +671,11 @@ class SubscriptionController extends BaseController {
 		);
 
 		$subscription = Subscription::find( $this->getId() );
+
+		if ( is_wp_error( $subscription ) || ! $subscription->belongsToCurrentUser() ) {
+			return $this->notFound();
+		}
+
 		ob_start();
 		?>
 

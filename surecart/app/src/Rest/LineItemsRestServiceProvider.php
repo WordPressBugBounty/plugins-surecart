@@ -46,6 +46,13 @@ class LineItemsRestServiceProvider extends RestServiceProvider implements RestSe
 	protected $filters_list_items = true;
 
 	/**
+	 * Guests reach these routes, so the checkout's customer is only for its owner.
+	 *
+	 * @var boolean
+	 */
+	protected $withholds_customer = true;
+
+	/**
 	 * Register REST Routes.
 	 *
 	 * @return void

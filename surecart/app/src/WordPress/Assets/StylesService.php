@@ -28,11 +28,12 @@ class StylesService {
 	 * @return void
 	 */
 	public function register() {
+		$css_path = trailingslashit( $this->container[ SURECART_CONFIG_KEY ]['app_core']['path'] ) . 'dist/components/surecart/surecart.css';
 		wp_register_style(
 			'surecart-themes-default',
 			trailingslashit( \SureCart::core()->assets()->getUrl() ) . 'dist/components/surecart/surecart.css',
 			array(),
-			filemtime( trailingslashit( $this->container[ SURECART_CONFIG_KEY ]['app_core']['path'] ) . 'dist/components/surecart/surecart.css' ),
+			file_exists( $css_path ) ? filemtime( $css_path ) : \SureCart::plugin()->version(),
 		);
 
 		$style = $this->getThemeStyle();
@@ -53,7 +54,8 @@ class StylesService {
 		$color   = preg_replace( '/[^a-fA-F0-9]/', '', \SureCart::theme()->brandColor() );
 		$heading = preg_replace( '/[^a-fA-F0-9]/', '', $brand->heading ?? '000' );
 
-		$style = file_get_contents( plugin_dir_path( SURECART_PLUGIN_FILE ) . 'dist/blocks/cloak.css' );
+		$cloak = plugin_dir_path( SURECART_PLUGIN_FILE ) . 'dist/blocks/cloak.css';
+		$style = file_exists( $cloak ) ? file_get_contents( $cloak ) : '';
 
 		$style .= ':root {';
 		$style .= '--sc-color-primary-500: #' . $color . ';';

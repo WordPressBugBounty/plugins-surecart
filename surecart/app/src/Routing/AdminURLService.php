@@ -246,10 +246,9 @@ class AdminURLService {
 			return '';
 		}
 
+		// No spread here: unpacking string keys needs PHP 8.1 and we support 7.4.
 		return add_query_arg(
-			[
-				...( $line_items ? [ 'line_items' => $this->lineItems( $line_items ?? [] ) ] : [] ),
-			],
+			$line_items ? [ 'line_items' => $this->lineItems( $line_items ) ] : [],
 			$checkout
 		);
 	}

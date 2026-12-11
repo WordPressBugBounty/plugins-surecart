@@ -15,8 +15,8 @@ class AgentCatalogServiceProvider implements ServiceProviderInterface {
 	 * @return void
 	 */
 	public function register( $container ) {
-		$container['surecart.agent_catalog'] = function () {
-			return new AgentCatalogService();
+		$container['surecart.agent_catalog'] = function ( $container ) {
+			return new AgentCatalogService( $container['surecart.pages'], $container['surecart.post'] );
 		};
 
 		$app = $container[ SURECART_APPLICATION_KEY ];

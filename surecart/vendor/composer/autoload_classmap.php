@@ -525,6 +525,7 @@ return array(
     'SureCart\\Concerns\\RestrictsAnonymousReads' => $baseDir . '/app/src/Concerns/RestrictsAnonymousReads.php',
     'SureCart\\Concerns\\SanitizesRestParams' => $baseDir . '/app/src/Concerns/SanitizesRestParams.php',
     'SureCart\\Concerns\\StripsPrivateCatalogFields' => $baseDir . '/app/src/Concerns/StripsPrivateCatalogFields.php',
+    'SureCart\\Concerns\\WithholdsCustomer' => $baseDir . '/app/src/Concerns/WithholdsCustomer.php',
     'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutListTable' => $baseDir . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutListTable.php',
     'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutScriptsController' => $baseDir . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutScriptsController.php',
     'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutViewController' => $baseDir . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutViewController.php',

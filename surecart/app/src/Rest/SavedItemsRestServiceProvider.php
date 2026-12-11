@@ -136,6 +136,7 @@ class SavedItemsRestServiceProvider extends RestServiceProvider implements RestS
 			'required'          => true,
 			'minLength'         => 1,
 			'maxLength'         => SavedList::MAX_NAME_LENGTH,
+			'validate_callback' => 'rest_validate_request_arg',
 			'sanitize_callback' => 'sanitize_text_field',
 		];
 

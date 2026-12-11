@@ -32,6 +32,13 @@ class PaymentIntentsRestServiceProvider extends RestServiceProvider implements R
 	protected $methods = [ 'create', 'find', 'edit' ];
 
 	/**
+	 * Guests reach these routes, so the checkout's customer is only for its owner.
+	 *
+	 * @var boolean
+	 */
+	protected $withholds_customer = true;
+
+	/**
 	 * Register REST Routes
 	 *
 	 * @return void

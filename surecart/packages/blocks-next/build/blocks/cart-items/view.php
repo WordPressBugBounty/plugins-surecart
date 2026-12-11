@@ -135,8 +135,10 @@
 						<div class="sc-product-line-item__price-amount">
 							<span>
 								<span
+									class="sc-product-line-item__scratch-price"
 									data-wp-bind--hidden="!state.lineItemHasScratchAmount"
-									data-wp-text="context.line_item.price.scratchAmount"
+									data-wp-text="context.line_item.scratch_display_amount"
+									hidden
 								></span>
 								<span data-wp-text="context.line_item.subtotal_display_amount"></span>
 							</span>

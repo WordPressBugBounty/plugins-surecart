@@ -35,7 +35,9 @@ class SiteHealthRestServiceProvider extends RestServiceProvider implements RestS
 			[
 				[
 					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => [ \SureCart::healthCheck(), 'apiTest' ],
+					'callback'            => function() {
+						return \SureCart::healthCheck()->apiTest();
+					},
 					'permission_callback' => function() {
 						return $this->permission( 'surecart_api_connectivity' );
 					},
@@ -48,7 +50,9 @@ class SiteHealthRestServiceProvider extends RestServiceProvider implements RestS
 			[
 				[
 					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => [ \SureCart::healthCheck(), 'webhooksTest' ],
+					'callback'            => function() {
+						return \SureCart::healthCheck()->webhooksTest();
+					},
 					'permission_callback' => function() {
 						return $this->permission( 'surecart_webhooks' );
 					},

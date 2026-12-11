@@ -6,6 +6,8 @@ use SureCart\Models\Form;
 use SureCart\Models\Price;
 use SureCart\Models\Product;
 use SureCart\Support\Currency;
+use SureCart\WordPress\Pages\PageService;
+use SureCart\WordPress\Posts\PostService;
 
 /**
  * Builds the public, read-only product manifest for external AI shopping agents.
@@ -19,6 +21,31 @@ use SureCart\Support\Currency;
  * (stock counts, SKUs, downloads — see \SureCart\Support\PublicCatalogData) cannot leak through here.
  */
 class AgentCatalogService {
+	/**
+	 * Page service.
+	 *
+	 * @var PageService
+	 */
+	protected $pages;
+
+	/**
+	 * Post service.
+	 *
+	 * @var PostService
+	 */
+	protected $post;
+
+	/**
+	 * Injected rather than read off the facade: this service's save_post hooks run under whichever app is current.
+	 *
+	 * @param PageService|null $pages Page service.
+	 * @param PostService|null $post  Post service.
+	 */
+	public function __construct( ?PageService $pages = null, ?PostService $post = null ) {
+		$this->pages = $pages ?? new PageService();
+		$this->post  = $post ?? new PostService();
+	}
+
 	/**
 	 * Manifest schema version. Bump on any breaking change to the output shape.
 	 *
@@ -105,7 +132,7 @@ class AgentCatalogService {
 		add_action( 'wp_head', array( $this, 'addDiscoveryLink' ) );
 
 		// save_post_sc_product also catches status, password and trash changes made in wp-admin.
-		$checkout_option = \SureCart::pages()->getOptionName( 'checkout', 'page' );
+		$checkout_option = $this->pages->getOptionName( 'checkout', 'page' );
 		foreach ( array( 'surecart/product/sync/created', 'surecart/product/sync/updated', 'surecart/product_deleted', 'save_post_sc_product', 'surecart/account_updated', "add_option_{$checkout_option}", "update_option_{$checkout_option}" ) as $hook ) {
 			add_action( $hook, array( $this, 'flushCache' ) );
 		}
@@ -151,7 +178,7 @@ class AgentCatalogService {
 	 * @return void
 	 */
 	public function flushCacheForCheckoutPage( $post_id ) {
-		if ( (int) $post_id === \SureCart::pages()->getId( 'checkout' ) ) {
+		if ( (int) $post_id === $this->pages->getId( 'checkout' ) ) {
 			$this->flushCache();
 		}
 	}
@@ -159,9 +186,11 @@ class AgentCatalogService {
 	/**
 	 * Is the public manifest enabled for this store?
 	 *
+	 * Static so route registration can check it without resolving the service.
+	 *
 	 * @return bool
 	 */
-	public function isEnabled(): bool {
+	public static function isEnabled(): bool {
 		return (bool) get_option( self::ENABLED_OPTION, true );
 	}
 
@@ -813,7 +842,7 @@ class AgentCatalogService {
 		return array(
 			'amount'   => Currency::maybeConvertAmount( $amount, $currency ),
 			'currency' => strtoupper( $currency ),
-			'display'  => Currency::format( $amount, $currency ),
+			'display'  => Currency::format( $amount, $currency, [ 'convert' => false ] ),
 		);
 	}
 
@@ -864,7 +893,7 @@ class AgentCatalogService {
 		}
 
 		// never send an agent's buyer to a test-mode checkout.
-		$this->live_checkout_url = 'live' === $this->checkoutMode() ? (string) get_permalink( \SureCart::pages()->get( 'checkout' ) ) : '';
+		$this->live_checkout_url = 'live' === $this->checkoutMode() ? (string) get_permalink( $this->pages->get( 'checkout' ) ) : '';
 
 		return $this->live_checkout_url;
 	}
@@ -875,8 +904,8 @@ class AgentCatalogService {
 	 * @return \WP_Post|null Null when there is no checkout page or it has no form.
 	 */
 	public function checkoutForm() {
-		$page = \SureCart::pages()->get( 'checkout' );
-		$form = $page ? \SureCart::post()->getFormPost( $page ) : null;
+		$page = $this->pages->get( 'checkout' );
+		$form = $page ? $this->post->getFormPost( $page ) : null;
 
 		return ! empty( $form->ID ) ? $form : null;
 	}

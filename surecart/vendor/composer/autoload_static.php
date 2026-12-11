@@ -615,6 +615,7 @@ class ComposerStaticInit99943149487d380e19d53f33d878f7b2
         'SureCart\\Concerns\\RestrictsAnonymousReads' => __DIR__ . '/../..' . '/app/src/Concerns/RestrictsAnonymousReads.php',
         'SureCart\\Concerns\\SanitizesRestParams' => __DIR__ . '/../..' . '/app/src/Concerns/SanitizesRestParams.php',
         'SureCart\\Concerns\\StripsPrivateCatalogFields' => __DIR__ . '/../..' . '/app/src/Concerns/StripsPrivateCatalogFields.php',
+        'SureCart\\Concerns\\WithholdsCustomer' => __DIR__ . '/../..' . '/app/src/Concerns/WithholdsCustomer.php',
         'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutListTable' => __DIR__ . '/../..' . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutListTable.php',
         'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutScriptsController' => __DIR__ . '/../..' . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutScriptsController.php',
         'SureCart\\Controllers\\Admin\\Abandoned\\AbandonedCheckoutViewController' => __DIR__ . '/../..' . '/app/src/Controllers/Admin/Abandoned/AbandonedCheckoutViewController.php',

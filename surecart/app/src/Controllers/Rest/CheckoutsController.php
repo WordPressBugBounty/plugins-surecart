@@ -2,8 +2,10 @@
 
 namespace SureCart\Controllers\Rest;
 
+use SureCart\Concerns\WithholdsCustomer;
 use SureCart\Models\Checkout;
 use SureCart\Models\Form;
+use SureCart\Models\PaymentMethod;
 use SureCart\Models\User;
 use SureCart\WordPress\Users\CustomerLinkService;
 use SureCart\WordPress\RecaptchaValidationService;
@@ -12,6 +14,8 @@ use SureCart\WordPress\RecaptchaValidationService;
  * Handle price requests through the REST API
  */
 class CheckoutsController extends RestController {
+	use WithholdsCustomer;
+
 	/**
 	 * Class to make the requests.
 	 *
@@ -39,6 +43,10 @@ class CheckoutsController extends RestController {
 			$request->set_param( 'metadata', $metadata );
 		}
 
+		// like success_url, must run before the open_invoice return since `type` is request-controlled.
+		$this->stripCustomer( $request );
+		$this->stripUnownedPaymentMethod( $request );
+
 		// if this is an open invoice, we don't set the user.
 		if ( 'open_invoice' === $request->get_param( 'type' ) ) {
 			return apply_filters( 'surecart/request/model', $class, $request );
@@ -60,6 +68,137 @@ class CheckoutsController extends RestController {
 
 		// return the class.
 		return apply_filters( 'surecart/request/model', $class, $request );
+	}
+
+	/**
+	 * Can the current user act on behalf of any customer?
+	 *
+	 * Stricter than WithholdsCustomer::canManageCustomers(): edit_sc_customers may
+	 * read any customer, but only edit_sc_checkouts may attach one or use their saved method.
+	 *
+	 * @return bool
+	 */
+	private function canActForAnyCustomer(): bool {
+		return current_user_can( 'edit_sc_checkouts' );
+	}
+
+	/**
+	 * Stop callers who cannot edit checkouts from attaching another customer.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return void
+	 */
+	private function stripCustomer( \WP_REST_Request $request ): void {
+		if ( $this->canActForAnyCustomer() ) {
+			return;
+		}
+
+		$this->stripParams( $request, [ 'customer', 'customer_id' ], '__return_false' );
+	}
+
+	/**
+	 * Stop a saved payment method from being charged by anyone but its customer.
+	 *
+	 * Card entry is unaffected: the processor creates a fresh method and no id is sent.
+	 * Ownership comes from the payment method itself, so it holds even if an id leaks.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return void
+	 */
+	private function stripUnownedPaymentMethod( \WP_REST_Request $request ): void {
+		if ( $this->canActForAnyCustomer() ) {
+			return;
+		}
+
+		$this->stripParams(
+			$request,
+			[ 'payment_method', 'payment_method_id' ],
+			function ( $id ) {
+				return $this->ownsPaymentMethod( $id );
+			}
+		);
+	}
+
+	/**
+	 * Drop params the caller may not send, silently, wherever they were sent.
+	 *
+	 * Only the query needs the nested `checkout[...]` form stripped: the platform merges
+	 * query params over the body, and request bodies are always wrapped under the model's
+	 * object name, so a nested value in the body never reaches the platform.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 * @param string[]         $keys    Param names.
+	 * @param callable         $allowed Whether a sent value may be kept.
+	 *
+	 * @return void
+	 */
+	private function stripParams( \WP_REST_Request $request, array $keys, callable $allowed ): void {
+		$sources = [ $request->get_query_params(), $request->get_body_params(), (array) $request->get_json_params() ];
+
+		foreach ( $keys as $key ) {
+			$values = array_column( $sources, $key );
+
+			// the query and the body are both forwarded, so one bad copy drops them all.
+			if ( count( $values ) !== count( array_filter( $values, $allowed ) ) ) {
+				// clears every param group, including JSON.
+				unset( $request[ $key ] );
+			}
+		}
+
+		// read again: the unset above changed the query.
+		$query = $request->get_query_params();
+		if ( ! isset( $query['checkout'] ) ) {
+			return;
+		}
+
+		if ( ! is_array( $query['checkout'] ) ) {
+			return;
+		}
+
+		foreach ( $keys as $key ) {
+			if ( ! array_key_exists( $key, $query['checkout'] ) ) {
+				continue;
+			}
+
+			if ( ! $allowed( $query['checkout'][ $key ] ) ) {
+				unset( $query['checkout'][ $key ] );
+			}
+		}
+
+		$request->set_query_params( $query );
+	}
+
+	/**
+	 * Does this payment method belong to the current user's customer?
+	 *
+	 * @param mixed $id Payment method id.
+	 *
+	 * @return bool
+	 */
+	private function ownsPaymentMethod( $id ): bool {
+		// a guest owns no customer, so there is nothing to look up.
+		if ( ! is_user_logged_in() ) {
+			return false;
+		}
+
+		if ( ! is_string( $id ) ) {
+			return false;
+		}
+
+		if ( '' === $id ) {
+			return false;
+		}
+
+		$payment_method = PaymentMethod::find( $id );
+
+		// fail closed: an API error must not read as ownership.
+		if ( ! $payment_method instanceof PaymentMethod ) {
+			return false;
+		}
+
+		return $this->ownsCustomer( $payment_method->customer_id );
 	}
 
 	/**
@@ -179,6 +318,10 @@ class CheckoutsController extends RestController {
 	 * @return \SureCart\Models\Checkout|\WP_Error
 	 */
 	public function finalize( \WP_REST_Request $request ) {
+		// finalize skips middleware but still forwards query params.
+		$this->stripCustomer( $request );
+		$this->stripUnownedPaymentMethod( $request );
+
 		$args = $request->get_params();
 
 		// validate form fields and password input.

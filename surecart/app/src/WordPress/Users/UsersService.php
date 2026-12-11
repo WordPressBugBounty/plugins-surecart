@@ -17,6 +17,7 @@ class UsersService {
 		add_filter( 'rest_user_query', array( $this, 'userMetaQuery' ), 10, 2 );
 		add_filter( 'rest_user_query', array( $this, 'isCustomerQuery' ), 10, 2 );
 		add_filter( 'rest_user_collection_params', array( $this, 'collectionParams' ) );
+		add_filter( 'rest_prepare_user', array( $this, 'hideCustomerIdsMeta' ), 10, 2 );
 		add_filter( 'show_admin_bar', array( $this, 'disableAdminBar' ), 10, 1 );
 		add_action( 'profile_update', array( $this, 'syncUserProfile' ), 10, 3 );
 		add_action( 'surecart/customer_updated', array( $this, 'syncCustomerProfile' ) );
@@ -136,6 +137,34 @@ class UsersService {
 	}
 
 	/**
+	 * Only show a user's customer ids to that user and to customer managers.
+	 *
+	 * Not done with an edit-only meta context because shop managers may lack `list_users`.
+	 *
+	 * @param \WP_REST_Response $response The response.
+	 * @param \WP_User          $user     The user being prepared.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public function hideCustomerIdsMeta( $response, $user ) {
+		if ( current_user_can( 'edit_sc_customers' ) ) {
+			return $response;
+		}
+
+		if ( get_current_user_id() === $user->ID ) {
+			return $response;
+		}
+
+		$data = $response->get_data();
+		if ( isset( $data['meta'] ) && is_array( $data['meta'] ) && array_key_exists( 'sc_customer_ids', $data['meta'] ) ) {
+			unset( $data['meta']['sc_customer_ids'] );
+			$response->set_data( $data );
+		}
+
+		return $response;
+	}
+
+	/**
 	 * Register customer id meta.
 	 *
 	 * @return void
@@ -228,6 +257,11 @@ class UsersService {
 	public function isCustomerQuery( $args, $request ) {
 		$is_customer = $request->get_param( 'is_customer' );
 		if ( null === $is_customer ) {
+			return $args;
+		}
+
+		// otherwise anyone could enumerate which users are customers.
+		if ( ! current_user_can( 'edit_sc_customers' ) ) {
 			return $args;
 		}
 

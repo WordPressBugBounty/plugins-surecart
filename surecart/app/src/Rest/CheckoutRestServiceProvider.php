@@ -42,6 +42,13 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 	protected $filters_list_items = true;
 
 	/**
+	 * Guests reach these routes, so the checkout's customer is only for its owner.
+	 *
+	 * @var boolean
+	 */
+	protected $withholds_customer = true;
+
+	/**
 	 * Methods allowed for the model.
 	 *
 	 * @var array
@@ -308,7 +315,7 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 		// if it matches the current customer, then we can show the edit context.
 		if ( is_user_logged_in() && ! empty( $data['customer'] ) ) {
 			$customer_id = ! empty( $data['customer']['id'] ) ? $data['customer']['id'] : $data['customer'];
-			if ( User::current()->customerId() === $customer_id ) {
+			if ( User::current()->hasCustomerId( $customer_id ) ) {
 				return $this->withLiveModeToken( rest_filter_response_by_context( $data, $schema, 'edit' ), $source );
 			}
 		}

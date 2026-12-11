@@ -859,7 +859,8 @@ class ProductPostTypeService {
 			return $query;
 		}
 
-		if ( \SureCart::account()->id && empty( $query->query['suppress_filters'] ) ) {
+		// No token means no account: skip the facade, which a pre_get_posts hook can hit under any app.
+		if ( empty( $query->query['suppress_filters'] ) && \SureCart\Models\ApiToken::get() && \SureCart::account()->id ) {
 			// get existing tax_query.
 			$existing = is_array( $query->get( 'tax_query' ) ) && ! empty( $query->get( 'tax_query' ) ) ? $query->get( 'tax_query' ) : array();
 

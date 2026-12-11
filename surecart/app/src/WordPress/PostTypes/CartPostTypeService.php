@@ -71,7 +71,7 @@ class CartPostTypeService {
 			);
 
 			if ( is_array( $cart_posts ) && count( $cart_posts ) > 1 ) {
-				$saved_cart_post = \SureCart::cartPost()->get();
+				$saved_cart_post = $this->get();
 
 				foreach ( $cart_posts as $cart_post ) {
 					if ( $cart_post->ID !== $saved_cart_post->ID ) {
