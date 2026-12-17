@@ -217,6 +217,20 @@ class URLParamService {
 	}
 
 	/**
+	 * Percent-encode any shortcode brackets left in a built link.
+	 *
+	 * add_query_arg() copies a URL fragment and nested query keys back
+	 * unencoded, and these links are printed where do_shortcode() runs.
+	 *
+	 * @param string $url Built URL.
+	 *
+	 * @return string
+	 */
+	private function encodeBrackets( string $url ): string {
+		return str_replace( [ '[', ']' ], [ '%5B', '%5D' ], $url );
+	}
+
+	/**
 	 * Give a set of filters one URL, whatever order they were picked in.
 	 *
 	 * Otherwise every click order is a separate, uncached page for crawlers.
@@ -464,9 +478,11 @@ class URLParamService {
 	public function removePriceArgs( $instance_id = '' ) {
 		$instance_id = $instance_id ? $instance_id : $this->instance_id;
 
-		return remove_query_arg(
-			array_merge( array_values( $this->getPriceKeys( $instance_id ) ), [ $this->getKey( $this->pagination_key, $instance_id ) ] ),
-			$this->url
+		return $this->encodeBrackets(
+			remove_query_arg(
+				array_merge( array_values( $this->getPriceKeys( $instance_id ) ), [ $this->getKey( $this->pagination_key, $instance_id ) ] ),
+				$this->url
+			)
 		);
 	}
 
@@ -599,9 +615,11 @@ class URLParamService {
 		$key = $this->getKey( $this->variant_option_key, $instance_id ) . '-' . $handle;
 
 		// add_query_arg() re-encodes the existing query but not new values, so encode ours.
-		return remove_query_arg(
-			[ $this->getKey( $this->pagination_key, $instance_id ) ],
-			add_query_arg( $key, empty( $values ) ? false : urlencode_deep( array_values( $values ) ), $this->url )
+		return $this->encodeBrackets(
+			remove_query_arg(
+				[ $this->getKey( $this->pagination_key, $instance_id ) ],
+				add_query_arg( $key, empty( $values ) ? false : urlencode_deep( array_values( $values ) ), $this->url )
+			)
 		);
 	}
 
@@ -651,7 +669,7 @@ class URLParamService {
 		// make sure the value is always lowercase.
 		$value = is_array( $value ) ? array_map( 'strtolower', $value ) : strtolower( $value );
 		// return the new URL without pagination for filtering.
-		$this->url = add_query_arg( strtolower( $key ), $value, $this->url );
+		$this->url = $this->encodeBrackets( add_query_arg( strtolower( $key ), $value, $this->url ) );
 		// return this.
 		return $this;
 	}
@@ -696,15 +714,22 @@ class URLParamService {
 		// get the existing filters.
 		$existing_filters = $this->toList( $_GET[ $key ] ?? null );
 
-		// add the new filter.
-		$filters = $this->normalizeFilters( array_merge( $existing_filters, [ $value ] ) );
+		// a stored slug is already percent-encoded when non-Latin, so decode it to sort and encode like the rest.
+		if ( ! in_array( strval( $value ), $existing_filters, true ) ) {
+			$existing_filters[] = rawurldecode( strval( $value ) );
+		}
+
+		// add_query_arg() does not encode what it adds.
+		$filters = rawurlencode_deep( $this->normalizeFilters( $existing_filters ) );
 
 		// return the new URL without pagination for filtering, preserving search.
-		return remove_query_arg(
-			[
-				$this->getKey( $this->pagination_key, $instance_id ),
-			],
-			add_query_arg( $key, $filters, $this->url )
+		return $this->encodeBrackets(
+			remove_query_arg(
+				[
+					$this->getKey( $this->pagination_key, $instance_id ),
+				],
+				add_query_arg( $key, $filters, $this->url )
+			)
 		);
 	}
 
@@ -755,7 +780,7 @@ class URLParamService {
 		}
 
 		// return the new URL without pagination for filtering.
-		return remove_query_arg( $keys_to_remove, $this->url );
+		return $this->encodeBrackets( remove_query_arg( $keys_to_remove, $this->url ) );
 	}
 
 	/**
@@ -771,7 +796,7 @@ class URLParamService {
 		$url              = $this->removeAllArgs( $existing_filters, $instance_id );
 		$filter_keys      = array_merge( array_values( $this->getVariantOptionKeys( $instance_id ) ), array_values( $this->getPriceKeys( $instance_id ) ) );
 
-		return remove_query_arg( $filter_keys, $url );
+		return $this->encodeBrackets( remove_query_arg( $filter_keys, $url ) );
 	}
 
 	/**
@@ -806,15 +831,17 @@ class URLParamService {
 		// get the existing filters.
 		$existing_filters = $this->toList( $_GET[ $key ] ?? null );
 
-		// remove the new filter.
-		$filters = $this->normalizeFilters( array_diff( $existing_filters, [ $value ] ) );
+		// remove the filter, and encode what is left since add_query_arg() will not.
+		$filters = rawurlencode_deep( $this->normalizeFilters( array_diff( $existing_filters, [ $value ] ) ) );
 
 		// return the new URL without pagination for filtering, preserving search.
-		return remove_query_arg(
-			[
-				$this->getKey( $this->pagination_key, $instance_id ),
-			],
-			add_query_arg( $key, $filters, $this->url )
+		return $this->encodeBrackets(
+			remove_query_arg(
+				[
+					$this->getKey( $this->pagination_key, $instance_id ),
+				],
+				add_query_arg( $key, $filters, $this->url )
+			)
 		);
 	}
 }

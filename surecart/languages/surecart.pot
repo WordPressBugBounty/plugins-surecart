@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SureCart 5.0.0\n"
+"Project-Id-Version: SureCart 5.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T09:07:19+00:00\n"
+"POT-Creation-Date: 2026-12-17T18:14:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 
@@ -3744,7 +3744,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/Product.php:121
 #: src/Integrations/Bricks/Elements/ProductCard.php:229
 #: src/Integrations/Elementor/Widgets/PriceChooser.php:88
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:224
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:247
 #: web/buy-template.php:42
 #: products/components/price/parts/PaymentType.js:144
 #: products/modules/Prices/index.js:59
@@ -8629,8 +8629,8 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/BuyButton.php:273
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:28
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:64
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:251
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:271
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:274
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:294
 #: Blocks/AddToCartButton/Block.php:181
 #: Blocks/Product/BuyButton/Block.php:111
 #: Blocks/AddToCartButton/edit.js:170
@@ -9627,7 +9627,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:124
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:709
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:845
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:366
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:389
 #: src/blocks/product-review-add-button/controller.php:20
 #: src/blocks/product-review-add-button/view.php:26
 #: src/blocks/product-review-add-button/edit.js:53
@@ -10130,7 +10130,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/SelectedPriceAdHocAmount.php:73
 #: src/Integrations/Elementor/Widgets/SelectedPriceAdHocAmount.php:85
 #: src/Integrations/Elementor/Widgets/SelectedPriceAdHocAmount.php:86
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:286
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:309
 #: auto-fees/modules/AndGroup.js:221
 #: src/blocks/product-selected-price-ad-hoc-amount/view.php:13
 #: src/blocks/product-selected-price-ad-hoc-amount/edit.js:57
@@ -17437,7 +17437,7 @@ msgstr ""
 msgid "Please visit the frontend of your page builder to view the %s shortcode contents."
 msgstr ""
 
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:455
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:478
 msgid "This form is not available or has been deleted."
 msgstr ""
 

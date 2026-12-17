@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 5.0.0
+Stable tag: 5.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -34,6 +34,8 @@ SureCart’s Launch plan includes unlimited products, customizable checkout, sub
 Scale when you’re ready. No forced upgrades. No unnecessary bloat.
 
 ## AI eCommerce Store Builder for WordPress ##
+
+[youtube https://www.youtube.com/watch?v=MqsHVNTnNAw]
 
 Describe the store you want to build in a single prompt. With SureCart’s AI Content Builder and a compatible AI assistant, you can design your shop, collection and product pages, header, footer, cart, checkout, and customer dashboard using your real products and SureCart blocks.
 
@@ -457,6 +459,11 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 5.0.1 - December 17th, 2026 =
+- Fix: Links on the classic customer dashboard, such as orders, plans, invoices, downloads, licenses and payment methods, showed a critical error after updating to 5.0.0.
+- Fix: The checkout Purchase button did nothing when the form shortcode was in a Paragraph block on WordPress 7.0 or later.
+- Fix: Strengthened security of product list links (props to AndrewN from Patchstack).
 
 = 5.0.0 - December 17th, 2026 =
 - New: AI Content Builder lets your AI assistant design shop, collection and product pages, the header, footer and cart drawer, instant checkout, the checkout and customer dashboard pages, and your own pages, using your real products and SureCart blocks.

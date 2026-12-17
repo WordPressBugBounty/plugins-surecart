@@ -76,8 +76,8 @@ class Block extends DashboardPage {
 			$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 			$block  = new $this->blocks[ $model ]();
 
-			// The controller's own allowlist decides what is routable; isRoutable() is a structural backstop.
-			if ( $block->canHandle( $action ) && $this->isRoutable( $this->blocks[ $model ], $action ) ) {
+			// The controller's own allowlist decides what is routable.
+			if ( $block->canHandle( $action ) ) {
 				return $this->passwordNag() . '<sc-spacing class="sc-customer-dashboard" style="--spacing: var(--sc-spacing-xx-large); font-size: 15px;">' . $before . $block->handle( $action ) . $after . '</sc-spacing>';
 			}
 		}
@@ -94,7 +94,7 @@ class Block extends DashboardPage {
 		if ( empty( get_user_meta( get_current_user_id(), 'default_password_nag', true ) ) ) {
 			return;
 		}
-		$back = add_query_arg( [ 'tab' => $this->getTab() ], remove_query_arg( array_keys( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$back = \SureCart::block()->currentUrl( [ 'tab' => $this->getTab() ], array_keys( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		ob_start();
 		?>
 

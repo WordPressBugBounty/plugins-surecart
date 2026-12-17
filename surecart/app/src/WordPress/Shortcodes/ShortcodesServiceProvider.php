@@ -44,6 +44,29 @@ class ShortcodesServiceProvider implements ServiceProviderInterface {
 		$container['surecart.shortcodes.product_context_wrapper']->bootstrap();
 
 		add_action( 'init', [ $this, 'registerShortcodes' ] );
+		add_filter( 'render_block_core/paragraph', [ $this, 'unwrapFormShortcode' ] );
+	}
+
+	/**
+	 * Remove the paragraph around a checkout form shortcode that stands alone in a Paragraph block.
+	 *
+	 * Browsers end a `<p>` at the first `<div>`, which leaves the checkout fields outside their form.
+	 * Core only unwraps a `<p>` with no attributes, and since WordPress 7.0 it adds a class to all of them.
+	 *
+	 * @param string $block_content The rendered paragraph.
+	 *
+	 * @return string
+	 */
+	public function unwrapFormShortcode( $block_content ) {
+		if ( false === strpos( $block_content, '[sc_form' ) ) {
+			return $block_content;
+		}
+
+		return preg_replace(
+			'/^\s*<p\b[^>]*>(?:\s|&nbsp;)*(\[sc_form(?![\w-])[^\]]*\](?:\[\/sc_form\])?)(?:\s|&nbsp;)*<\/p>\s*$/',
+			'$1',
+			$block_content
+		);
 	}
 
 	/**

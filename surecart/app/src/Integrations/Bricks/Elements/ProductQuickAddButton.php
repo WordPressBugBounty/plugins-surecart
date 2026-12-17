@@ -188,7 +188,7 @@ class ProductQuickAddButton extends \Bricks\Element {
 		);
 		$show_icon           = in_array( $attributes['quick_view_button_type'], [ 'icon', 'both' ], true ) && ! empty( $settings['icon'] );
 		$show_text           = in_array( $attributes['quick_view_button_type'], [ 'text', 'both' ], true );
-		$quick_view_link     = add_query_arg( 'product-quick-view', $product_id );
+		$quick_view_link     = \SureCart::block()->currentUrl( [ 'product-quick-view' => $product_id ] );
 		$is_disabled         = empty( $quick_view_link ) ? 'true' : null;
 
 		if ( $should_direct_add ) {

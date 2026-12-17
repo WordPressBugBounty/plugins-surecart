@@ -1,6 +1,6 @@
 <?php
 
-$close_url = remove_query_arg( 'product-quick-view' );
+$close_url = \SureCart::block()->currentUrl( [], [ 'product-quick-view' ] );
 ?>
 <a
 	<?php echo get_block_wrapper_attributes(); ?>

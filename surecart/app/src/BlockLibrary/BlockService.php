@@ -263,4 +263,20 @@ class BlockService {
 	public function escapeShortcodeBrackets( string $text ): string {
 		return str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], $text );
 	}
+
+	/**
+	 * Link to the current page with some query args changed.
+	 *
+	 * Shortcode brackets are percent-encoded because the link is printed where
+	 * do_shortcode() runs, and esc_url() skips that once the URL holds a `//`.
+	 *
+	 * @param array $add    Args to add.
+	 * @param array $remove Keys to remove.
+	 *
+	 * @return string
+	 */
+	public function currentUrl( array $add = [], array $remove = [] ): string {
+		$url = add_query_arg( $add, remove_query_arg( $remove ) );
+		return str_replace( [ '[', ']' ], [ '%5B', '%5D' ], $url );
+	}
 }

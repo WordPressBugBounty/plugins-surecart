@@ -163,8 +163,10 @@ class SavedItemsList {
 	 * @return string
 	 */
 	public static function listUrl( $list_id ) {
-		$url = remove_query_arg( self::PAGE_PARAM );
-		return $list_id ? add_query_arg( self::LIST_PARAM, $list_id, $url ) : remove_query_arg( self::LIST_PARAM, $url );
+		if ( $list_id ) {
+			return \SureCart::block()->currentUrl( [ self::LIST_PARAM => $list_id ], [ self::PAGE_PARAM ] );
+		}
+		return \SureCart::block()->currentUrl( [], [ self::PAGE_PARAM, self::LIST_PARAM ] );
 	}
 
 	/**
@@ -175,7 +177,7 @@ class SavedItemsList {
 	 * @return string
 	 */
 	public static function pageUrl( $page ) {
-		return add_query_arg( self::PAGE_PARAM, $page );
+		return \SureCart::block()->currentUrl( [ self::PAGE_PARAM => $page ] );
 	}
 
 	/**

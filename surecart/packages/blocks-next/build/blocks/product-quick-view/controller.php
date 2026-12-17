@@ -6,7 +6,7 @@ $query          = new WP_Query(
 		'post_type' => 'sc_product',
 	]
 );
-$close_url      = remove_query_arg( 'product-quick-view' );
+$close_url      = \SureCart::block()->currentUrl( [], [ 'product-quick-view' ] );
 $position_class = $attributes['alignment'] ? 'position-' . str_replace( ' ', '-', $attributes['alignment'] ) : '';
 
 $styles = sc_get_block_styles( false );

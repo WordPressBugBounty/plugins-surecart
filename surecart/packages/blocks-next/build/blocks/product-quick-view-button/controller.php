@@ -6,7 +6,7 @@ $show_text          = in_array( $attributes['quick_view_button_type'], [ 'text',
 $icon_position      = $attributes['icon_position'] ?? 'before';
 $label              = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'Add', 'surecart' );
 $direct_add_to_cart = $attributes['direct_add_to_cart'] ?? true;
-$quick_view_link    = add_query_arg( 'product-quick-view', $product_id );
+$quick_view_link    = \SureCart::block()->currentUrl( [ 'product-quick-view' => $product_id ] );
 $gap                = ! empty( $attributes['style']['spacing']['blockGap'] ) ? \SureCart::block()->styles()->getBlockGapPresetCssVar( $attributes['style']['spacing']['blockGap'] ) : '';
 $alignment          = ! empty( $attributes['style']['typography']['textAlign'] ) ? $attributes['style']['typography']['textAlign'] : '';
 $width_class        = ! empty( $attributes['width'] ) ? 'has-custom-width wp-block-button__width-' . $attributes['width'] : '';
