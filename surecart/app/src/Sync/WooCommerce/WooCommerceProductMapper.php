@@ -2,6 +2,8 @@
 
 namespace SureCart\Sync\WooCommerce;
 
+use SureCart\Support\Gtin;
+
 /**
  * Maps WooCommerce products to SureCart import data.
  *
@@ -130,7 +132,58 @@ class WooCommerceProductMapper {
 			$core_fields['license_activation_limit'] = $this->getLicenseActivationLimit( $product );
 		}
 
+		$google_product_data = array_filter(
+			[
+				'brand' => $this->mapBrand( $product ),
+				'gtin'  => $this->mapGtin( $product ),
+			]
+		);
+		if ( $google_product_data ) {
+			$core_fields['google_product_data'] = $google_product_data;
+		}
+
 		return $core_fields;
+	}
+
+	/**
+	 * Get the product's first WooCommerce brand, cut to the platform's 70-character limit.
+	 *
+	 * @param \WC_Product $product WooCommerce Product.
+	 * @return string The brand name, or an empty string.
+	 */
+	public function mapBrand( $product ) {
+		// Brands are core only since WooCommerce 9.6.
+		if ( ! taxonomy_exists( 'product_brand' ) ) {
+			return '';
+		}
+
+		$terms = get_the_terms( $product->get_id(), 'product_brand' );
+		if ( empty( $terms ) || is_wp_error( $terms ) ) {
+			return '';
+		}
+
+		// Google takes one brand; with several, the first in term order wins.
+		$name = trim( html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) );
+
+		return function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 70 ) : substr( $name, 0, 70 );
+	}
+
+	/**
+	 * Get the product's or variation's WooCommerce GTIN, if the platform would accept it.
+	 *
+	 * WooCommerce stores it as unchecked free text, and one rejected field fails the whole product's import,
+	 * so anything the platform would reject is left out.
+	 *
+	 * @param \WC_Product $product WooCommerce product or variation.
+	 * @return string The GTIN, or an empty string.
+	 */
+	public function mapGtin( $product ) {
+		// The GTIN field was added in WooCommerce 9.2.
+		if ( ! method_exists( $product, 'get_global_unique_id' ) ) {
+			return '';
+		}
+
+		return Gtin::normalize( $product->get_global_unique_id() );
 	}
 
 	/**
@@ -755,6 +808,12 @@ class WooCommerceProductMapper {
 				// No stock management, or pure parent-only (product-level handles it).
 				$variant['stock_enabled']    = false;
 				$variant['stock_adjustment'] = 0;
+			}
+
+			// Sent only when set: an empty array encodes as a JSON list, which the platform rejects.
+			$variant_gtin = $this->mapGtin( $variation );
+			if ( '' !== $variant_gtin ) {
+				$variant['google_product_data'] = [ 'gtin' => $variant_gtin ];
 			}
 
 			// Only include weight if it's set and greater than 0.

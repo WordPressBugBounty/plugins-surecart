@@ -133,6 +133,13 @@ class TelemetrySender {
 	protected $report = null;
 
 	/**
+	 * Whether this request recorded an event that hasn't been flushed yet.
+	 *
+	 * @var bool
+	 */
+	protected $kicked = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param \SureCart\Telemetry\TelemetryQueue   $queue        The outbox.
@@ -196,6 +203,8 @@ class TelemetrySender {
 	 * @return void
 	 */
 	public function kick() {
+		$this->kicked = true;
+
 		if ( ! did_action( 'action_scheduler_init' ) ) {
 			return;
 		}
@@ -257,22 +266,47 @@ class TelemetrySender {
 	 * It claims the oldest unleased rows, so a backlog of 100+ can leave the newest event out.
 	 * It skips the clock-skew delay on new rows.
 	 *
-	 * @param int $timeout Request timeout in seconds.
+	 * @param int  $timeout    Request timeout in seconds.
+	 * @param bool $fresh_only Leave rows that are backing off after a failed attempt.
 	 *
 	 * @return void
 	 */
-	public function flush( int $timeout = 1 ) {
+	public function flush( int $timeout = 1, bool $fresh_only = false ) {
 		try {
 			if ( empty( ApiToken::get() ) ) {
 				return;
 			}
 
 			$this->report = null;
-			$this->sendBatch( $timeout, true );
+			$this->sendBatch( $timeout, true, $fresh_only );
 			$this->saveReport();
 		} catch ( \Throwable $e ) {
 			$this->log( $e->getMessage() );
 		}
+	}
+
+	/**
+	 * Send what this request recorded, on shutdown.
+	 *
+	 * The kick waits on WP-cron, which an idle new store may never fire.
+	 * Backing-off rows are left alone so a failing platform isn't hit on every request.
+	 *
+	 * @return void
+	 */
+	public function flushQueued() {
+		if ( ! $this->kicked ) {
+			return;
+		}
+
+		$this->kicked = false;
+
+		// On PHP-FPM, return the response first so nobody waits on the send.
+		if ( function_exists( 'fastcgi_finish_request' ) ) {
+			ignore_user_abort( true );
+			fastcgi_finish_request();
+		}
+
+		$this->flush( 1, true );
 	}
 
 	/**
@@ -335,12 +369,13 @@ class TelemetrySender {
 	 *
 	 * @param int  $timeout      Request timeout in seconds.
 	 * @param bool $ignore_delay Also send unleased rows that aren't ready yet.
+	 * @param bool $fresh_only   With $ignore_delay, leave rows that are backing off.
 	 *
 	 * @return bool Whether to send another batch.
 	 */
-	protected function sendBatch( int $timeout = 10, bool $ignore_delay = false ): bool {
+	protected function sendBatch( int $timeout = 10, bool $ignore_delay = false, bool $fresh_only = false ): bool {
 		$token = wp_generate_uuid4();
-		$rows  = $this->queue->claim( $token, self::BATCH_SIZE, self::LEASE, $ignore_delay );
+		$rows  = $this->queue->claim( $token, self::BATCH_SIZE, self::LEASE, $ignore_delay, $fresh_only );
 
 		if ( empty( $rows ) ) {
 			return false;

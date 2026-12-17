@@ -3,17 +3,6 @@
 		background: var(--sc-color-gray-50);
 	}
 
-	:root {
-		--wp-admin-theme-color: #007cba;
-		--sc-color-primary-500: var(--wp-admin-theme-color);
-		--sc-focus-ring-color-primary: var(
-			--wp-admin-theme-color
-		);
-		--sc-input-border-color-focus: var(
-			--wp-admin-theme-color
-		);
-	}
-
 	.sc-container {
 		margin-left: auto;
 		margin-right: auto;

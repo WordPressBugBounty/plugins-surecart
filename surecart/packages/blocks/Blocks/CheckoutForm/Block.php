@@ -23,12 +23,15 @@ class Block extends BaseBlock {
 			return '';
 		}
 
-		$form = get_post( $attributes['id'] );
+		// Saved ids point at the source-language form; serve the current language's translation.
+		$form_id = (int) apply_filters( 'wpml_object_id', (int) $attributes['id'], 'sc_form', true );
+
+		$form = get_post( $form_id );
 		if ( ! $form || 'sc_form' !== $form->post_type ) {
 			return '';
 		}
 
-		if ( isset( $seen_forms[ $attributes['id'] ] ) ) {
+		if ( isset( $seen_forms[ $form_id ] ) ) {
 			// WP_DEBUG_DISPLAY must only be honored when WP_DEBUG. This precedent
 			// is set in `wp_debug_mode()`.
 			$is_debug = defined( 'WP_DEBUG' ) && WP_DEBUG &&
@@ -44,13 +47,13 @@ class Block extends BaseBlock {
 			return '';
 		}
 
-		$seen_forms[ $attributes['id'] ] = true;
+		$seen_forms[ $form_id ] = true;
 
 		global $sc_form_id;
-		$sc_form_id         = $attributes['id'];
+		$sc_form_id         = $form_id;
 		$wrapper_attributes = get_block_wrapper_attributes( [ 'class' => $attributes['textalign'] ?? '' ] );
 		$result             = do_blocks( $form->post_content );
-		unset( $seen_forms[ $attributes['id'] ] );
+		unset( $seen_forms[ $form_id ] );
 		return '<div ' . $wrapper_attributes . '>' . $result . '</div>';
 	}
 }

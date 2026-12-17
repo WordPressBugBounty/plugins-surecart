@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-variant-pill-image",
+  "title": "Pill Image",
+  "description": "The gallery image tagged with this variant option value, as an image swatch.",
+  "version": "1.0.0",
+  "category": "surecart-product-page",
+  "ancestor": [
+    "surecart/product-variant-pill"
+  ],
+  "usesContext": [
+    "surecart/variantOption/value",
+    "surecart/variantOption/image"
+  ],
+  "attributes": {
+    "size": {
+      "type": "string",
+      "enum": [
+        "thumbnail",
+        "medium",
+        "medium_large",
+        "large"
+      ],
+      "default": "thumbnail",
+      "description": "Which registered image size to load. `thumbnail` for a small chip, `medium` or larger for a card-sized swatch."
+    },
+    "sizing": {
+      "type": "string",
+      "enum": [
+        "cover",
+        "contain"
+      ],
+      "default": "cover",
+      "description": "`cover` fills the swatch and crops; `contain` fits the whole image inside it."
+    },
+    "width": {
+      "type": "string",
+      "description": "Any CSS length, e.g. `72px`. Set width and height together for a fixed chip."
+    },
+    "height": {
+      "type": "string",
+      "description": "Any CSS length, e.g. `72px`."
+    },
+    "aspectRatio": {
+      "type": "string",
+      "description": "Any CSS aspect-ratio, e.g. `1` or `4/3`. Use it instead of height to keep swatches square as they scale."
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "inserter": false,
+    "anchor": true,
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "__experimentalDefaultControls": {
+        "radius": true
+      }
+    }
+  },
+  "textdomain": "surecart",
+  "editorScript": "file:./index.js",
+  "render": "file:./view.php",
+  "style": [
+    "file:./style-index.css"
+  ]
+}

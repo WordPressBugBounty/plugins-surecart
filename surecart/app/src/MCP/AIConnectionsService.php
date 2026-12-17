@@ -170,6 +170,22 @@ class AIConnectionsService {
 	}
 
 	/**
+	 * Whether the current user can connect an AI assistant, and has already.
+	 *
+	 * Settings → AI Assistants needs the Abilities API (WordPress 6.9) and is an admin screen.
+	 *
+	 * @return array{available: bool, connected: bool}
+	 */
+	public function setup(): array {
+		$available = function_exists( 'wp_register_ability_category' ) && current_user_can( 'manage_options' );
+
+		return array(
+			'available' => $available,
+			'connected' => $available && ! empty( $this->connections( get_current_user_id() ) ),
+		);
+	}
+
+	/**
 	 * The raw stored timestamps.
 	 *
 	 * @param int $user_id The user id.

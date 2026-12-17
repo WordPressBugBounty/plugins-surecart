@@ -21,4 +21,5 @@ $style .= ! empty( $attributes['height'] )
 	? esc_attr( safecss_filter_attr( 'height:' . $attributes['height'] ) ) . ';'
 	: '';
 
+// No server-side fallback: `state.selectedVariantImage` already falls back to the product image.
 return 'file:./view.php';

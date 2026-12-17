@@ -6,7 +6,8 @@
   "category": "surecart",
   "description": "Contains the block elements used to render content when no products are found.",
   "ancestor": [
-    "surecart/product-list"
+    "surecart/product-list",
+    "surecart/product-list-related"
   ],
   "textdomain": "surecart",
   "usesContext": [

@@ -4,6 +4,7 @@ $label_text    = ! empty( $attributes['label'] ) ? $attributes['label'] : __( 'N
 $context_label = isset( $attributes['label'] ) ? $attributes['label'] : __( 'Note', 'surecart' );
 ?>
 <div <?php echo get_block_wrapper_attributes(); ?>
+	data-wp-interactive='{ "namespace": "surecart/product-page" }'
 	<?php
 	echo wp_kses_data(
 		wp_interactivity_data_wp_context(

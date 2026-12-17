@@ -52,7 +52,7 @@ class ListFulfillments extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function check_permission(): bool {
-		return current_user_can( 'edit_sc_orders' );
+		return current_user_can( 'read_sc_orders' );
 	}
 
 	/**
@@ -69,6 +69,7 @@ class ListFulfillments extends AbstractAbility {
 				),
 				'shipment_status' => array(
 					'type'        => 'string',
+					'enum'        => array( 'unshippable', 'unshipped', 'shipped', 'delivered' ),
 					'description' => __( 'Filter by shipment status: unshippable, unshipped, shipped, or delivered.', 'surecart' ),
 				),
 				'page'            => array(
@@ -113,7 +114,7 @@ class ListFulfillments extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();

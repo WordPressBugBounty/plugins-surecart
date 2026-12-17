@@ -145,6 +145,7 @@ class TelemetryService {
 	 * Record an event for delivery.
 	 *
 	 * Never throws: telemetry must not break the request that records it.
+	 * The request sends it on shutdown, so keep this off hot paths.
 	 *
 	 * @param string $event      The event name.
 	 * @param array  $properties The event properties.

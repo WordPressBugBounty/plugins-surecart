@@ -10,6 +10,15 @@ use SureCart\Models\User;
  */
 class InvoiceController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+	);
+
+	/**
 	 * Preview.
 	 */
 	public function preview( $attributes = [] ) {

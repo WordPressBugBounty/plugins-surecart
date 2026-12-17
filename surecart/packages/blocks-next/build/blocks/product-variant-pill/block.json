@@ -11,7 +11,11 @@
   ],
   "usesContext": [
     "surecart/productVariantPill/name",
-    "surecart/productVariantPill/selected"
+    "surecart/productVariantPill/selected",
+    "surecart/variantOption/value",
+    "surecart/variantOption/name",
+    "value",
+    "name"
   ],
   "attributes": {
     "highlight_text": {

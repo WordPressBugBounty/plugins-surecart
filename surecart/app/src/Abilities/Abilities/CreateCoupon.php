@@ -68,6 +68,8 @@ class CreateCoupon extends AbstractAbility {
 				),
 				'percent_off'                  => array(
 					'type'        => 'number',
+					'minimum'     => 0,
+					'maximum'     => 100,
 					'description' => __( 'Percentage discount (e.g., 10 for 10% off). Use this or amount_off, not both.', 'surecart' ),
 				),
 				'amount_off'                   => array(
@@ -76,8 +78,7 @@ class CreateCoupon extends AbstractAbility {
 				),
 				'currency'                     => array(
 					'type'        => 'string',
-					'description' => __( 'Three-letter ISO currency code for amount_off (e.g., usd).', 'surecart' ),
-					'default'     => 'usd',
+					'description' => __( 'Three-letter ISO currency code for amount_off. Leave it out to use the store\'s currency.', 'surecart' ),
 				),
 				'duration'                     => array(
 					'type'        => 'string',
@@ -157,9 +158,13 @@ class CreateCoupon extends AbstractAbility {
 
 		if ( ! empty( $input['percent_off'] ) ) {
 			$data['percent_off'] = floatval( $input['percent_off'] );
+
+			if ( $data['percent_off'] <= 0 || $data['percent_off'] > 100 ) {
+				return $this->error( 'invalid_percent_off', __( 'percent_off must be more than 0 and at most 100.', 'surecart' ) );
+			}
 		} elseif ( ! empty( $input['amount_off'] ) ) {
 			$data['amount_off'] = absint( $input['amount_off'] );
-			$data['currency']   = sanitize_text_field( $input['currency'] ?? 'usd' );
+			$data['currency']   = $this->currency( $input['currency'] ?? null );
 		}
 
 		// Optional integer fields.

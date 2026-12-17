@@ -16,7 +16,7 @@ if ( ! $show_all && empty( $customer_id ) ) {
 \SureCart::saved_items()->requireUi();
 
 if ( ! $show_all ) {
-	$data = $saved_list->preview( $customer_id );
+	$data = $saved_list->preview( $customer_id, (int) ( $attributes['perPage'] ?? SavedItemsList::PREVIEW_COUNT ) );
 } elseif ( $is_guest ) {
 	// The guest's list lives in their browser; rows load after render.
 	$data = [ 'rows' => [] ];
@@ -39,7 +39,19 @@ $page        = $data['page'] ?? 1;
 
 // On the Saved Items page the page title already says it, so only a set title shows there.
 $heading  = ! empty( $attributes['title'] ) ? $attributes['title'] : ( $show_all ? '' : __( 'Saved Items', 'surecart' ) );
+$heading  = ( $attributes['showTitle'] ?? true ) ? $heading : '';
 $view_all = ! empty( $data['more'] ) ? \SureCart::saved_items()->url() : '';
+// The block dashboard overview links every list, staying inside the dashboard.
+if ( ! $show_all && ! empty( $attributes['viewAll'] ) && $rows ) {
+	$view_all = \SureCart::customerDashboard()->templates()->isActive()
+		? \SureCart::customerDashboard()->url(
+			[
+				'model'  => 'saved_item',
+				'action' => 'index',
+			]
+		)
+		: \SureCart::saved_items()->url();
+}
 // Back to the list after signing in, where the guest list is merged into the account.
 $login    = $is_guest ? add_query_arg( 'redirect_to', rawurlencode( \SureCart::saved_items()->url() ), \SureCart::pages()->url( 'dashboard' ) ) : '';
 $form_id  = \SureCart::forms()->getDefaultId();
@@ -54,8 +66,8 @@ if ( $total > $count ) {
 	$count_label = sprintf( _n( '%1$s · %2$d saved in total', '%1$s · %2$d saved in total', $total, 'surecart' ), $count_label, $total );
 }
 
-// Server values for the store's derived state, so the first paint matches hydration.
-// One list per page, so namespace-wide values are safe; per-list counts read context.
+// Seed the store's derived state so the first paint matches hydration.
+// Only one list per page, so page-wide values are safe; per-list counts come from context.
 wp_interactivity_state(
 	'surecart/saved-items',
 	[

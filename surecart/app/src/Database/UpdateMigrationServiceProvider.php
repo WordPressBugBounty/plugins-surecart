@@ -45,6 +45,18 @@ class UpdateMigrationServiceProvider implements ServiceProviderInterface {
 		$this->handleCartMigration();
 		// handle order bump design migration.
 		$this->handleOrderBumpDesignMigration();
+		$this->handleCustomerDashboardDesignMigration();
+	}
+
+	/**
+	 * Store the customer dashboard design: blocks for fresh installs, classic for existing ones.
+	 *
+	 * add_option() never overwrites a merchant's choice.
+	 *
+	 * @return void
+	 */
+	public function handleCustomerDashboardDesignMigration() {
+		add_option( 'surecart_customer_dashboard_design', \SureCart\CustomerDashboard\CustomerDashboardService::defaultDesign() );
 	}
 
 	/**

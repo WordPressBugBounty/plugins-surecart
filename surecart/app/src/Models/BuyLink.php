@@ -135,6 +135,66 @@ class BuyLink {
 	}
 
 	/**
+	 * Whether instant checkout renders from block templates rather than the static `web/buy` view.
+	 *
+	 * The block layout only supports Stripe's Payment Element, so the Card Element setting turns it
+	 * off. Not Stripe-aware: stores without Stripe fall back too.
+	 *
+	 * @return bool
+	 */
+	public static function isCustomizable(): bool {
+		return (bool) \SureCart::settings()->get( 'customizable_instant_checkout_enabled', false )
+			&& (bool) get_option( 'sc_stripe_payment_element', true );
+	}
+
+	/**
+	 * Whether this request is a product's instant checkout page.
+	 *
+	 * @return bool
+	 */
+	public static function isBuyPageRequest(): bool {
+		return '' !== (string) get_query_var( 'sc_checkout_product_id' );
+	}
+
+	/**
+	 * Let a product-page query for exactly this product's post match it while it is a draft or archived.
+	 *
+	 * The buy link gates the page, so a buy-link-only (draft) product must still render.
+	 *
+	 * @param array $args    WP_Query args for the product-page block's lookup.
+	 * @param int   $post_id The buy product's synced post id.
+	 *
+	 * @return array
+	 */
+	public static function widenProductPageQuery( $args, $post_id ): array {
+		$args = (array) $args;
+
+		if ( empty( $post_id ) || array_map( 'intval', (array) ( $args['post__in'] ?? array() ) ) !== array( (int) $post_id ) ) {
+			return $args;
+		}
+
+		$args['post_status'] = array( 'publish', 'draft', 'sc_archived' );
+
+		return $args;
+	}
+
+	/**
+	 * The block template this buy link renders; a deleted per-product template falls back to the default.
+	 *
+	 * @return \WP_Block_Template|null Null when none has content.
+	 */
+	public function resolveTemplate() {
+		$type     = $this->getTemplateType();
+		$template = get_block_template( $this->getTemplateId(), $type );
+
+		if ( empty( $template->content ) && $this->getTemplateId() !== $this->getDefaultTemplateId() ) {
+			$template = get_block_template( $this->getDefaultTemplateId(), $type );
+		}
+
+		return empty( $template->content ) ? null : $template;
+	}
+
+	/**
 	 * The instant checkout template id, honoring a per-product override.
 	 *
 	 * Block themes store a wp_template id, classic themes a wp_template_part id.

@@ -28,6 +28,8 @@ Traits live in `SureCart\Models\Traits` and must be imported by FQCN — `use Su
 
 **`empty( $collection->data )` is always true** on what `paginate()` returns — the `Collection`'s magic property has no `__isset`. Read it into a local first (`$rows = $items->data ?? [];`).
 
+**Writes to `surecart_variant_option_values` must end with `VariantOptionValue::flushCache()`.** The storefront's option names and value counts are object-cached under its `last_changed`; a write without it serves stale filters wherever a persistent object cache is installed (see `PostSyncService::syncVariantValues()`).
+
 Note the singular/plural pairs are different traits: `HasSubscription` (4 uses) vs `HasSubscriptions` (1), `HasPurchase` (2) vs `HasPurchases` (3). Check which one you actually want. Rarely used but real: `HasDiscount`, `CanFinalize`, `HasProcessorType`, `HasShippingChoices`, `HasCommissionStructure`. `HasServiceFee` exists but is dead.
 
 ## Adding a New REST Endpoint
@@ -91,6 +93,8 @@ The conversion to an HTTP response is WordPress core's (`WP_REST_Server::error_t
 
 **A throwing integration does take down the rest of the chain.** Integration handlers are invoked through `IntegrationService::callMethod()` (`app/src/Integrations/IntegrationService.php:339-367`), which has **no** try-catch. Only one of the five `surecart/purchase_created` dispatch sites wraps the `do_action` (`DraftCheckoutsController.php:92-97`); the other four do not (`DraftCheckoutsController.php:43`, `CheckoutsController.php:159,243`, `AsyncWebhookService.php:102`). Do not assume you are isolated.
 
+An empty PHP array sent to the API encodes as a JSON list (`[]`), which the platform rejects where it expects an object (e.g. `google_product_data` → `not_an_object`). Leave the key out instead.
+
 `ErrorsTranslationService` translates API error codes to user messages automatically — every non-200/201 API response is funnelled through it (`app/src/Request/RequestService.php:365-371`), nothing opt-in. Lookup files are in `Support/Errors/Translations/` (`codes.php`, `attributes.php`, `types.php`, `types-replaceable.php`). Do not duplicate translation logic; extend via the `surecart/translated_error` / `surecart/translated_errors` filters.
 
 ## Adding a New Integration
@@ -112,7 +116,9 @@ onPurchaseRevoked($integration, $wp_user)
 
 The dispatcher passes a **third** argument the interface does not declare — `$this->$method($integration, $purchase->getWPUser(), $purchase)` (`IntegrationService.php:365`). Every shipped implementation declares only two, so `$purchase` is available but invisible.
 
-Implementing `PurchaseSyncInterface` also auto-subscribes you to a **fourth** event: `surecart/purchase_updated` → `onPurchaseUpdated(Purchase $purchase, $request)` (`IntegrationService.php:143`, method at `:179-248`), which fans out to `onPurchaseProductAdded`, `onPurchaseProductRemoved`, `onPurchaseQuantityUpdated` and `onPurchaseProductUpdated`. This is the plan-change path — an integration that ignores it will not revoke access on a product swap.
+Implementing `PurchaseSyncInterface` also auto-subscribes you to a **fourth** event: `surecart/purchase_updated` → `onPurchaseUpdated(Purchase $purchase, $request)` (`IntegrationService.php:160`, method at `:196-270`), which fans out to `onPurchaseProductAdded`, `onPurchaseProductRemoved`, `onPurchaseQuantityUpdated` and `onPurchaseProductUpdated`. This is the plan-change path — an integration that ignores it will not revoke access on a product swap.
+
+`onPurchaseUpdated()` returns early for a revoked purchase, so an update never re-grants access a revoke removed (SUR-6183). An override must keep that guard.
 
 -   Any provider whose `integration_id` is later used to grant access/roles/memberships must implement `isValidItem($id)` to validate the id against its real items — the base default returns `true` and validates nothing, so arbitrary ids are silently accepted
 -   Never gate on a provider slug with a plain string compare alone — `provider` is a `varchar` under the site collation, so `andWhere('provider', ...)` on dispatch matches `SureCart/User-Role` to `surecart/user-role`. The REST layer only accepts slugs with a registered `surecart/integrations/providers/find/{slug}` filter; keep that as the canonicalization point
@@ -171,8 +177,14 @@ Two gates decide whether a documented event actually fires:
 
 Handlers receive two arguments, `($model, $webhook->data)` (`:102`) — which is why `onPurchaseUpdated()` takes a `$request` second parameter.
 
+**`surecart_incoming_webhooks` rows are the replay dedup inside the timestamp window, not just a log.** A signed request is accepted for `WebhooksMiddleware::TIMESTAMP_TOLERANCE` either side of its timestamp, so retention must stay well above twice that.
+
+The admin "Retry" (`IncomingWebhooksController::retry()`) re-processes a stored row and never passes through `WebhooksMiddleware`, by design.
+
 ## Translations
 
 - Merchant translations (Loco) are **layered over** ours, never swapped in: swapping hides every string the merchant file lacks, including ones added in later releases.
 - Translations ship only as language packs from translate.surecart.com; never commit or bundle `.po`/`.mo`/`.json` (`languages/` holds just the POT).
+- Post ids stored in options or block attributes (pages, `sc_form`, `sc_cart`) must go through `apply_filters( 'wpml_object_id', $id, $post_type, true )` before use, or other languages render the default-language post. It's WPML's public API and a no-op without a multilingual plugin, so no wrapper helper.
+- Translated product fields are read only through `Integrations\WPML\ProductTranslationSource`; when the platform returns localized products, switch that class, not its callers.
 - For locales we serve, the wordpress.org SureCart pack is dropped from updates: both install to the same `WP_LANG_DIR/plugins/surecart-{locale}.*` files and would overwrite each other.

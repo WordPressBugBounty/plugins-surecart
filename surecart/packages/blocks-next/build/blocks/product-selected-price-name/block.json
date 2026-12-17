@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-selected-price-name",
+  "title": "Selected Price Name",
+  "description": "Displays the name of the currently selected price, such as \"Subscribe & Save\".",
+  "version": "1.0.0",
+  "category": "surecart-product-page",
+  "icon": "tag",
+  "ancestor": [
+    "surecart/product-page",
+    "surecart/product-quick-view",
+    "surecart/sticky-purchase"
+  ],
+  "example": {
+    "attributes": {}
+  },
+  "supports": {
+    "interactivity": true,
+    "anchor": true,
+    "color": {
+      "text": true,
+      "background": false,
+      "__experimentalDefaultControls": {
+        "text": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "textdomain": "surecart",
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js"
+}

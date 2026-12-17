@@ -10,6 +10,16 @@ use SureCart\Models\User;
  */
 class DownloadController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+		'show',
+	);
+
+	/**
 	 * Preview.
 	 *
 	 * @param array $attributes Block attributes.

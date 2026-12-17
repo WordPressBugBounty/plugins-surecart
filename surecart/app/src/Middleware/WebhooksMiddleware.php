@@ -18,6 +18,16 @@ class WebhooksMiddleware {
 	protected $request;
 
 	/**
+	 * How far, in seconds, the signed timestamp may differ from the server time.
+	 *
+	 * Lambda dispatch signs at queue time and can deliver up to 6h later; the extra 5 min covers the delivery
+	 * and clock drift. Replays inside the window are still blocked by the stored webhook id dedup (kept 30 days).
+	 *
+	 * @var int
+	 */
+	const TIMESTAMP_TOLERANCE = 6 * HOUR_IN_SECONDS + 5 * MINUTE_IN_SECONDS;
+
+	/**
 	 * Handle the middleware.
 	 *
 	 * @param RequestInterface $request Request.
@@ -29,6 +39,12 @@ class WebhooksMiddleware {
 
 		if ( ! $this->verifySignature( $request ) ) {
 			return \SureCart::json( [ 'error' => 'Invalid signature' ] )->withStatus( 403 );
+		}
+
+		// A captured request stays validly signed forever, so a stale timestamp means a replay.
+		if ( ! $this->isTimestampFresh() ) {
+			$this->logStaleTimestamp();
+			return \SureCart::json( [ 'error' => 'Timestamp outside tolerance' ] )->withStatus( 403 );
 		}
 
 		return $next( $request );
@@ -48,6 +64,43 @@ class WebhooksMiddleware {
 			return false;
 		}
 		return hash_equals( (string) $this->computeHash( $secret ), (string) $this->getSignature() );
+	}
+
+	/**
+	 * Is the signed timestamp within the tolerance of the current time?
+	 *
+	 * @return bool
+	 */
+	public function isTimestampFresh(): bool {
+		$timestamp = (string) $this->getTimestamp();
+
+		// Digits only, so a missing or malformed value is rejected instead of being cast to 0.
+		if ( 1 !== preg_match( '/^[0-9]{1,12}\z/', $timestamp ) ) {
+			return false;
+		}
+
+		return abs( time() - (int) $timestamp ) <= self::TIMESTAMP_TOLERANCE;
+	}
+
+	/**
+	 * Log a validly signed request rejected for its timestamp.
+	 *
+	 * @return void
+	 */
+	protected function logStaleTimestamp(): void {
+		// A captured request can be replayed at will, so log at most once an hour.
+		if ( get_transient( 'surecart_webhook_stale_timestamp_logged' ) ) {
+			return;
+		}
+		set_transient( 'surecart_webhook_stale_timestamp_logged', 1, HOUR_IN_SECONDS );
+
+		error_log(
+			sprintf(
+				'SureCart: webhook rejected, signed timestamp is off from the server time by %ds (tolerance: %ds). Replayed request, delayed delivery, or the server clock is off.',
+				abs( time() - (int) $this->getTimestamp() ),
+				self::TIMESTAMP_TOLERANCE
+			)
+		);
 	}
 
 	/**

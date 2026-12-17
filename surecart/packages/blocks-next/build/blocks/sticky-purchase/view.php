@@ -6,8 +6,9 @@
 			'style'                     => $style,
 			'data-wp-interactive'       => 'surecart/sticky-purchase',
 			'data-wp-class--is-visible' => 'state.isVisible',
-			'data-wp-on-window--scroll' => 'callbacks.updateStickyOffsetVariables',
-			'data-wp-on-window--resize' => 'callbacks.updateStickyOffsetVariables',
+			'data-wp-init'              => 'callbacks.onViewportChange',
+			'data-wp-on-window--scroll' => 'callbacks.onViewportChange',
+			'data-wp-on-window--resize' => 'callbacks.onViewportChange',
 			'data-wp-on--transitionend' => 'callbacks.updateStickyOffsetVariables',
 		]
 	);

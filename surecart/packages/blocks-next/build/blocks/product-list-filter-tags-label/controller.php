@@ -1,11 +1,10 @@
 <?php
 global $sc_query_id;
-$params         = \SureCart::block()->urlParams( 'products' );
-$clear_all_url  = $params->removeAllFilterArgs();
-$all_taxonomies = $params->getAllTaxonomyArgs();
+$params        = \SureCart::block()->urlParams( 'products' );
+$clear_all_url = $params->removeAllFilterArgs();
 
 // no filters, don't render this block.
-if ( empty( $all_taxonomies ) ) {
+if ( ! $params->hasActiveFilters() ) {
 	return;
 }
 

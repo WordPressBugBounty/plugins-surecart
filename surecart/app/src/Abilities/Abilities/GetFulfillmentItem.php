@@ -52,7 +52,7 @@ class GetFulfillmentItem extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function check_permission(): bool {
-		return current_user_can( 'edit_sc_orders' );
+		return current_user_can( 'read_sc_orders' );
 	}
 
 	/**

@@ -30,6 +30,8 @@ class BuyPageController extends BasePageController {
 		add_action( 'admin_bar_menu', [ $this, 'addEditProductLink' ], 99 );
 		// Add edit instant checkout template link to admin bar (FSE render path only).
 		add_action( 'admin_bar_menu', [ $this, 'addEditInstantCheckoutTemplateLink' ], 99 );
+		// Switch this product's instant checkout between test and live mode.
+		add_action( 'admin_bar_menu', [ $this, 'addModeSwitcher' ], 99 );
 		// add styles.
 		add_action( 'wp_enqueue_scripts', [ $this, 'styles' ] );
 		// add scripts.
@@ -105,6 +107,17 @@ class BuyPageController extends BasePageController {
 				'href'  => esc_url( \SureCart::getUrl()->edit( $url_key, $this->model->id ) ),
 			]
 		);
+	}
+
+	/**
+	 * Add the test/live mode switcher for this product's instant checkout.
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar The admin bar.
+	 *
+	 * @return void
+	 */
+	public function addModeSwitcher( $wp_admin_bar ) {
+		\SureCart::resolve( 'blocks.mode_switcher' )->addBuyLinkMenu( $wp_admin_bar, $this->model );
 	}
 
 	/**
@@ -254,16 +267,8 @@ class BuyPageController extends BasePageController {
 		// Block layout only when the merchant opted in; off keeps the static `web/buy` view.
 		// Block themes use the `instant-checkout` wp_template, classic themes the
 		// `instant-checkout-info` part.
-		$customizable_instant_checkout = (bool) \SureCart::settings()->get( 'customizable_instant_checkout_enabled', false );
-
-		// The block layout only supports Stripe's Payment Element; with that setting off,
-		// stay on the classic view. Not Stripe-aware: stores without Stripe fall back too.
-		if ( $customizable_instant_checkout && ! (bool) get_option( 'sc_stripe_payment_element', true ) ) {
-			$customizable_instant_checkout = false;
-		}
-
-		if ( $customizable_instant_checkout ) {
-			$template = $this->resolveInstantCheckoutTemplate();
+		if ( \SureCart\Models\BuyLink::isCustomizable() ) {
+			$template = $this->model->buyLink()->resolveTemplate();
 			if ( $template ) {
 				return $this->renderInstantCheckoutTemplate( $template );
 			}
@@ -275,25 +280,6 @@ class BuyPageController extends BasePageController {
 		$this->prepareInitialState();
 
 		return \SureCart::view( 'web/buy' )->with( $this->viewArgs( $request ) );
-	}
-
-	/**
-	 * Resolve the block template for this buy link.
-	 *
-	 * A deleted per-product template falls back to the plugin default.
-	 *
-	 * @return \WP_Block_Template|null The template, or null when none has content.
-	 */
-	protected function resolveInstantCheckoutTemplate() {
-		$buy_link      = $this->model->buyLink();
-		$template_type = $buy_link->getTemplateType();
-		$template      = get_block_template( $buy_link->getTemplateId(), $template_type );
-
-		if ( empty( $template->content ) && $buy_link->getTemplateId() !== $buy_link->getDefaultTemplateId() ) {
-			$template = get_block_template( $buy_link->getDefaultTemplateId(), $template_type );
-		}
-
-		return empty( $template->content ) ? null : $template;
 	}
 
 	/**
@@ -506,13 +492,7 @@ class BuyPageController extends BasePageController {
 	 * @return array
 	 */
 	public function widenBuyProductPostStatus( $args ): array {
-		$args    = (array) $args;
-		$post_id = $this->buyProductPostId();
-		if ( empty( $post_id ) || array_map( 'intval', (array) ( $args['post__in'] ?? [] ) ) !== [ $post_id ] ) {
-			return $args;
-		}
-		$args['post_status'] = [ 'publish', 'draft', 'sc_archived' ];
-		return $args;
+		return \SureCart\Models\BuyLink::widenProductPageQuery( $args, $this->buyProductPostId() );
 	}
 
 	/**

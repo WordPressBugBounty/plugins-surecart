@@ -1,6 +1,49 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'ai-content-builder' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/ai-content-builder',
+		'title' => 'SureCart AI Content Builder',
+		'description' => 'A page built with AI. Edit it on the page itself, or its source here. It is not made of blocks you can move.',
+		'version' => '1.0.0',
+		'category' => 'text',
+		'icon' => 'editor-code',
+		'attributes' => array(
+			'lock' => array(
+				'type' => 'object',
+				'default' => array(
+					'move' => true,
+					'remove' => true
+				)
+			),
+			'document' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'destination' => array(
+				'type' => 'string',
+				'default' => 'page'
+			)
+		),
+		'supports' => array(
+			'inserter' => false,
+			'html' => false,
+			'lock' => false,
+			'reusable' => false,
+			'customClassName' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'interactivity' => true
+		),
+		'textdomain' => 'surecart',
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
+	),
 	'buy-customer-dropdown' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -6798,6 +6841,1146 @@ return array(
 			'file:./view.js'
 		)
 	),
+	'customer-account-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-account-form',
+		'title' => 'Customer Account Form',
+		'description' => 'Lets the customer update their account email, name and display name.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-account',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-select',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard'
+		)
+	),
+	'customer-action' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-action',
+		'title' => 'Customer Action',
+		'description' => 'A button for something the customer can do with an order, plan, license or payment method, like downloading a receipt or canceling.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'button',
+			'cancel',
+			'receipt'
+		),
+		'textdomain' => 'surecart',
+		'usesContext' => array(
+			'surecart/customer/resource'
+		),
+		'attributes' => array(
+			'action' => array(
+				'type' => 'string',
+				'default' => 'view',
+				'description' => 'What the button does, from the values listed for the resource of the sc-customer-list or sc-customer-record it sits in. It renders nothing when the action does not apply to the item, e.g. Cancel on a canceled plan.'
+			),
+			'label' => array(
+				'type' => 'string'
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'fill',
+				'label' => 'Fill',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'outline',
+				'label' => 'Outline'
+			),
+			array(
+				'name' => 'link',
+				'label' => 'Link'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'wp-block-button',
+			'surecart-wp-button',
+			'surecart-dialog',
+			'surecart-spinner'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard'
+	),
+	'customer-billing-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-billing-form',
+		'title' => 'Customer Billing Form',
+		'description' => 'Lets the customer update the billing details, addresses and tax ID of the customer in the URL.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-account',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-select',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard'
+		)
+	),
+	'customer-dashboard-breadcrumbs' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-breadcrumbs',
+		'title' => 'Customer Dashboard Breadcrumbs',
+		'description' => 'The path to the current dashboard screen, such as Dashboard › Orders › Order.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'breadcrumb'
+		),
+		'textdomain' => 'surecart',
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-dashboard-content' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-content',
+		'title' => 'Customer Dashboard Content',
+		'description' => 'Shows the dashboard screen the customer opened: overview, orders, a plan and so on. Each screen is its own template part.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'multiple' => false,
+			'reusable' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'layout' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-tag',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard'
+	),
+	'customer-dashboard-logo' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-logo',
+		'title' => 'Customer Dashboard Logo',
+		'description' => 'Your store logo from SureCart settings, linked to your home page. Shows the site name when no logo is set.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'logo',
+			'brand'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'width' => array(
+				'type' => 'string',
+				'default' => '180px'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'__experimentalFontWeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-dashboard-nav-link' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-nav-link',
+		'title' => 'Customer Dashboard Link',
+		'description' => 'One link in the customer dashboard navigation: a dashboard screen, log out, back home, a custom link or a separator.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard-navigation',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'menu',
+			'link'
+		),
+		'textdomain' => 'surecart',
+		'parent' => array(
+			'surecart/customer-dashboard-navigation'
+		),
+		'usesContext' => array(
+			'surecart/customer-nav/showIcons'
+		),
+		'attributes' => array(
+			'item' => array(
+				'type' => 'string',
+				'default' => 'dashboard'
+			),
+			'label' => array(
+				'type' => 'string'
+			),
+			'url' => array(
+				'type' => 'string',
+				'description' => 'Only for item="custom": where the link goes.'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'__experimentalFontWeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-dashboard-navigation' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-navigation',
+		'title' => 'Customer Dashboard Navigation',
+		'description' => 'The customer dashboard menu. Add, remove, reorder and rename its links; tabs that integrations add show after them.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'menu',
+			'tabs'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'showIcons' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showIntegrations' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'providesContext' => array(
+			'surecart/customer-nav/showIcons' => 'showIcons'
+		),
+		'allowedBlocks' => array(
+			'surecart/customer-dashboard-nav-link'
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontWeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-dashboard-user-menu' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-dashboard-user-menu',
+		'title' => 'Customer Dashboard User Menu',
+		'description' => 'The signed-in customer\'s avatar and name, opening their Account, Billing and Log Out links.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account',
+			'avatar',
+			'log out'
+		),
+		'textdomain' => 'surecart',
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'__experimentalFontWeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-field' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-field',
+		'title' => 'Customer Field',
+		'description' => 'One detail of an order, plan, invoice or license: its number, date, status, total and so on.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'status',
+			'total',
+			'date',
+			'number'
+		),
+		'textdomain' => 'surecart',
+		'usesContext' => array(
+			'surecart/customer/resource'
+		),
+		'attributes' => array(
+			'field' => array(
+				'type' => 'string',
+				'default' => 'number',
+				'description' => 'Which detail to show, from the values listed for the resource of the sc-customer-list or sc-customer-record it sits in.'
+			),
+			'label' => array(
+				'type' => 'string'
+			),
+			'showLabel' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'Show the field\'s translated label beside its value, for label and value rows on a record. Leave it off in table-style list rows.'
+			),
+			'tagName' => array(
+				'type' => 'string',
+				'default' => 'div',
+				'enum' => array(
+					'div',
+					'span',
+					'p',
+					'h1',
+					'h2',
+					'h3',
+					'h4',
+					'h5',
+					'h6'
+				)
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalLetterSpacing' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-tag',
+			'surecart-product-line-item'
+		)
+	),
+	'customer-list' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-list',
+		'title' => 'Customer List',
+		'description' => 'A list of the customer\'s orders, plans, invoices, downloads or licenses, with a heading, empty message and pagination.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'orders',
+			'subscriptions',
+			'invoices',
+			'licenses',
+			'downloads'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'resource' => array(
+				'type' => 'string',
+				'default' => 'order',
+				'description' => 'What the list shows. Its sc-customer-field and sc-customer-action children take the values listed for this resource.'
+			),
+			'title' => array(
+				'type' => 'string'
+			),
+			'showTitle' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'emptyMessage' => array(
+				'type' => 'string'
+			),
+			'perPage' => array(
+				'type' => 'number',
+				'default' => 10
+			),
+			'paginate' => array(
+				'type' => 'boolean',
+				'default' => true,
+				'description' => 'Show previous and next links when there are more items than per-page. Keep one paginated list per screen: they share the page number.'
+			),
+			'viewAll' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'Link the heading to the full list screen. For short lists on the overview.'
+			),
+			'hideWhenEmpty' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'Render nothing, heading included, when there are no items, instead of the empty message.'
+			),
+			'forRecord' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'Only the items of the record the screen shows, e.g. the files of the download on the download screen. Empty on a screen without a record.'
+			)
+		),
+		'providesContext' => array(
+			'surecart/customer/resource' => 'resource',
+			'surecart/customer/perPage' => 'perPage',
+			'surecart/customer/paginate' => 'paginate',
+			'surecart/customer/forRecord' => 'forRecord'
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'layout' => array(
+				'default' => array(
+					'type' => 'flex',
+					'orientation' => 'vertical',
+					'justifyContent' => 'stretch'
+				),
+				'allowSwitching' => false
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'shadow' => true
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-alert'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard'
+	),
+	'customer-list-template' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-list-template',
+		'title' => 'Customer List Item',
+		'description' => 'The layout of one list item. Repeats for each order, plan, invoice and so on.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'textdomain' => 'surecart',
+		'ancestor' => array(
+			'surecart/customer-list'
+		),
+		'usesContext' => array(
+			'surecart/customer/resource',
+			'surecart/customer/perPage',
+			'surecart/customer/paginate',
+			'surecart/customer/forRecord'
+		),
+		'attributes' => array(
+			'linkToItem' => array(
+				'type' => 'boolean',
+				'default' => true,
+				'description' => 'Make each row a link to its item\'s screen, when the resource has one. Turn it off for rows whose actions are the point, like payment methods.'
+			)
+		),
+		'supports' => array(
+			'inserter' => false,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner'
+		)
+	),
+	'customer-login' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-login',
+		'title' => 'Customer Login',
+		'description' => 'Sign in with a password or a code sent by email. Shows on the customer dashboard to signed-out visitors.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-account',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-select',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard-login'
+		)
+	),
+	'customer-password-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-password-form',
+		'title' => 'Customer Password Form',
+		'description' => 'Lets the customer change their account password.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-account',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-select',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard',
+			'@surecart/customer-dashboard-login'
+		)
+	),
+	'customer-password-nag' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-password-nag',
+		'title' => 'Customer Password Reminder',
+		'description' => 'Reminds customers whose account was created at checkout to set a password.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'account'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-account',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-select',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard',
+			'@surecart/customer-dashboard-login'
+		)
+	),
+	'customer-payment-method-add' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-payment-method-add',
+		'title' => 'Add Payment Method',
+		'description' => 'Lets the customer save a new card, PayPal or other payment method with your store\'s payment processors. As a link, it is the button to that screen.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'payment method',
+			'card',
+			'paypal'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'linkOnly' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'Render a link to the add payment method screen instead of the form.'
+			),
+			'label' => array(
+				'type' => 'string'
+			),
+			'showTitle' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-payment-method',
+			'surecart-alert',
+			'surecart-tag',
+			'surecart-radio-checkbox',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard-payment-method'
+	),
+	'customer-record' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-record',
+		'title' => 'Customer Record',
+		'description' => 'One order, plan, license or download the URL points at. Fields and actions inside it show that record.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'order',
+			'subscription',
+			'license'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'resource' => array(
+				'type' => 'string',
+				'default' => 'order',
+				'description' => 'The kind of record the screen opens. Renders nothing when the URL points at another kind.'
+			),
+			'showTitle' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'providesContext' => array(
+			'surecart/customer/resource' => 'resource'
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'layout' => array(
+				'default' => array(
+					'type' => 'flex',
+					'orientation' => 'vertical',
+					'justifyContent' => 'stretch'
+				),
+				'allowSwitching' => false
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'shadow' => true
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-alert'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard'
+	),
 	'customer-saved-items' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -6806,7 +7989,6 @@ return array(
 		'description' => 'The shopper\'s saved items: a short overview, or the full list with their lists.',
 		'version' => '1.0.0',
 		'category' => 'surecart-customer-dashboard',
-		'icon' => 'heart',
 		'keywords' => array(
 			'saved',
 			'wishlist',
@@ -6820,7 +8002,7 @@ return array(
 				'name' => 'full',
 				'title' => 'Saved Items',
 				'description' => 'The shopper\'s saved items with their lists. For the Saved Items page or the dashboard\'s Saved tab.',
-				'icon' => 'heart',
+				'icon' => 'star-filled',
 				'attributes' => array(
 					'show_all' => true
 				),
@@ -6836,7 +8018,7 @@ return array(
 				'name' => 'overview',
 				'title' => 'Saved Items Overview',
 				'description' => 'A short preview of the shopper\'s saved items with a View all link. For the dashboard home.',
-				'icon' => 'heart',
+				'icon' => 'star-empty',
 				'attributes' => array(
 					'show_all' => false
 				),
@@ -6855,7 +8037,33 @@ return array(
 			),
 			'show_all' => array(
 				'type' => 'boolean',
-				'default' => false
+				'default' => false,
+				'description' => 'The full list with the shopper\'s lists, bulk actions and count, as on the "saved" screen. Off, a short overview, as on "home".'
+			),
+			'viewAll' => array(
+				'type' => 'boolean',
+				'default' => false,
+				'description' => 'On the overview, link to the full list.'
+			),
+			'showTitle' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'perPage' => array(
+				'type' => 'number',
+				'default' => 4,
+				'description' => 'How many items the overview shows.'
+			),
+			'emptyMessage' => array(
+				'type' => 'string'
+			),
+			'listsLabel' => array(
+				'type' => 'string',
+				'description' => 'Heading of the lists column on the full list.'
+			),
+			'newListLabel' => array(
+				'type' => 'string',
+				'description' => 'Label of the button that creates a list.'
 			)
 		),
 		'supports' => array(
@@ -6868,8 +8076,16 @@ return array(
 			),
 			'color' => array(
 				'text' => true,
-				'background' => true
+				'background' => true,
+				'link' => true
 			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'shadow' => true,
 			'typography' => array(
 				'fontSize' => true,
 				'lineHeight' => true
@@ -6899,6 +8115,283 @@ return array(
 		'viewScriptModule' => array(
 			'@surecart/saved-items'
 		)
+	),
+	'customer-subscription-cancel' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-subscription-cancel',
+		'title' => 'Cancel Plan',
+		'description' => 'Lets the customer cancel their plan, with the store\'s cancellation survey and retention offer when turned on.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'subscription',
+			'cancel',
+			'plan'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'multiple' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-subscription',
+			'surecart-alert',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-label',
+			'surecart-radio-checkbox',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard-subscription'
+	),
+	'customer-subscription-change' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-subscription-change',
+		'title' => 'Customer Plan Change',
+		'description' => 'The steps of changing a plan: choosing a variation or amount when needed, then a preview of the new plan with proration, quantity and coupon before confirming.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'subscription',
+			'upgrade',
+			'proration',
+			'plan'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'confirmText' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'multiple' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-plan-change',
+			'surecart-choice',
+			'surecart-radio-checkbox',
+			'surecart-form-control',
+			'surecart-form-group',
+			'surecart-input-group',
+			'surecart-tag',
+			'surecart-alert',
+			'surecart-product-line-item',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard',
+			'@surecart/customer-dashboard-plan-change'
+		)
+	),
+	'customer-subscription-payment' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-subscription-payment',
+		'title' => 'Customer Plan Payment Method',
+		'description' => 'Lets the customer choose which saved or manual payment method pays for a plan, or add a new one.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'subscription',
+			'payment method',
+			'card'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			),
+			'buttonText' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'multiple' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-plan-change',
+			'surecart-choice',
+			'surecart-radio-checkbox',
+			'surecart-tag',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => array(
+			'@surecart/customer-dashboard',
+			'@surecart/customer-dashboard-plan-change'
+		)
+	),
+	'customer-subscription-switch' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/customer-subscription-switch',
+		'title' => 'Customer Plan Switcher',
+		'description' => 'Lets the customer pick another price or product of their plan\'s product group to switch to.',
+		'version' => '1.0.0',
+		'category' => 'surecart-customer-dashboard',
+		'keywords' => array(
+			'customer',
+			'dashboard',
+			'subscription',
+			'upgrade',
+			'downgrade',
+			'plan'
+		),
+		'textdomain' => 'surecart',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string'
+			),
+			'buttonText' => array(
+				'type' => 'string'
+			),
+			'filterAbove' => array(
+				'type' => 'number',
+				'default' => 4,
+				'description' => 'Show product filters once there are more prices than this.'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'reusable' => false,
+			'multiple' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-theme-base',
+			'surecart-customer-dashboard',
+			'surecart-button',
+			'surecart-button-reset',
+			'surecart-spinner',
+			'surecart-customer-dashboard-plan-change',
+			'surecart-choice',
+			'surecart-radio-checkbox',
+			'surecart-tag',
+			'surecart-alert',
+			'wp-block-button',
+			'surecart-wp-button'
+		),
+		'viewScript' => array(
+			'wp-url',
+			'wp-api-fetch'
+		),
+		'viewScriptModule' => '@surecart/customer-dashboard'
 	),
 	'icon' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -7897,7 +9390,8 @@ return array(
 			'postId'
 		),
 		'ancestor' => array(
-			'surecart/product-list'
+			'surecart/product-list',
+			'surecart/product-list-related'
 		),
 		'attributes' => array(
 			'sizing' => array(
@@ -8366,7 +9860,8 @@ return array(
 			'surecart/product-list/limit' => 'limit',
 			'surecart/product-list/offset' => 'offset',
 			'surecart/product-list/type' => 'type',
-			'surecart/product-list/ids' => 'ids'
+			'surecart/product-list/ids' => 'ids',
+			'surecart/product-list/collection_id' => 'collection_id'
 		),
 		'attributes' => array(
 			'ids' => array(
@@ -8444,7 +9939,8 @@ return array(
 			
 		),
 		'ancestor' => array(
-			'surecart/product-list'
+			'surecart/product-list',
+			'surecart/product-list-related'
 		),
 		'attributes' => array(
 			
@@ -8496,7 +9992,28 @@ return array(
 			'taxonomy' => array(
 				'type' => 'string',
 				'default' => 'sc_collection'
+			),
+			'source' => array(
+				'type' => 'string',
+				'enum' => array(
+					'taxonomy',
+					'variant_option'
+				)
+			),
+			'variantOption' => array(
+				'type' => 'string'
+			),
+			'showCount' => array(
+				'type' => 'boolean',
+				'default' => true
 			)
+		),
+		'usesContext' => array(
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
 		),
 		'supports' => array(
 			'interactivity' => true,
@@ -8538,7 +10055,9 @@ return array(
 			
 		),
 		'usesContext' => array(
-			'surecart/checkbox/name'
+			'surecart/checkbox',
+			'surecart/checkbox/name',
+			'surecart/filter/showCount'
 		),
 		'ancestor' => array(
 			'surecart/product-list-filter-checkboxes-template'
@@ -8589,10 +10108,34 @@ return array(
 			'taxonomy' => array(
 				'type' => 'string',
 				'default' => 'sc_collection'
+			),
+			'source' => array(
+				'type' => 'string',
+				'enum' => array(
+					'taxonomy',
+					'variant_option'
+				)
+			),
+			'variantOption' => array(
+				'type' => 'string'
+			),
+			'showCount' => array(
+				'type' => 'boolean',
+				'default' => true
 			)
 		),
 		'providesContext' => array(
-			'taxonomySlug' => 'taxonomy'
+			'taxonomySlug' => 'taxonomy',
+			'surecart/filter/source' => 'source',
+			'surecart/filter/variantOption' => 'variantOption',
+			'surecart/filter/showCount' => 'showCount'
+		),
+		'usesContext' => array(
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
 		),
 		'supports' => array(
 			'interactivity' => true,
@@ -8636,7 +10179,10 @@ return array(
 			'surecart/product-list-filter-checkboxes'
 		),
 		'usesContext' => array(
-			'taxonomySlug'
+			'taxonomySlug',
+			'surecart/filter/source',
+			'surecart/filter/variantOption',
+			'surecart/filter/isAllOptions'
 		),
 		'attributes' => array(
 			'label' => array(
@@ -8685,7 +10231,15 @@ return array(
 			'surecart/product-list-filter-checkboxes'
 		),
 		'usesContext' => array(
-			'taxonomySlug'
+			'taxonomySlug',
+			'surecart/filter/source',
+			'surecart/filter/variantOption',
+			'surecart/filter/showCount',
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
 		),
 		'supports' => array(
 			'interactivity' => true,
@@ -8730,6 +10284,309 @@ return array(
 		'style' => array(
 			'file:./style-index.css'
 		)
+	),
+	'product-list-filter-price' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-list-filter-price',
+		'title' => 'Price Filter',
+		'description' => 'Let shoppers narrow the product list to a price range.',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-list',
+		'keywords' => array(
+			'price',
+			'range',
+			'slider',
+			'filter'
+		),
+		'example' => array(
+			
+		),
+		'ancestor' => array(
+			'surecart/product-list'
+		),
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string'
+			),
+			'showLabel' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'usesContext' => array(
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
+		),
+		'variations' => array(
+			array(
+				'name' => 'inputs',
+				'title' => 'Price Filter (Inputs)',
+				'description' => 'From and To price fields with an Apply button.',
+				'isDefault' => true,
+				'innerBlocks' => array(
+					array(
+						'surecart/product-list-filter-price-fields'
+					),
+					array(
+						'surecart/product-list-filter-price-apply'
+					)
+				),
+				'scope' => array(
+					'inserter'
+				)
+			),
+			array(
+				'name' => 'slider',
+				'title' => 'Price Filter (Slider)',
+				'description' => 'A price slider with From and To fields. The list updates as shoppers slide or type.',
+				'innerBlocks' => array(
+					array(
+						'surecart/product-list-filter-price-slider'
+					),
+					array(
+						'surecart/product-list-filter-price-fields'
+					)
+				),
+				'scope' => array(
+					'inserter'
+				)
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'spacing' => array(
+				'padding' => true,
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'enableContrastChecker' => true
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'surecart-form-control',
+			'surecart-input-group',
+			'file:./style-index.css'
+		)
+	),
+	'product-list-filter-price-apply' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-list-filter-price-apply',
+		'title' => 'Price Apply Button',
+		'description' => 'Applies the price range. Without it, typed amounts apply on a pause.',
+		'version' => '1.0.0',
+		'icon' => 'button',
+		'category' => 'surecart-product-list',
+		'parent' => array(
+			'surecart/product-list-filter-price'
+		),
+		'attributes' => array(
+			'text' => array(
+				'type' => 'string'
+			),
+			'width' => array(
+				'type' => 'number',
+				'default' => 100
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false,
+			'spacing' => array(
+				'__experimentalSkipSerialization' => true,
+				'padding' => array(
+					'horizontal',
+					'vertical'
+				),
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			),
+			'color' => array(
+				'__experimentalSkipSerialization' => true,
+				'gradients' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'__experimentalSelector' => '.wp-block-button .wp-block-button__link',
+			'typography' => array(
+				'fontSize' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalSkipSerialization' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalSkipSerialization' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => true,
+					'radius' => true,
+					'style' => true,
+					'width' => true
+				)
+			),
+			'__experimentalStyle' => array(
+				'variations' => array(
+					'outline' => array(
+						'border' => array(
+							'color' => 'currentColor',
+							'width' => '2px',
+							'style' => 'solid'
+						),
+						'color' => array(
+							'text' => 'currentColor',
+							'gradient' => 'transparent none'
+						)
+					)
+				)
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'fill',
+				'label' => 'Fill',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'outline',
+				'label' => 'Outline'
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => array(
+			'surecart-wp-button'
+		),
+		'style' => array(
+			'surecart-wp-buttons',
+			'surecart-wp-button',
+			'wp-block-button'
+		)
+	),
+	'product-list-filter-price-fields' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-list-filter-price-fields',
+		'title' => 'Price From and To',
+		'description' => 'From and To fields for an exact price range. Shoppers apply them with Enter, the Apply button, or a pause when there is no button.',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-list',
+		'keywords' => array(
+			'price',
+			'from',
+			'to',
+			'range'
+		),
+		'parent' => array(
+			'surecart/product-list-filter-price'
+		),
+		'attributes' => array(
+			'minLabel' => array(
+				'type' => 'string'
+			),
+			'maxLabel' => array(
+				'type' => 'string'
+			)
+		),
+		'usesContext' => array(
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js'
+	),
+	'product-list-filter-price-slider' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-list-filter-price-slider',
+		'title' => 'Price Slider',
+		'description' => 'A two-handle slider for the price range. Applies a moment after shoppers let go.',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-list',
+		'keywords' => array(
+			'price',
+			'range',
+			'slider'
+		),
+		'parent' => array(
+			'surecart/product-list-filter-price'
+		),
+		'attributes' => array(
+			'accentColor' => array(
+				'type' => 'string'
+			)
+		),
+		'usesContext' => array(
+			'query',
+			'surecart/product-list/limit',
+			'surecart/product-list/type',
+			'surecart/product-list/ids',
+			'surecart/product-list/collection_id'
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'html' => false,
+			'color' => array(
+				'text' => false,
+				'background' => false,
+				'link' => false,
+				'__experimentalDefaultControls' => array(
+					'background' => false,
+					'text' => false
+				)
+			),
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				)
+			),
+			'typography' => array(
+				'fontSize' => true
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js'
 	),
 	'product-list-filter-tag' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -8989,7 +10846,8 @@ return array(
 		'category' => 'surecart',
 		'description' => 'Contains the block elements used to render content when no products are found.',
 		'ancestor' => array(
-			'surecart/product-list'
+			'surecart/product-list',
+			'surecart/product-list-related'
 		),
 		'textdomain' => 'surecart',
 		'usesContext' => array(
@@ -9549,7 +11407,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'surecart/product-media',
 		'title' => 'Product Media',
-		'description' => 'A container to display the product media',
+		'description' => 'The product\'s images and video, as a slider with thumbnails or as a gallery.',
 		'category' => 'surecart-product-page',
 		'keywords' => array(
 			'image',
@@ -10032,6 +11890,11 @@ return array(
 		'attributes' => array(
 			'highlight_border' => array(
 				'type' => 'string'
+			),
+			'for' => array(
+				'type' => 'string',
+				'default' => '',
+				'description' => 'Limit this row to some of the product\'s prices: `recurring`, `one-time`, or a price id. Omit it and the row renders for every price. Give the chooser one row per kind when a subscription needs different content from a one-off — a price no row names renders nothing.'
 			)
 		),
 		'supports' => array(
@@ -10490,7 +12353,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'surecart/product-quick-view',
 		'title' => 'Product Quick Add',
-		'description' => 'Display the product quick add button.',
+		'description' => 'Modal container for the product quick view. Renders nothing visible on its own — surecart/product-quick-view-button is what opens it.',
 		'version' => '1.0.0',
 		'category' => 'surecart-product-list',
 		'example' => array(
@@ -13769,7 +15632,8 @@ return array(
 			'surecart/product-page',
 			'surecart/product-quick-view',
 			'surecart/product-review-list',
-			'surecart/sticky-purchase'
+			'surecart/sticky-purchase',
+			'surecart/product-template'
 		),
 		'usesContext' => array(
 			'postId'
@@ -14433,6 +16297,45 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css'
 	),
+	'product-selected-price-name' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-selected-price-name',
+		'title' => 'Selected Price Name',
+		'description' => 'Displays the name of the currently selected price, such as "Subscribe & Save".',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-page',
+		'icon' => 'tag',
+		'ancestor' => array(
+			'surecart/product-page',
+			'surecart/product-quick-view',
+			'surecart/sticky-purchase'
+		),
+		'example' => array(
+			'attributes' => array(
+				
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'anchor' => true,
+			'color' => array(
+				'text' => true,
+				'background' => false,
+				'__experimentalDefaultControls' => array(
+					'text' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'textdomain' => 'surecart',
+		'render' => 'file:./view.php',
+		'editorScript' => 'file:./index.js'
+	),
 	'product-selected-price-scratch-amount' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -14675,7 +16578,8 @@ return array(
 			)
 		),
 		'ancestor' => array(
-			'surecart/product-list'
+			'surecart/product-list',
+			'surecart/product-list-related'
 		),
 		'usesContext' => array(
 			'query',
@@ -14748,7 +16652,8 @@ return array(
 			
 		),
 		'ancestor' => array(
-			'surecart/product-list'
+			'surecart/product-list',
+			'surecart/product-list-related'
 		),
 		'attributes' => array(
 			
@@ -14878,7 +16783,11 @@ return array(
 		),
 		'usesContext' => array(
 			'surecart/productVariantPill/name',
-			'surecart/productVariantPill/selected'
+			'surecart/productVariantPill/selected',
+			'surecart/variantOption/value',
+			'surecart/variantOption/name',
+			'value',
+			'name'
 		),
 		'attributes' => array(
 			'highlight_text' => array(
@@ -14935,12 +16844,130 @@ return array(
 			'file:./style-index.css'
 		)
 	),
+	'product-variant-pill-image' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-variant-pill-image',
+		'title' => 'Pill Image',
+		'description' => 'The gallery image tagged with this variant option value, as an image swatch.',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-page',
+		'ancestor' => array(
+			'surecart/product-variant-pill'
+		),
+		'usesContext' => array(
+			'surecart/variantOption/value',
+			'surecart/variantOption/image'
+		),
+		'attributes' => array(
+			'size' => array(
+				'type' => 'string',
+				'enum' => array(
+					'thumbnail',
+					'medium',
+					'medium_large',
+					'large'
+				),
+				'default' => 'thumbnail',
+				'description' => 'Which registered image size to load. `thumbnail` for a small chip, `medium` or larger for a card-sized swatch.'
+			),
+			'sizing' => array(
+				'type' => 'string',
+				'enum' => array(
+					'cover',
+					'contain'
+				),
+				'default' => 'cover',
+				'description' => '`cover` fills the swatch and crops; `contain` fits the whole image inside it.'
+			),
+			'width' => array(
+				'type' => 'string',
+				'description' => 'Any CSS length, e.g. `72px`. Set width and height together for a fixed chip.'
+			),
+			'height' => array(
+				'type' => 'string',
+				'description' => 'Any CSS length, e.g. `72px`.'
+			),
+			'aspectRatio' => array(
+				'type' => 'string',
+				'description' => 'Any CSS aspect-ratio, e.g. `1` or `4/3`. Use it instead of height to keep swatches square as they scale.'
+			)
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'inserter' => false,
+			'anchor' => true,
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'radius' => true
+				)
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./view.php',
+		'style' => array(
+			'file:./style-index.css'
+		)
+	),
+	'product-variant-pill-label' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'surecart/product-variant-pill-label',
+		'title' => 'Pill Label',
+		'description' => 'The variant option value a pill selects, as text.',
+		'version' => '1.0.0',
+		'category' => 'surecart-product-page',
+		'ancestor' => array(
+			'surecart/product-variant-pill'
+		),
+		'usesContext' => array(
+			'surecart/variantOption/value',
+			'surecart/productVariantPill/name'
+		),
+		'supports' => array(
+			'interactivity' => true,
+			'inserter' => false,
+			'anchor' => true,
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			)
+		),
+		'textdomain' => 'surecart',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./view.php'
+	),
 	'product-variant-pills' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'surecart/product-variant-pills',
 		'title' => 'Variants Selector',
-		'description' => 'Display product variants as pills selector.',
+		'description' => 'Lets a shopper choose a variant. Each option shows as pills, or as a dropdown when that option is set to one in the product\'s variant settings.',
 		'version' => '1.0.0',
 		'category' => 'surecart-product-page',
 		'ancestor' => array(
@@ -15236,7 +17263,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'surecart/sticky-purchase',
 		'title' => 'Sticky purchase',
-		'description' => 'Display the sticky purchase.',
+		'description' => 'A purchase bar fixed to the bottom of the screen. It reveals itself once the page\'s buy button scrolls out of view.',
 		'version' => '1.0.0',
 		'example' => array(
 			

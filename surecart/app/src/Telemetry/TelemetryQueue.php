@@ -74,22 +74,24 @@ class TelemetryQueue {
 	 * @param string $token        The claim token.
 	 * @param int    $limit        Max rows to claim.
 	 * @param int    $lease        Lease length in seconds.
-	 * @param bool   $ignore_delay Also claim unleased rows that aren't ready yet. Only for a last-chance flush.
+	 * @param bool   $ignore_delay Also claim unleased rows that aren't ready yet.
+	 * @param bool   $fresh_only   With $ignore_delay, leave rows that are backing off after a failed attempt.
 	 *
 	 * @return array Rows with id, event, payload, occurred_at and attempts.
 	 */
-	public function claim( string $token, int $limit = 100, int $lease = 300, bool $ignore_delay = false ): array {
+	public function claim( string $token, int $limit = 100, int $lease = 300, bool $ignore_delay = false, bool $fresh_only = false ): array {
 		$rows = $this->run(
-			function ( $wpdb ) use ( $token, $limit, $lease, $ignore_delay ) {
+			function ( $wpdb ) use ( $token, $limit, $lease, $ignore_delay, $fresh_only ) {
 				$now     = time();
 				$claimed = $wpdb->query(
 					$wpdb->prepare(
-						'UPDATE %i SET claim_token = %s, available_at = %d WHERE available_at <= %d OR ( 1 = %d AND claim_token IS NULL ) ORDER BY id LIMIT %d',
+						'UPDATE %i SET claim_token = %s, available_at = %d WHERE available_at <= %d OR ( 1 = %d AND claim_token IS NULL AND attempts <= %d ) ORDER BY id LIMIT %d',
 						$this->table->getName(),
 						$token,
 						$now + $lease,
 						$now,
 						$ignore_delay ? 1 : 0,
+						$fresh_only ? 0 : PHP_INT_MAX,
 						$limit
 					)
 				);

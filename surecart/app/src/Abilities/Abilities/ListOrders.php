@@ -45,7 +45,7 @@ class ListOrders extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or search orders. Filter by status (paid, processing, draft, payment_failed, void, canceled, requires_approval) and customer. Use canceled for orders shown as Canceled in the dashboard; it is applied as void in the API. Each order already includes checkout.email, checkout.name, and checkout.discount with its promotion/coupon (code at checkout.discount.promotion.code) — do NOT call get-order per order just to read buyer or coupon info. Use get-order only for full line-item detail. To find orders by any other attribute (e.g. a coupon or promotion code, when the filter schema supports it), do NOT paginate through this list — call get-orders-filter-schema then filter-orders instead. Only known parameters are accepted: status, customer, page, per_page.';
+		return 'Use this to browse or search orders. Filter by status (paid, processing, draft, payment_failed, void, canceled, requires_approval) and customer_id. Use canceled for orders shown as Canceled in the dashboard; it is applied as void in the API. Each order already includes checkout.email, checkout.name, and checkout.discount with its promotion/coupon (code at checkout.discount.promotion.code) — do NOT call get-order per order just to read buyer or coupon info. Use get-order only for full line-item detail. To find orders by any other attribute (e.g. a coupon or promotion code, when the filter schema supports it), do NOT paginate through this list — call get-orders-filter-schema then filter-orders instead. Test orders (numbered TEST-…) come back alongside live ones unless you pass live_mode. Only known parameters are accepted: status, customer_id, live_mode, page, per_page.';
 	}
 
 	/**
@@ -72,6 +72,10 @@ class ListOrders extends AbstractAbility {
 				'customer_id' => array(
 					'type'        => 'string',
 					'description' => __( 'Filter by customer ID.', 'surecart' ),
+				),
+				'live_mode'   => array(
+					'type'        => 'boolean',
+					'description' => __( 'true for live orders only, false for test orders only. Leave it out to get both; each order carries its own live_mode.', 'surecart' ),
 				),
 				'page'        => array(
 					'type'        => 'integer',
@@ -126,7 +130,7 @@ class ListOrders extends AbstractAbility {
 	 * @param array $input The input data.
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();
@@ -141,11 +145,16 @@ class ListOrders extends AbstractAbility {
 				);
 			}
 			// Align with admin orders list: UI "canceled" maps to API status void.
-			$args['status'] = 'canceled' === $status ? 'void' : $status;
+			// The API filters on status[]; a plain string is ignored and every order comes back.
+			$args['status'] = array( 'canceled' === $status ? 'void' : $status );
 		}
 
 		if ( ! empty( $input['customer_id'] ) ) {
 			$args['customer_ids'] = array( sanitize_text_field( $input['customer_id'] ) );
+		}
+
+		if ( isset( $input['live_mode'] ) ) {
+			$args['live_mode'] = (bool) $input['live_mode'];
 		}
 
 		$orders = Order::where( $args )->with( array( 'checkout', 'checkout.discount', 'discount.promotion', 'discount.coupon' ) )->paginate(

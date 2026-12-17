@@ -27,7 +27,7 @@ class CreateFulfillment extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Create a new fulfillment record for a SureCart order. Includes tracking number, carrier, and fulfillment items specifying which line items and quantities are being fulfilled.', 'surecart' );
+		return __( 'Create a new fulfillment record for a SureCart order. Includes tracking numbers and links, and fulfillment items specifying which line items and quantities are being fulfilled.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class CreateFulfillment extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Requires an order ID. Include fulfillment_items to specify which line items and quantities are being fulfilled. Set tracking_number and tracking_carrier for shipment tracking. Each call creates a new fulfillment.';
+		return 'Requires an order ID. Include fulfillment_items to specify which line items and quantities are being fulfilled. For shipment tracking pass trackings, an array of { number, url }. Each call creates a new fulfillment.';
 	}
 
 	/**
@@ -68,6 +68,7 @@ class CreateFulfillment extends AbstractAbility {
 				),
 				'shipment_status'       => array(
 					'type'        => 'string',
+					'enum'        => array( 'unshippable', 'unshipped', 'shipped', 'delivered' ),
 					'description' => __( 'Initial shipment status: unshippable, unshipped, shipped, or delivered.', 'surecart' ),
 				),
 				'notifications_enabled' => array(

@@ -14,11 +14,35 @@
     "taxonomy": {
       "type": "string",
       "default": "sc_collection"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "taxonomy",
+        "variant_option"
+      ]
+    },
+    "variantOption": {
+      "type": "string"
+    },
+    "showCount": {
+      "type": "boolean",
+      "default": true
     }
   },
   "providesContext": {
-    "taxonomySlug": "taxonomy"
+    "taxonomySlug": "taxonomy",
+    "surecart/filter/source": "source",
+    "surecart/filter/variantOption": "variantOption",
+    "surecart/filter/showCount": "showCount"
   },
+  "usesContext": [
+    "query",
+    "surecart/product-list/limit",
+    "surecart/product-list/type",
+    "surecart/product-list/ids",
+    "surecart/product-list/collection_id"
+  ],
   "supports": {
     "interactivity": true,
     "layout": {

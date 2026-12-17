@@ -6,7 +6,6 @@
   "description": "The shopper's saved items: a short overview, or the full list with their lists.",
   "version": "1.0.0",
   "category": "surecart-customer-dashboard",
-  "icon": "heart",
   "keywords": [
     "saved",
     "wishlist",
@@ -20,7 +19,7 @@
       "name": "full",
       "title": "Saved Items",
       "description": "The shopper's saved items with their lists. For the Saved Items page or the dashboard's Saved tab.",
-      "icon": "heart",
+      "icon": "star-filled",
       "attributes": {
         "show_all": true
       },
@@ -36,7 +35,7 @@
       "name": "overview",
       "title": "Saved Items Overview",
       "description": "A short preview of the shopper's saved items with a View all link. For the dashboard home.",
-      "icon": "heart",
+      "icon": "star-empty",
       "attributes": {
         "show_all": false
       },
@@ -55,7 +54,33 @@
     },
     "show_all": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "The full list with the shopper's lists, bulk actions and count, as on the \"saved\" screen. Off, a short overview, as on \"home\"."
+    },
+    "viewAll": {
+      "type": "boolean",
+      "default": false,
+      "description": "On the overview, link to the full list."
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "perPage": {
+      "type": "number",
+      "default": 4,
+      "description": "How many items the overview shows."
+    },
+    "emptyMessage": {
+      "type": "string"
+    },
+    "listsLabel": {
+      "type": "string",
+      "description": "Heading of the lists column on the full list."
+    },
+    "newListLabel": {
+      "type": "string",
+      "description": "Label of the button that creates a list."
     }
   },
   "supports": {
@@ -68,8 +93,16 @@
     ],
     "color": {
       "text": true,
-      "background": true
+      "background": true,
+      "link": true
     },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true,
     "typography": {
       "fontSize": true,
       "lineHeight": true

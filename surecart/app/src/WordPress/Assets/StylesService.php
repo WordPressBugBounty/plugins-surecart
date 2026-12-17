@@ -105,7 +105,7 @@ class StylesService {
 	}
 
 	/**
-	 * Add inline brand styles to theme.
+	 * Point SureCart's accent tokens at the user's WordPress admin color scheme.
 	 *
 	 * @param string $handle The handle to add the styles to.
 	 *
@@ -114,20 +114,33 @@ class StylesService {
 	public function addInlineAdminColors( $handle ) {
 		ob_start();
 		?>
-		:root:root {
-			--wp-admin-theme-color: #007cba;
-			--wp-admin-theme-color-darker-10: #1f63a0;
-			--wp-admin-theme-color-darker-20: #1a5080;
-			--wp-components-color-accent: var(--wp-admin-theme-color);
-			--wp-components-color-accent-darker-10: var(--wp-admin-theme-color-darker-10);
-			--wp-components-color-accent-darker-20: var(--wp-admin-theme-color-darker-20);
-			--sc-color-primary-500: var(--wp-admin-theme-color);
-			--sc-focus-ring-color-primary: var(
-				--wp-admin-theme-color
-			);
-			--sc-input-border-color-focus: var(
-				--wp-admin-theme-color
-			);
+		/* Core owns --wp-admin-theme-color and declares it per scheme on
+			body.admin-color-*, so we only alias it, and on body: on the html
+			element the alias would resolve before the scheme applies.
+			Fallbacks are core's pre-7.0 button colors for screens that load
+			no scheme variables. */
+		body {
+			--sc-color-primary-500: var(--wp-admin-theme-color, #2271b1);
+			--sc-color-primary-600: var(--wp-admin-theme-color-darker-10, #135e96);
+			--sc-color-primary-700: var(--wp-admin-theme-color-darker-20, #0a4b78);
+			--sc-focus-ring-color-primary: var(--wp-admin-theme-color, #2271b1);
+			--sc-input-border-color-focus: var(--wp-admin-theme-color, #2271b1);
+			--sc-color-primary-text: #fff;
+
+			/* design-tokens.css pins these to #3858e9 on :root (case: gutenberg is enabled.) */
+			--wpds-color-background-interactive-brand-strong: var(--sc-color-primary-500);
+			--wpds-color-background-interactive-brand-strong-active: var(--sc-color-primary-600);
+			--wpds-color-background-interactive-brand-weak-active: color-mix(in srgb, var(--sc-color-primary-500) 12%, #fff);
+			--wpds-color-background-thumb-brand: var(--sc-color-primary-500);
+			--wpds-color-background-thumb-brand-active: var(--sc-color-primary-600);
+			--wpds-color-background-surface-brand: color-mix(in srgb, var(--sc-color-primary-500) 8%, #fff);
+			--wpds-color-foreground-interactive-brand: var(--sc-color-primary-500);
+			--wpds-color-foreground-interactive-brand-active: var(--sc-color-primary-700);
+			--wpds-color-stroke-interactive-brand: var(--sc-color-primary-500);
+			--wpds-color-stroke-interactive-brand-active: var(--sc-color-primary-600);
+			--wpds-color-stroke-surface-brand: color-mix(in srgb, var(--sc-color-primary-500) 35%, #fff);
+			--wpds-color-stroke-surface-brand-strong: var(--sc-color-primary-500);
+			--wpds-color-stroke-focus: var(--sc-focus-ring-color-primary);
 		}
 		<?php
 
@@ -153,6 +166,13 @@ class StylesService {
 			the neutral list screens sharing the document. */
 		body.sc-brand-ui {
 			--sc-color-primary-500: var(--sc-color-brand-primary);
+			--sc-color-primary-600: color-mix(in srgb, var(--sc-color-brand-primary) 90%, #000);
+			--sc-color-primary-700: color-mix(in srgb, var(--sc-color-brand-primary) 75%, #000);
+			/* @wordpress/components paint selected/active states from these;
+				--wp-admin-theme-color stays the user's scheme (focus rings). */
+			--wp-components-color-accent: var(--sc-color-brand-primary);
+			--wp-components-color-accent-darker-10: var(--sc-color-primary-600);
+			--wp-components-color-accent-darker-20: var(--sc-color-primary-700);
 			--sc-focus-ring-color-primary: var(--sc-color-brand-primary);
 			--sc-input-border-color-focus: var(--sc-color-brand-primary);
 			--sc-color-gray-900: var(--sc-color-brand-heading);

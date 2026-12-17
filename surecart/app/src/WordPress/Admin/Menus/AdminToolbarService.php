@@ -254,31 +254,8 @@ class AdminToolbarService {
 			return;
 		}
 
-		$surecart_logo = esc_url_raw( plugin_dir_url( SURECART_PLUGIN_FILE ) . 'images/icon.svg' );
-		?>
+		$this->printIconStyle( 'surecart-toolbar' );
 
-		<style>
-			#wp-admin-bar-surecart-toolbar > .ab-item {
-				display: flex !important;
-				align-items: center;
-			}
-
-			#wp-admin-bar-surecart-toolbar > .ab-item::before {
-				content: "";
-				display: inline-block;
-				width: 18px;
-				height: 18px;
-				background-color: #a7aaad !important; /* WordPress toolbar like icon color */
-				-webkit-mask: url('<?php echo esc_url( $surecart_logo ); ?>') no-repeat center;
-				mask: url('<?php echo esc_url( $surecart_logo ); ?>') no-repeat center;
-				-webkit-mask-size: contain;
-				mask-size: contain;
-				-webkit-mask-size: 18px;
-				mask-size: 18px;
-			}
-		</style>
-
-		<?php
 		$product   = sc_get_product();
 		$is_bundle = ! empty( $product->bundle );
 		$url_key   = $is_bundle ? 'bundle' : 'product';
@@ -313,6 +290,15 @@ class AdminToolbarService {
 		$this->renderProductContent( $wp_admin_bar );
 		$this->renderProductTemplate( $wp_admin_bar );
 		$this->maybeAddStickyPurchaseTemplate( $wp_admin_bar );
+	}
+
+	/**
+	 * The SureCart logo on the `surecart-toolbar` node, shared by every page that adds it.
+	 *
+	 * @return void
+	 */
+	public static function printToolbarIconStyle(): void {
+		\SureCart::adminToolbar()->printIconStyle( 'surecart-toolbar' );
 	}
 
 	/**
@@ -420,5 +406,24 @@ class AdminToolbarService {
 				'href'   => admin_url( '/site-editor.php?postType=wp_template_part&postId=' . rawurlencode( $sticky_purchase_template_id ) . '&canvas=edit' ),
 			]
 		);
+	}
+
+	/**
+	 * Give a top-level toolbar item the SureCart logo, tinted like WordPress's own toolbar icons.
+	 *
+	 * @param string $node_id The toolbar node id.
+	 * @return void
+	 */
+	public function printIconStyle( $node_id ) {
+		$selector      = '#wp-admin-bar-' . sanitize_html_class( $node_id ) . ' > .ab-item';
+		$surecart_logo = esc_url( plugin_dir_url( SURECART_PLUGIN_FILE ) . 'images/icon.svg' );
+
+		// Printed inline, like the rest of the toolbar's own styles: it only exists with the node.
+		$css = $selector . '{display:flex!important;align-items:center}'
+			. $selector . "::before{content:'';display:inline-block;width:18px;height:18px;background-color:#a7aaad!important;"
+			. "-webkit-mask:url('" . $surecart_logo . "') no-repeat center;mask:url('" . $surecart_logo . "') no-repeat center;"
+			. '-webkit-mask-size:18px;mask-size:18px}';
+
+		echo '<style>' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- selector from sanitize_html_class, URL from esc_url.
 	}
 }

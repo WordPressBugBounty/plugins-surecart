@@ -69,5 +69,48 @@ class BlockAnchorSupportService {
 				'apply'              => [ $this, 'applyAnchorSupport' ],
 			)
 		);
+
+		add_filter( 'render_block', [ $this, 'renderAnchor' ], 10, 2 );
+	}
+
+	/**
+	 * Write a SureCart block's anchor as the id of its first element.
+	 *
+	 * Block supports only reach markup built with get_block_wrapper_attributes(); many dynamic
+	 * blocks build their own wrapper, so the anchor is applied to the rendered output instead.
+	 *
+	 * @param string $content      The block's rendered markup.
+	 * @param array  $parsed_block The parsed block.
+	 *
+	 * @return string
+	 */
+	public function renderAnchor( $content, $parsed_block ) {
+		if ( 0 !== strpos( $parsed_block['blockName'] ?? '', 'surecart/' ) ) {
+			return $content;
+		}
+
+		// Kept as authored, like core's anchor support, so `#MySection` links still match.
+		$id = preg_replace( '/[\s#]/', '', (string) ( $parsed_block['attrs']['anchor'] ?? '' ) );
+
+		if ( '' === $id ) {
+			return $content;
+		}
+
+		$processor = new \WP_HTML_Tag_Processor( (string) $content );
+
+		// The wrapper is the first element that renders; a leading template, style or script is not it.
+		do {
+			if ( ! $processor->next_tag() ) {
+				return $content;
+			}
+		} while ( in_array( $processor->get_tag(), array( 'TEMPLATE', 'STYLE', 'SCRIPT' ), true ) );
+
+		if ( null !== $processor->get_attribute( 'id' ) ) {
+			return $content;
+		}
+
+		$processor->set_attribute( 'id', $id );
+
+		return $processor->get_updated_html();
 	}
 }

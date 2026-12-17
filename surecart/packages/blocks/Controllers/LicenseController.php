@@ -9,6 +9,16 @@ use SureCart\Models\User;
  * The subscription controller.
  */
 class LicenseController extends BaseController {
+	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+		'show',
+	);
+
 
 	/**
 	 * Preview.

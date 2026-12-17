@@ -1,0 +1,103 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-list-filter-price-apply",
+  "title": "Price Apply Button",
+  "description": "Applies the price range. Without it, typed amounts apply on a pause.",
+  "version": "1.0.0",
+  "icon": "button",
+  "category": "surecart-product-list",
+  "parent": [
+    "surecart/product-list-filter-price"
+  ],
+  "attributes": {
+    "text": {
+      "type": "string"
+    },
+    "width": {
+      "type": "number",
+      "default": 100
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "spacing": {
+      "__experimentalSkipSerialization": true,
+      "padding": [
+        "horizontal",
+        "vertical"
+      ],
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    },
+    "color": {
+      "__experimentalSkipSerialization": true,
+      "gradients": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "__experimentalSelector": ".wp-block-button .wp-block-button__link",
+    "typography": {
+      "fontSize": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalFontStyle": true,
+      "__experimentalTextTransform": true,
+      "__experimentalSkipSerialization": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "style": true,
+        "width": true
+      }
+    },
+    "__experimentalStyle": {
+      "variations": {
+        "outline": {
+          "border": {
+            "color": "currentColor",
+            "width": "2px",
+            "style": "solid"
+          },
+          "color": {
+            "text": "currentColor",
+            "gradient": "transparent none"
+          }
+        }
+      }
+    }
+  },
+  "styles": [
+    {
+      "name": "fill",
+      "label": "Fill",
+      "isDefault": true
+    },
+    {
+      "name": "outline",
+      "label": "Outline"
+    }
+  ],
+  "textdomain": "surecart",
+  "editorScript": "file:./index.js",
+  "editorStyle": [
+    "surecart-wp-button"
+  ],
+  "style": [
+    "surecart-wp-buttons",
+    "surecart-wp-button",
+    "wp-block-button"
+  ]
+}

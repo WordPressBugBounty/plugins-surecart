@@ -29,7 +29,7 @@ class CreateCustomer extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Create a new SureCart customer with an email address, name, phone number, and optional billing/shipping addresses. Returns the newly created customer object.', 'surecart' );
+		return __( 'Create a new SureCart customer with an email address, name, phone number, and an optional shipping address (used as the billing address too unless billing_matches_shipping is false; set a separate billing address with update-customer). Returns the newly created customer object.', 'surecart' );
 	}
 
 	/**

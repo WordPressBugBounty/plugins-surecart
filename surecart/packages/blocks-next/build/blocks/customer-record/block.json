@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-record",
+  "title": "Customer Record",
+  "description": "One order, plan, license or download the URL points at. Fields and actions inside it show that record.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "order",
+    "subscription",
+    "license"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "resource": {
+      "type": "string",
+      "default": "order",
+      "description": "The kind of record the screen opens. Renders nothing when the URL points at another kind."
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "providesContext": {
+    "surecart/customer/resource": "resource"
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "reusable": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "layout": {
+      "default": {
+        "type": "flex",
+        "orientation": "vertical",
+        "justifyContent": "stretch"
+      },
+      "allowSwitching": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner",
+    "surecart-alert"
+  ],
+  "viewScript": [
+    "wp-url",
+    "wp-api-fetch"
+  ],
+  "viewScriptModule": "@surecart/customer-dashboard"
+}

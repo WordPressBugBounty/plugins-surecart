@@ -178,7 +178,7 @@ class AgentCatalogService {
 	 * @return void
 	 */
 	public function flushCacheForCheckoutPage( $post_id ) {
-		if ( (int) $post_id === $this->pages->getId( 'checkout' ) ) {
+		if ( $this->pages->getId( 'checkout' ) === (int) $post_id ) {
 			$this->flushCache();
 		}
 	}
@@ -842,7 +842,8 @@ class AgentCatalogService {
 		return array(
 			'amount'   => Currency::maybeConvertAmount( $amount, $currency ),
 			'currency' => strtoupper( $currency ),
-			'display'  => Currency::format( $amount, $currency, [ 'convert' => false ] ),
+			// The manifest is cached for every agent, so it never converts to one visitor's display currency.
+			'display'  => Currency::format( $amount, $currency, array( 'convert' => false ) ),
 		);
 	}
 

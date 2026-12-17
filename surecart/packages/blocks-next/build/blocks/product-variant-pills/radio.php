@@ -23,6 +23,9 @@ $inner_content = $has_saved_inner
 // Get highlight styles from the inner product-variant-pill block.
 $pill_block       = wp_get_first_block( $inner_blocks, 'surecart/product-variant-pill' );
 $pill_block_attrs = $pill_block['attrs'] ?? array();
+
+// Bundle components include this file without a gallery to draw swatches from.
+$option_swatches = $option_swatches ?? array();
 ?>
 
 <label class="<?php echo esc_attr( $label_class ); ?>">
@@ -33,12 +36,13 @@ $pill_block_attrs = $pill_block['attrs'] ?? array();
 // A plain wrapper on purpose — get_block_wrapper_attributes() here would re-apply
 // the block's supports (margins, anchor, colors) already printed on the row
 // wrapper, doubling the spacing between option rows.
+$block_styles       = \SureCart::block()->styles();
 $pill_wrapper_style = sc_get_inline_styles(
 	array_filter(
 		[
-			'--sc-pill-option-active-background-color' => $pill_block_attrs['highlight_background'] ?? '',
-			'--sc-pill-option-active-text-color'       => $pill_block_attrs['highlight_text'] ?? '',
-			'--sc-pill-option-active-border-color'     => $pill_block_attrs['highlight_border'] ?? '',
+			'--sc-pill-option-active-background-color' => $block_styles->color( $pill_block_attrs['highlight_background'] ?? '' ),
+			'--sc-pill-option-active-text-color'       => $block_styles->color( $pill_block_attrs['highlight_text'] ?? '' ),
+			'--sc-pill-option-active-border-color'     => $block_styles->color( $pill_block_attrs['highlight_border'] ?? '' ),
 		]
 	)
 );
@@ -57,9 +61,16 @@ $pill_wrapper_style = sc_get_inline_styles(
 		$block_instance['innerBlocks']  = $inner_blocks;
 		$block_instance['innerContent'] = $inner_content;
 
-		$filter_block_context = static function ( $context ) use ( $value, $option ) {
-			$context['value'] = $value;
-			$context['name']  = $option->name;
+		// Namespaced keys are what children declare; the bare `value`/`name` pair is kept for
+		// existing custom children that read it.
+		$swatch = $option_swatches[ strtolower( trim( (string) $value ) ) ] ?? null;
+
+		$filter_block_context = static function ( $context ) use ( $value, $option, $swatch ) {
+			$context['surecart/variantOption/value'] = $value;
+			$context['surecart/variantOption/name']  = $option->name;
+			$context['surecart/variantOption/image'] = $swatch;
+			$context['value']                        = $value;
+			$context['name']                         = $option->name;
 			return $context;
 		};
 

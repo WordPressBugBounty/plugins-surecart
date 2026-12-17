@@ -172,7 +172,10 @@ class PageService {
 	 * @return integer
 	 */
 	public function getId( $option, $post_type = 'page' ) {
-		return (int) get_option( $this->getOptionName( $option, $post_type ) );
+		$id = (int) get_option( $this->getOptionName( $option, $post_type ) );
+
+		// WPML's public API; returns $id untouched when no multilingual plugin answers it.
+		return (int) apply_filters( 'wpml_object_id', $id, $post_type, true );
 	}
 
 	/**
@@ -184,8 +187,8 @@ class PageService {
 	 * @return \WP_Post|null
 	 */
 	public function findByName( $option, $post_type = 'page' ) {
-		// get the option from the database.
-		$option_value = (int) get_option( $this->getOptionName( $option, $post_type ) );
+		// get the option from the database (language-resolved).
+		$option_value = $this->getId( $option, $post_type );
 
 		// check if page has been created.
 		if ( $option_value > 0 ) {

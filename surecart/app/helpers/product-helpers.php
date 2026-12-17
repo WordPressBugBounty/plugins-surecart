@@ -214,7 +214,7 @@ if ( ! function_exists( 'sc_html_attributes' ) ) {
 }
 
 /**
- * Get the product page id.
+ * Get a unique product page id.
  *
  * @param string $prefix The prefix.
  *

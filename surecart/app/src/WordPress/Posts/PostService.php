@@ -16,6 +16,40 @@ class PostService {
 	public $post;
 
 	/**
+	 * The blocks a post renders, including those a block draws from elsewhere (such as a designed
+	 * page's stored document), so lookups like "which form is on the checkout page" still find them.
+	 *
+	 * @param WP_Post|int|null $post The post.
+	 * @return array Parsed blocks.
+	 */
+	public function blocks( $post = null ) {
+		$post = get_post( $post );
+
+		if ( empty( $post->ID ) ) {
+			return array();
+		}
+
+		/**
+		 * Filter the blocks a post renders.
+		 *
+		 * @param array   $blocks Blocks parsed from the post content.
+		 * @param WP_Post $post   The post.
+		 */
+		return (array) apply_filters( 'surecart/post/blocks', parse_blocks( $post->post_content ), $post );
+	}
+
+	/**
+	 * Whether a post renders a block.
+	 *
+	 * @param string           $block_name The block name.
+	 * @param WP_Post|int|null $post       The post.
+	 * @return bool
+	 */
+	public function hasBlock( $block_name, $post = null ) {
+		return has_block( $block_name, $post ) || ! empty( wp_get_first_block( $this->blocks( $post ), $block_name ) );
+	}
+
+	/**
 	 * Get the form post.
 	 *
 	 * @param WP_Post|int|null $post The form or post type post.
@@ -42,7 +76,7 @@ class PostService {
 		}
 
 		// get the checkout form block.
-		$block = wp_get_first_block( parse_blocks( $this->post->post_content ), 'surecart/checkout-form' );
+		$block = wp_get_first_block( $this->blocks( $this->post ), 'surecart/checkout-form' );
 
 		if ( empty( $block['attrs']['id'] ) ) {
 			return null;
@@ -91,15 +125,15 @@ class PostService {
 		}
 
 		// this is not the block we are are looking for.
-		if ( ! has_block( 'surecart/checkout-form', $this->post ) && ! has_block( 'surecart/form', $this->post ) ) {
+		$blocks = $this->blocks( $this->post );
+		$block  = wp_get_first_block( $blocks, 'surecart/checkout-form' );
+
+		if ( empty( $block ) && empty( wp_get_first_block( $blocks, 'surecart/form' ) ) ) {
 			return null;
 		}
 
-		$blocks = parse_blocks( $this->post->post_content );
-
 		// we have a checkout form block.
-		if ( has_block( 'surecart/checkout-form', $post ) ) {
-			$block = wp_get_first_block( $blocks, 'surecart/checkout-form' );
+		if ( ! empty( $block ) ) {
 			// Get the form post id.
 			$this->post = get_post( $block['attrs']['id'] ?? null );
 		}

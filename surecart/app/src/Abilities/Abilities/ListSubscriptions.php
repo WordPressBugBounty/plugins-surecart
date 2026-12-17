@@ -27,7 +27,7 @@ class ListSubscriptions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Retrieve a paginated list of SureCart subscriptions. Supports filtering by status, customer, price, and product. Returns subscription summaries with IDs, statuses, and billing details.', 'surecart' );
+		return __( 'Retrieve a paginated list of SureCart subscriptions. Supports filtering by status and customer ID. Returns subscription summaries with IDs, statuses, and billing details.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class ListSubscriptions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or filter subscriptions. Common status values: active, trialing, past_due, canceled, completed. For full details on a single subscription, use get-subscription instead. Only known parameters are accepted: status, customer, price, product, page, per_page.';
+		return 'Use this to browse or filter subscriptions. Common status values: active, trialing, past_due, canceled, completed. For full details on a single subscription, use get-subscription instead. Filter by customer with customer_id. Only known parameters are accepted: status, customer_id, page, per_page.';
 	}
 
 	/**
@@ -112,7 +112,7 @@ class ListSubscriptions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();

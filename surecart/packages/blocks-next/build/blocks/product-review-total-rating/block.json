@@ -10,7 +10,8 @@
     "surecart/product-page",
     "surecart/product-quick-view",
     "surecart/product-review-list",
-    "surecart/sticky-purchase"
+    "surecart/sticky-purchase",
+    "surecart/product-template"
   ],
   "usesContext": [
     "postId"

@@ -16,6 +16,13 @@ class BlockService {
 	protected $app = null;
 
 	/**
+	 * How many times each key has rendered this request.
+	 *
+	 * @var array
+	 */
+	protected $instances = array();
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Application $app Application Instance.
@@ -55,6 +62,32 @@ class BlockService {
 			}
 		}
 		return $found_blocks;
+	}
+
+	/**
+	 * A per-request count for a key, for unique DOM ids and router regions; never a position.
+	 *
+	 * @param string $key Anything stable for the thing being counted, usually a block name.
+	 * @return int
+	 */
+	public function instance( $key ) {
+		$key                     = (string) $key;
+		$this->instances[ $key ] = ( $this->instances[ $key ] ?? 0 ) + 1;
+
+		return $this->instances[ $key ];
+	}
+
+	/**
+	 * A block's composed inner content, or its own default when nothing was composed.
+	 *
+	 * Tests rendered content, not `innerBlocks`, since a plain-HTML child has no block of its own.
+	 *
+	 * @param string|null $content  Rendered inner content.
+	 * @param string      $fallback Safe HTML to emit when nothing was composed.
+	 * @return string
+	 */
+	public function slot( $content, $fallback = '' ) {
+		return '' === trim( (string) $content ) ? $fallback : (string) $content;
 	}
 
 	/**

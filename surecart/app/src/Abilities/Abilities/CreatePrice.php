@@ -27,7 +27,7 @@ class CreatePrice extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Create a new price for an existing SureCart product. Requires the product ID and currency code. For fixed prices, an amount in the smallest currency unit (e.g., cents for USD) is required. For ad-hoc prices (customer or merchant supplies the amount at checkout/invoice time), set ad_hoc to true; amount becomes optional and is treated as a default. Supports one-time and recurring pricing.', 'surecart' );
+		return __( 'Create a new price for an existing SureCart product. Requires the product ID; the currency defaults to the store currency. For fixed prices, an amount in the smallest currency unit (e.g., cents for USD) is required. For ad-hoc prices (customer or merchant supplies the amount at checkout/invoice time), set ad_hoc to true; amount becomes optional and is treated as a default. Supports one-time and recurring pricing.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class CreatePrice extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Requires a valid product ID and currency. The amount is in the smallest currency unit (e.g., 1000 = $10.00 USD). For fixed prices, amount is required and must be greater than zero. For ad-hoc prices (where the amount is supplied at invoice/checkout time — e.g., custom invoicing), pass ad_hoc=true; amount then becomes optional and, if provided, is used as a suggested default. Even though amount is optional for ad-hoc, providing a sensible default within [ad_hoc_min_amount, ad_hoc_max_amount] is recommended — it pre-fills the buy form / invoice with a starting value instead of leaving it blank. ad_hoc_min_amount and ad_hoc_max_amount (both in smallest currency unit) optionally constrain the allowed range. For recurring prices, set recurring_interval (day, week, month, year) and recurring_interval_count. Each call creates a new price — do not call multiple times for the same price.';
+		return 'Requires a valid product ID; currency defaults to the store currency. The amount is in the smallest currency unit (e.g., 1000 = $10.00 USD). For fixed prices, amount is required and must be greater than zero. For ad-hoc prices (where the amount is supplied at invoice/checkout time — e.g., custom invoicing), pass ad_hoc=true; amount then becomes optional and, if provided, is used as a suggested default. Even though amount is optional for ad-hoc, providing a sensible default within [ad_hoc_min_amount, ad_hoc_max_amount] is recommended — it pre-fills the buy form / invoice with a starting value instead of leaving it blank. ad_hoc_min_amount and ad_hoc_max_amount (both in smallest currency unit) optionally constrain the allowed range. For recurring prices, set recurring_interval (day, week, month, year) and recurring_interval_count. Each call creates a new price — do not call multiple times for the same price.';
 	}
 
 	/**
@@ -72,7 +72,7 @@ class CreatePrice extends AbstractAbility {
 				),
 				'currency'                 => array(
 					'type'        => 'string',
-					'description' => __( 'Three-letter ISO currency code (e.g., usd).', 'surecart' ),
+					'description' => __( 'Three-letter ISO currency code. Leave it out to use the store\'s currency.', 'surecart' ),
 				),
 				'ad_hoc'                   => array(
 					'type'        => 'boolean',
@@ -95,12 +95,16 @@ class CreatePrice extends AbstractAbility {
 					'type'        => 'integer',
 					'description' => __( 'Number of intervals between each billing cycle.', 'surecart' ),
 				),
+				'scratch_amount'           => array(
+					'type'        => 'integer',
+					'description' => __( 'The compare-at price in cents — the crossed-out "was" figure shown beside the amount. Must be greater than amount; setting it is what puts a product on sale, and is_on_sale is derived from it.', 'surecart' ),
+				),
 				'name'                     => array(
 					'type'        => 'string',
 					'description' => __( 'Display name for the price.', 'surecart' ),
 				),
 			),
-			'required'   => array( 'product', 'currency' ),
+			'required'   => array( 'product' ),
 		);
 	}
 
@@ -142,7 +146,7 @@ class CreatePrice extends AbstractAbility {
 
 		$data = array(
 			'product'  => sanitize_text_field( $input['product'] ),
-			'currency' => sanitize_text_field( $input['currency'] ),
+			'currency' => $this->currency( $input['currency'] ?? null ),
 		);
 
 		if ( $has_amount ) {
@@ -206,6 +210,16 @@ class CreatePrice extends AbstractAbility {
 
 		if ( ! empty( $input['recurring_interval_count'] ) ) {
 			$data['recurring_interval_count'] = absint( $input['recurring_interval_count'] );
+		}
+
+		if ( isset( $input['scratch_amount'] ) ) {
+			$scratch = $this->scratch_amount( $input['scratch_amount'], $has_amount ? $amount : null );
+
+			if ( is_wp_error( $scratch ) ) {
+				return $scratch;
+			}
+
+			$data['scratch_amount'] = $scratch;
 		}
 
 		if ( ! empty( $input['name'] ) ) {

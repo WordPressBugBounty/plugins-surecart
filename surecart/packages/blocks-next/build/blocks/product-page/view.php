@@ -19,7 +19,7 @@ $query = new WP_Query(
 while ( $query->have_posts() ) {
 	$query->the_post();
 
-	$controller = new ProductPageBlock();
+	$controller = new ProductPageBlock( $block->parsed_block['innerBlocks'] ?? array() );
 	$state      = $controller->state();
 	$context    = $controller->context();
 	wp_interactivity_state( 'surecart/product-page', $state );

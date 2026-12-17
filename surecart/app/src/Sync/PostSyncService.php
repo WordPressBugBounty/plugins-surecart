@@ -227,6 +227,7 @@ class PostSyncService {
 
 		// delete variant option values where post_id is the post id.
 		$deleted_option = VariantOptionValue::where( 'product_id', $id )->delete();
+		VariantOptionValue::flushCache();
 		if ( is_wp_error( $deleted_option ) ) {
 			return $deleted_option;
 		}
@@ -242,7 +243,7 @@ class PostSyncService {
 	 * @return array
 	 */
 	protected function getSchemaMap( \SureCart\Models\Model $model ) {
-		$base_amount = ! empty( $model->prices->data[0]->amount ) ? $model->prices->data[0]->amount : 0;
+		$base_amount = $this->fallbackPriceAmount( $model );
 
 		// Filter metadata using array_filter with a callback.
 		$metadata = array_filter(
@@ -269,8 +270,9 @@ class PostSyncService {
 				array(
 					'sc_id'                        => $model->id,
 					'product'                      => $model->toArray(),
-					'min_price_amount'             => ! empty( $model->metrics->min_price_amount ) ? Currency::maybeConvertAmount( $model->metrics->min_price_amount ?? 0, $model->initial_price->currency ?? null ) : $base_amount,
-					'max_price_amount'             => ! empty( $model->metrics->max_price_amount ) ? Currency::maybeConvertAmount( $model->metrics->max_price_amount ?? 0, $model->initial_price->currency ?? null ) : $base_amount,
+					// isset, not ! empty: a real $0 price is a lowest price, not a missing one.
+					'min_price_amount'             => isset( $model->metrics->min_price_amount ) ? Currency::maybeConvertAmount( $model->metrics->min_price_amount, $model->initial_price->currency ?? null ) : $base_amount,
+					'max_price_amount'             => isset( $model->metrics->max_price_amount ) ? Currency::maybeConvertAmount( $model->metrics->max_price_amount, $model->initial_price->currency ?? null ) : $base_amount,
 					'available_stock'              => $model->available_stock,
 					'stock_enabled'                => $model->stock_enabled,
 					'allow_out_of_stock_purchases' => $model->allow_out_of_stock_purchases,
@@ -399,19 +401,40 @@ class PostSyncService {
 			unset( $props['page_template'] );
 		}
 
-		// update the post by id.
-		$post_id = wp_update_post(
-			apply_filters(
-				'surecart/product/sync/updated/props',
-				array_merge(
-					$props,
-					array(
-						'ID' => $this->post->ID,
-					)
-				),
-				$model
+		$args = apply_filters(
+			'surecart/product/sync/updated/props',
+			array_merge(
+				$props,
+				array(
+					'ID' => $this->post->ID,
+				)
 			),
+			$model
 		);
+
+		// Sync never changes post_content, but wp_update_post() re-saves the stored copy,
+		// and without unfiltered_html (cron, async, multisite) kses strips <style>/<svg>.
+		// Keep each filter's own priority so removal works and restore is exact.
+		$removed_kses = array();
+		if ( ! array_key_exists( 'post_content', $args ) ) {
+			foreach ( array( 'content_save_pre', 'content_filtered_save_pre' ) as $hook ) {
+				$priority = has_filter( $hook, 'wp_filter_post_kses' );
+				if ( false !== $priority ) {
+					remove_filter( $hook, 'wp_filter_post_kses', $priority );
+					$removed_kses[ $hook ] = $priority;
+				}
+			}
+		}
+
+		try {
+			// update the post by id.
+			$post_id = wp_update_post( wp_slash( $args ), true );
+		} finally {
+			// a throwing hook must not leave kses disabled for the rest of the request.
+			foreach ( $removed_kses as $hook => $priority ) {
+				add_filter( $hook, 'wp_filter_post_kses', $priority );
+			}
+		}
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -451,24 +474,29 @@ class PostSyncService {
 	 * @return bool|\WP_Error
 	 */
 	protected function syncVariantValues( $model, $post_id ) {
-		// delete existing.
-		VariantOptionValue::where( 'product_id', $model->id )->delete();
+		// Flushed once the rows are written, so a request that cached a half-written sync is discarded too.
+		try {
+			// delete existing.
+			VariantOptionValue::where( 'product_id', $model->id )->delete();
 
-		// create new.
-		foreach ( ( $model->variant_options->data ?? array() ) as $option ) {
-			foreach ( $option->values as $value ) {
-				$created = VariantOptionValue::create(
-					array(
-						'value'      => $value,
-						'name'       => $option->name,
-						'post_id'    => $post_id,
-						'product_id' => $model->id,
-					)
-				);
-				if ( is_wp_error( $created ) ) {
-					return $created;
+			// create new.
+			foreach ( ( $model->variant_options->data ?? array() ) as $option ) {
+				foreach ( $option->values as $value ) {
+					$created = VariantOptionValue::create(
+						array(
+							'value'      => $value,
+							'name'       => $option->name,
+							'post_id'    => $post_id,
+							'product_id' => $model->id,
+						)
+					);
+					if ( is_wp_error( $created ) ) {
+						return $created;
+					}
 				}
 			}
+		} finally {
+			VariantOptionValue::flushCache();
 		}
 
 		return true;
@@ -518,6 +546,20 @@ class PostSyncService {
 
 		// set the terms.
 		wp_set_post_terms( $post_id, $terms, 'sc_collection' );
+	}
+
+	/**
+	 * The product's first price in whole currency units, for when the platform sends no metrics.
+	 *
+	 * @param \SureCart\Models\Model $model The model.
+	 *
+	 * @return float|int
+	 */
+	protected function fallbackPriceAmount( \SureCart\Models\Model $model ) {
+		$price = $model->prices->data[0] ?? null;
+
+		// Same units as the metrics (whole currency, not cents), so price sorting and filtering compare like with like.
+		return ! empty( $price->amount ) ? Currency::maybeConvertAmount( $price->amount, $price->currency ?? null ) : 0;
 	}
 
 	/**

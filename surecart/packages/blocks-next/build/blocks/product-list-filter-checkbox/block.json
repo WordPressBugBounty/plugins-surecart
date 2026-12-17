@@ -8,7 +8,9 @@
   "category": "surecart-product-list",
   "example": {},
   "usesContext": [
-    "surecart/checkbox/name"
+    "surecart/checkbox",
+    "surecart/checkbox/name",
+    "surecart/filter/showCount"
   ],
   "ancestor": [
     "surecart/product-list-filter-checkboxes-template"

@@ -45,7 +45,7 @@ class GetOrderStatistics extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this for reporting and analytics dashboards. Supports date range filtering with start_date/end_date in YYYY-MM-DD format and intervals: hour, day, week, month, year.';
+		return 'Use this for reporting and analytics dashboards. Supports date range filtering with start_date/end_date in YYYY-MM-DD format and intervals: hour, day, week, month, year. Without dates it reports the last 30 days.';
 	}
 
 	/**
@@ -64,11 +64,11 @@ class GetOrderStatistics extends AbstractAbility {
 			'properties' => array(
 				'start_date' => array(
 					'type'        => 'string',
-					'description' => __( 'Start date in YYYY-MM-DD format.', 'surecart' ),
+					'description' => __( 'Start date in YYYY-MM-DD format. Defaults to 30 days before end_date.', 'surecart' ),
 				),
 				'end_date'   => array(
 					'type'        => 'string',
-					'description' => __( 'End date in YYYY-MM-DD format.', 'surecart' ),
+					'description' => __( 'End date in YYYY-MM-DD format. Defaults to today (UTC).', 'surecart' ),
 				),
 				'interval'   => array(
 					'type'        => 'string',

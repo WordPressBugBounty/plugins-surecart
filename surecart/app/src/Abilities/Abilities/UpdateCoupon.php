@@ -72,6 +72,8 @@ class UpdateCoupon extends AbstractAbility {
 				),
 				'percent_off'                  => array(
 					'type'        => 'number',
+					'minimum'     => 0,
+					'maximum'     => 100,
 					'description' => __( 'Percentage discount (e.g., 10 for 10% off). Use this or amount_off, not both.', 'surecart' ),
 				),
 				'amount_off'                   => array(
@@ -80,6 +82,7 @@ class UpdateCoupon extends AbstractAbility {
 				),
 				'duration'                     => array(
 					'type'        => 'string',
+					'enum'        => array( 'once', 'repeating', 'forever' ),
 					'description' => __( 'Coupon duration: once, repeating, or forever.', 'surecart' ),
 				),
 				'duration_in_months'           => array(
@@ -140,6 +143,19 @@ class UpdateCoupon extends AbstractAbility {
 		$id = sanitize_text_field( $input['id'] ?? '' );
 		if ( empty( $id ) ) {
 			return $this->error( 'missing_id', __( 'A coupon ID is required.', 'surecart' ) );
+		}
+
+		// Same rule as create-coupon: a coupon takes off a percentage or an amount, never both.
+		if ( ! empty( $input['percent_off'] ) && ! empty( $input['amount_off'] ) ) {
+			return $this->error( 'invalid_input', __( 'You cannot set both percent_off and amount_off. Please use one or the other.', 'surecart' ) );
+		}
+
+		if ( isset( $input['duration'] ) && '' !== $input['duration'] && ! in_array( $input['duration'], array( 'once', 'repeating', 'forever' ), true ) ) {
+			return $this->error( 'invalid_duration', __( 'duration must be once, repeating or forever.', 'surecart' ) );
+		}
+
+		if ( ! empty( $input['percent_off'] ) && ( floatval( $input['percent_off'] ) <= 0 || floatval( $input['percent_off'] ) > 100 ) ) {
+			return $this->error( 'invalid_percent_off', __( 'percent_off must be more than 0 and at most 100.', 'surecart' ) );
 		}
 
 		$data = array( 'id' => $id );

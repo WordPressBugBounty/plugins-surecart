@@ -5,6 +5,7 @@
 			'data-sc-block-id' => 'custom-amount',
 		)
 	); ?>
+	data-wp-interactive='{ "namespace": "surecart/product-page" }'
 	data-wp-bind--hidden="!context.selectedPrice.ad_hoc"
 	hidden
 >

@@ -68,6 +68,7 @@ class UpdateFulfillment extends AbstractAbility {
 				),
 				'shipment_status'       => array(
 					'type'        => 'string',
+					'enum'        => array( 'unshippable', 'unshipped', 'shipped', 'delivered' ),
 					'description' => __( 'Shipment status: unshippable, unshipped, shipped, or delivered.', 'surecart' ),
 				),
 				'notifications_enabled' => array(

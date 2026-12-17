@@ -1,0 +1,2108 @@
+<style>
+	.sc-ai-content .fs {
+		--ink: #45301F;
+		--ink-soft: #6E5A46;
+		--muted: #B0A08C;
+		--muted-2: #CBBBA6;
+		--cream: #FAF3E9;
+		--cream-2: #F7E8CB;
+		--blob: #F4E3C3;
+		--orange: #E8751A;
+		--line: #E5D8C4;
+		--line-ink: #3E2A1C;
+		--serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+		--sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		color: var(--ink);
+		background: var(--cream);
+		font-family: var(--sans);
+		line-height: 1.5;
+	}
+
+	.sc-ai-content .fs *,
+	.sc-ai-content .fs :where(.is-layout-flow)>* {
+		margin-block-start: 0;
+	}
+
+	.sc-ai-content .fs-wrap {
+		max-width: 1280px;
+		margin-inline: auto;
+		padding: 0 22px;
+	}
+
+	.sc-ai-content .fs-sec {
+		padding-top: 72px;
+		padding-bottom: 72px;
+	}
+
+	.sc-ai-content .fs-promo {
+		background: var(--orange);
+		color: #fff;
+		text-align: center;
+		font-weight: 700;
+		padding: 12px 20px;
+		font-size: 15px;
+	}
+
+	.sc-ai-content .fs-center {
+		text-align: center;
+	}
+
+	.sc-ai-content .fs-h2 {
+		font-family: var(--serif);
+		font-size: clamp(30px, 3.8vw, 50px);
+		font-weight: 700;
+		letter-spacing: -.01em;
+		margin-bottom: 12px;
+	}
+
+	.sc-ai-content .fs-sub {
+		color: var(--ink-soft);
+		font-size: 17px;
+		max-width: 62ch;
+		margin-bottom: 34px;
+	}
+
+	.sc-ai-content .fs-center .fs-sub {
+		margin-inline: auto;
+	}
+
+	.sc-ai-content .fs-eyebrow {
+		color: var(--orange);
+		font-size: 13px;
+		font-weight: 800;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		margin-bottom: 10px;
+	}
+
+	.sc-ai-content .wp-block-surecart-product-review-form {
+		position: relative;
+		z-index: 99990;
+	}
+
+	.sc-ai-content .sc-product-review-form-dialog {
+		z-index: 100001 !important;
+		pointer-events: auto !important;
+	}
+
+	.sc-ai-content .sc-product-review-form-dialog__content {
+		pointer-events: auto !important;
+	}
+
+	.sc-ai-content .sc-product-review-form-overlay {
+		z-index: 100000 !important;
+	}
+
+	.sc-ai-content .fs-hero {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 40px;
+		padding: 34px 0 64px;
+	}
+
+	@media (min-width: 980px) {
+		.sc-ai-content .fs-hero {
+			grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+			gap: 60px;
+		}
+	}
+
+	.sc-ai-content .fs-flags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 14px;
+	}
+
+	.sc-ai-content .fs-flag {
+		background: #7A6248;
+		color: #fff;
+		border-radius: 999px;
+		padding: 6px 16px;
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.sc-ai-content .fs-buy {
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+	}
+
+	.sc-ai-content .fs-h1 h1 {
+		font-family: var(--serif);
+		font-size: clamp(34px, 4.6vw, 56px);
+		line-height: 1.04;
+		font-weight: 700;
+		letter-spacing: -.015em;
+	}
+
+	.sc-ai-content .fs-rate {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		font-weight: 700;
+		font-size: 15px;
+	}
+
+	.sc-ai-content .fs-rate a {
+		color: var(--ink) !important;
+		text-decoration: none;
+	}
+
+	.sc-ai-content .fs-pick {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		flex-wrap: wrap;
+		font-family: var(--serif);
+		font-size: 20px;
+		margin-bottom: 10px;
+	}
+
+	.sc-ai-content .fs-selvar {
+		color: var(--orange);
+		font-weight: 700;
+		font-family: var(--serif);
+		font-size: 20px;
+	}
+
+	.sc-ai-content .fs-pack .sc-form-label {
+		display: none;
+	}
+
+	.sc-ai-content .fs-pack .sc-select-option__wrapper {
+		position: relative;
+	}
+
+	.sc-ai-content .fs-pack select {
+		appearance: none;
+		-webkit-appearance: none;
+		width: 100%;
+		cursor: pointer;
+		height: auto !important;
+		min-height: 0 !important;
+		background-color: var(--cream-2);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2345301F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 20px center;
+		background-size: 22px;
+		border: 2px solid var(--line-ink) !important;
+		border-radius: 14px !important;
+		padding: 16px 58px 16px 22px !important;
+		margin: 0 !important;
+		font-family: var(--serif);
+		font-size: 23px;
+		font-weight: 700;
+		color: var(--ink);
+		line-height: 1.5 !important;
+		box-shadow: none !important;
+	}
+
+	.sc-ai-content .fs-pack select:focus-visible {
+		outline: 2px solid var(--orange);
+		outline-offset: 2px;
+	}
+
+	.sc-ai-content .fs-prices .sc-form-label {
+		display: none;
+	}
+
+	.sc-ai-content .fs-prices .sc-choices {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.sc-ai-content .fs-prices .sc-choice {
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		background: var(--cream);
+		padding: 22px 24px;
+		box-shadow: none;
+		transition: none;
+	}
+
+	.sc-ai-content .fs-prices .sc-choice--checked {
+		background: var(--cream-2);
+		border: 2px solid var(--line-ink);
+		padding: 21px 23px;
+	}
+
+	.sc-ai-content .fs-prices .sc-choice:not(.sc-choice--checked) {
+		color: var(--muted);
+	}
+
+	.sc-ai-content .fs-prices .sc-choice:not(.sc-choice--checked) .fs-badge {
+		background: var(--muted);
+	}
+
+	.sc-ai-content .fs-prices .sc-choice:not(.sc-choice--checked) .fs-scratch {
+		color: var(--muted-2);
+	}
+
+	.sc-ai-content .fs-prices .sc-choice:not(.sc-choice--checked) .fs-perk svg {
+		color: #E8CBAB;
+	}
+
+	.sc-ai-content .fs-prices .sc-choice:not(.sc-choice--checked) .fs-hr {
+		border-color: var(--line);
+	}
+
+	.sc-ai-content .fs-row {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+	}
+
+	.sc-ai-content .fs-row__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 14px;
+		flex-wrap: wrap;
+	}
+
+	.sc-ai-content .fs-row__label {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.sc-ai-content .fs-radio {
+		width: 26px;
+		height: 26px;
+		border-radius: 999px;
+		border: 2px solid var(--muted);
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+	}
+
+	.sc-ai-content .fs-radio::after {
+		content: "";
+		width: 10px;
+		height: 10px;
+		border-radius: 999px;
+		background: transparent;
+	}
+
+	.sc-ai-content .sc-choice--checked .fs-radio {
+		border-color: var(--orange);
+		background: var(--orange);
+	}
+
+	.sc-ai-content .sc-choice--checked .fs-radio::after {
+		background: #fff;
+	}
+
+	.sc-ai-content .fs-pname {
+		font-family: var(--serif);
+		font-size: 30px;
+		font-weight: 700;
+		line-height: 1.1;
+	}
+
+	.sc-ai-content .fs-badge {
+		background: var(--orange);
+		color: #fff;
+		border-radius: 999px;
+		padding: 6px 16px;
+		font-size: 14px;
+		font-weight: 800;
+		white-space: nowrap;
+	}
+
+	.sc-ai-content .fs-row__money {
+		text-align: right;
+		margin-left: auto;
+	}
+
+	.sc-ai-content .fs-money {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		justify-content: flex-end;
+	}
+
+	.sc-ai-content .fs-scratch {
+		color: var(--muted);
+		font-size: 26px;
+		font-weight: 700;
+		text-decoration: line-through;
+	}
+
+	.sc-ai-content .fs-amt {
+		font-size: 32px;
+		font-weight: 800;
+	}
+
+	.sc-ai-content .fs-unit {
+		font-size: 15px;
+		color: inherit;
+		opacity: .85;
+		font-weight: 700;
+		margin-top: 2px;
+	}
+
+	.sc-ai-content .fs-hr {
+		border: 0;
+		border-top: 1px solid var(--line-ink);
+		margin: 0;
+	}
+
+	.sc-ai-content .fs-perks {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 12px 26px;
+	}
+
+	@media (min-width: 560px) {
+		.sc-ai-content .fs-perks {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.sc-ai-content .fs-perk {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 16px;
+	}
+
+	.sc-ai-content .fs-perk b {
+		font-weight: 800;
+	}
+
+	.sc-ai-content .fs-perk svg {
+		color: var(--orange);
+		flex: 0 0 auto;
+		display: block;
+	}
+
+	.sc-ai-content .fs-int {
+		font-size: 14px;
+		opacity: .8;
+	}
+
+	.sc-ai-content .fs-cta .wp-block-button__link,
+	.sc-ai-content .fs-cta button.wp-element-button {
+		background-color: var(--orange) !important;
+		background-image: none !important;
+		color: #fff !important;
+		border: 0 !important;
+		border-radius: 999px !important;
+		box-shadow: none !important;
+		padding: 22px 28px !important;
+		font-family: var(--serif);
+		font-size: 22px !important;
+		font-weight: 700 !important;
+		letter-spacing: .04em;
+		text-transform: uppercase;
+	}
+
+	.sc-ai-content .fs-cta .wp-block-button__link:hover {
+		background-color: #D2620F !important;
+	}
+
+	.sc-ai-content .fs-addrev .wp-block-button__link {
+		background: transparent !important;
+		background-image: none !important;
+		color: var(--ink) !important;
+		border: 2px solid var(--line-ink) !important;
+		border-radius: 999px !important;
+		box-shadow: none !important;
+		padding: 12px 22px !important;
+		font-weight: 700 !important;
+		font-size: 15px !important;
+	}
+
+	.sc-ai-content .fs-trust {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px 30px;
+	}
+
+	.sc-ai-content .fs-trust__i {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-trust__i svg {
+		display: block;
+	}
+
+	.sc-ai-content .fs-clin__h {
+		font-family: var(--serif);
+		font-size: 24px;
+		font-weight: 700;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 8px;
+	}
+
+	.sc-ai-content .fs-clinp {
+		font-size: 15px;
+		color: var(--ink-soft);
+	}
+
+	.sc-ai-content .fs-cnt {
+		display: inline;
+		font-weight: 800;
+		color: var(--ink);
+	}
+
+	.sc-ai-content .fs-cnt .sc-screen-reader-text {
+		display: none;
+	}
+
+	.sc-ai-content .fs-carousel {
+		position: relative;
+		padding-inline: 58px;
+	}
+
+	.sc-ai-content .fs-carousel .fs-arrow {
+		position: absolute;
+		top: 50%;
+		margin-top: -24px;
+		z-index: 2;
+	}
+
+	.sc-ai-content .fs-carousel .fs-arrow--prev {
+		left: 0;
+	}
+
+	.sc-ai-content .fs-carousel .fs-arrow--next {
+		right: 0;
+	}
+
+	@media (max-width: 620px) {
+		.sc-ai-content .fs-carousel {
+			padding-inline: 46px;
+		}
+
+		.sc-ai-content .fs-carousel .fs-arrow {
+			width: 40px;
+			height: 40px;
+			margin-top: -20px;
+		}
+	}
+
+	.sc-ai-content .fs-arrow {
+		appearance: none;
+		border: 0 !important;
+		padding: 0 !important;
+		background: #4A3423 !important;
+		background-image: none !important;
+		color: #fff !important;
+		box-shadow: none !important;
+		text-shadow: none;
+		width: 48px;
+		height: 48px;
+		border-radius: 999px !important;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		line-height: 0;
+	}
+
+	.sc-ai-content .fs-arrow svg {
+		display: block;
+		margin: 0;
+	}
+
+	.sc-ai-content .fs-arrow[disabled] {
+		opacity: .3;
+		cursor: default;
+	}
+
+	.sc-ai-content .fs-scroll {
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		padding-bottom: 10px;
+	}
+
+	.sc-ai-content .fs-rlist {
+		display: flex;
+		gap: 20px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.sc-ai-content .fs-rlist>li {
+		scroll-snap-align: start;
+		flex: 0 0 100%;
+		margin-block-start: 0;
+	}
+
+	.sc-ai-content .fs-rcard {
+		background: #fff;
+		border-radius: 22px;
+		padding: 30px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		align-items: flex-start;
+	}
+
+	.sc-ai-content .fs-rtitle {
+		font-family: var(--serif);
+		font-size: 24px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-rbody {
+		font-family: var(--serif);
+		font-size: 18px;
+		line-height: 1.6;
+	}
+
+	.sc-ai-content .fs-rfoot {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		flex-wrap: wrap;
+	}
+
+	.sc-ai-content .fs-rname {
+		font-family: var(--serif);
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-rver {
+		border: 1px solid var(--line-ink);
+		border-radius: 999px;
+		padding: 6px 14px;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	/* related products */
+	.sc-ai-content .fs-plist {
+		display: flex;
+		gap: 22px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		align-items: stretch;
+	}
+
+	.sc-ai-content .fs-plist>li {
+		scroll-snap-align: start;
+		flex: 0 0 78%;
+		margin-block-start: 0;
+		display: flex;
+	}
+
+	@media (min-width: 700px) {
+		.sc-ai-content .fs-plist>li {
+			flex: 0 0 calc(50% - 11px);
+		}
+	}
+
+	@media (min-width: 1040px) {
+		.sc-ai-content .fs-plist>li {
+			flex: 0 0 calc(25% - 17px);
+		}
+	}
+
+	.sc-ai-content .fs-plist a {
+		color: var(--ink) !important;
+		text-decoration: none !important;
+	}
+
+	.sc-ai-content .fs-pcard {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 20px;
+		padding: 14px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+		transition: border-color .18s ease;
+	}
+
+	.sc-ai-content .fs-pcard:hover {
+		border-color: var(--line-ink);
+	}
+
+	.sc-ai-content .fs-pcard__im {
+		background: var(--cream);
+		border-radius: 14px;
+		overflow: hidden;
+	}
+
+	.sc-ai-content .fs-pcard__im img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.sc-ai-content .fs-pcard__b {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		flex: 1 1 auto;
+		padding: 0 6px 8px;
+	}
+
+	.sc-ai-content .fs-pcard__b h1,
+	.sc-ai-content .fs-pcard__b h2,
+	.sc-ai-content .fs-pcard__b h3,
+	.sc-ai-content .fs-pcard__b h4,
+	.sc-ai-content .fs-pcard__b h5,
+	.sc-ai-content .fs-pcard__b h6 {
+		font-family: var(--serif) !important;
+		font-size: 19px !important;
+		font-weight: 700 !important;
+		color: var(--ink) !important;
+		line-height: 1.28 !important;
+		letter-spacing: 0 !important;
+		margin: 0 !important;
+	}
+
+	.sc-ai-content .fs-pprice {
+		font-family: var(--sans);
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--ink-soft);
+		margin-top: auto;
+	}
+
+	.sc-ai-content .fs-empty {
+		background: #fff;
+		border-radius: 22px;
+		padding: 40px;
+		text-align: center;
+	}
+
+	.sc-ai-content .fs-empty p {
+		color: var(--ink-soft);
+		margin-bottom: 18px;
+		font-size: 17px;
+	}
+
+	.sc-ai-content .fs-focus {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 36px;
+		align-items: center;
+	}
+
+	@media (min-width: 900px) {
+		.sc-ai-content .fs-focus {
+			grid-template-columns: 1fr 1fr;
+			gap: 56px;
+		}
+	}
+
+	.sc-ai-content .fs-shot {
+		background: radial-gradient(circle at 50% 50%, #FBEBD4 0%, rgba(251, 235, 212, 0) 74%);
+		border-radius: 20px;
+		display: grid;
+		place-items: center;
+		padding: 16px;
+	}
+
+	.sc-ai-content .fs-shotimg {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-width: 620px;
+		margin: 0 auto;
+		border-radius: 14px;
+	}
+
+	.sc-ai-content .fs-acc__row {
+		border-top: 1px solid var(--line-ink);
+	}
+
+	.sc-ai-content .fs-acc__row:last-child {
+		border-bottom: 1px solid var(--line-ink);
+	}
+
+	.sc-ai-content .fs-acc__btn {
+		appearance: none;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		background-image: none !important;
+		box-shadow: none !important;
+		text-shadow: none;
+		outline: 0;
+		width: 100%;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		padding: 18px 4px !important;
+		font: inherit;
+		color: var(--ink) !important;
+		text-align: left;
+	}
+
+	.sc-ai-content .fs-blob {
+		width: 58px;
+		height: 46px;
+		border-radius: 50% 45% 52% 48%;
+		background: var(--blob);
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+	}
+
+	.sc-ai-content .fs-blob svg {
+		display: block;
+	}
+
+	.sc-ai-content .fs-acc__t {
+		font-family: var(--serif);
+		font-size: 22px;
+		font-weight: 700;
+		flex: 1 1 auto;
+	}
+
+	.sc-ai-content .fs-chev {
+		flex: 0 0 auto;
+		line-height: 0;
+		transition: transform .18s ease;
+	}
+
+	.sc-ai-content .fs-chev svg {
+		display: block;
+	}
+
+	.sc-ai-content .fs-acc__btn.is-on .fs-chev {
+		transform: rotate(180deg);
+	}
+
+	.sc-ai-content .fs-acc__panel {
+		display: none;
+		padding: 0 4px 20px 94px;
+		color: var(--ink-soft);
+		font-size: 16px;
+	}
+
+	.sc-ai-content .fs-acc__panel.is-on {
+		display: block;
+	}
+
+	.sc-ai-content .fs-acc:not(:has(.fs-acc__panel.is-on)) .fs-acc__panel.is-default {
+		display: block;
+	}
+
+	.sc-ai-content .fs-acc:not(:has(.fs-acc__btn.is-on)) .fs-acc__btn.is-default .fs-chev {
+		transform: rotate(180deg);
+	}
+
+	.sc-ai-content .fs-pills {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-bottom: 40px;
+	}
+
+	.sc-ai-content .fs-pill {
+		appearance: none;
+		border: 0 !important;
+		box-shadow: none !important;
+		text-shadow: none;
+		background: #fff !important;
+		background-image: none !important;
+		color: var(--ink) !important;
+		font: inherit;
+		font-weight: 700;
+		font-size: 16px;
+		padding: 14px 26px !important;
+		border-radius: 12px !important;
+		cursor: pointer;
+	}
+
+	.sc-ai-content .fs-pill.is-on {
+		background: #4A3423 !important;
+		color: #fff !important;
+	}
+
+	.sc-ai-content .fs-tabs:not(:has(.fs-pill.is-on)) .fs-pill.is-default {
+		background: #4A3423 !important;
+		color: #fff !important;
+	}
+
+	.sc-ai-content .fs-panel {
+		display: none;
+	}
+
+	.sc-ai-content .fs-panel.is-on {
+		display: block;
+	}
+
+	.sc-ai-content .fs-tabs:not(:has(.fs-panel.is-on)) .fs-panel.is-default {
+		display: block;
+	}
+
+	.sc-ai-content .fs-card {
+		background: #fff;
+		border-radius: 26px;
+		padding: 44px;
+	}
+
+	.sc-ai-content .fs-cols {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 34px;
+		align-items: start;
+	}
+
+	@media (min-width: 720px) {
+		.sc-ai-content .fs-cols {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 1060px) {
+		.sc-ai-content .fs-cols {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.sc-ai-content .fs-lab {
+		color: var(--orange);
+		font-size: 13px;
+		font-weight: 800;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		margin-bottom: 14px;
+	}
+
+	.sc-ai-content .fs-col p,
+	.sc-ai-content .fs-desc {
+		font-family: var(--serif);
+		font-size: 17px;
+		line-height: 1.7;
+	}
+
+	.sc-ai-content .fs-facts {
+		display: grid;
+		grid-template-columns: 1fr;
+		max-width: 620px;
+		margin-inline: auto;
+	}
+
+	.sc-ai-content .fs-fact {
+		display: flex;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 15px 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 16px;
+	}
+
+	.sc-ai-content .fs-fact span:first-child {
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-fact span:last-child {
+		color: var(--ink-soft);
+	}
+
+	.sc-ai-content .fs-bens {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	@media (min-width: 900px) {
+		.sc-ai-content .fs-bens {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.sc-ai-content .fs-ben {
+		background: #fff;
+		border-radius: 18px;
+		padding: 26px;
+		text-align: center;
+	}
+
+	.sc-ai-content .fs-ben .fs-blob {
+		margin: 0 auto 14px;
+	}
+
+	.sc-ai-content .fs-ben h3 {
+		font-family: var(--serif);
+		font-size: 19px;
+		font-weight: 700;
+		margin-bottom: 8px;
+	}
+
+	.sc-ai-content .fs-ben p {
+		font-size: 14px;
+		color: var(--ink-soft);
+	}
+
+	.sc-ai-content .fs-faqs {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0 44px;
+		align-items: start;
+	}
+
+	@media (min-width: 760px) {
+		.sc-ai-content .fs-faqs {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 1080px) {
+		.sc-ai-content .fs-faqs {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.sc-ai-content .fs-fq {
+		border-bottom: 1px solid var(--line-ink);
+	}
+
+	.sc-ai-content .fs-fq__btn {
+		appearance: none;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		background-image: none !important;
+		box-shadow: none !important;
+		text-shadow: none;
+		outline: 0;
+		width: 100%;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 18px 0 !important;
+		font: inherit;
+		color: var(--ink) !important;
+		text-align: left;
+	}
+
+	.sc-ai-content .fs-fq__q {
+		font-family: var(--serif);
+		font-size: 18px;
+		flex: 1 1 auto;
+	}
+
+	.sc-ai-content .fs-fq__btn.is-on .fs-fq__q {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.sc-ai-content .fs-fq__btn.is-on .fs-chev {
+		transform: rotate(180deg);
+	}
+
+	.sc-ai-content .fs-fq__a {
+		display: none;
+		padding: 0 0 20px;
+		font-size: 16px;
+		color: var(--ink-soft);
+	}
+
+	.sc-ai-content .fs-fq__a.is-on {
+		display: block;
+	}
+
+	.sc-ai-content .fs-badges {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 30px 20px;
+	}
+
+	@media (min-width: 640px) {
+		.sc-ai-content .fs-badges {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.sc-ai-content .fs-bdg {
+		text-align: center;
+	}
+
+	.sc-ai-content .fs-bdg__c {
+		width: 66px;
+		height: 66px;
+		border-radius: 999px;
+		border: 1.5px solid var(--line-ink);
+		display: grid;
+		place-items: center;
+		margin: 0 auto 12px;
+	}
+
+	.sc-ai-content .fs-bdg__c svg {
+		display: block;
+	}
+
+	.sc-ai-content .fs-bdg span {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.sc-ai-content .fs-stat {
+		background: var(--cream-2);
+		border-radius: 28px;
+		text-align: center;
+		padding: 70px 22px;
+	}
+
+	.sc-ai-content .fs-stat__o {
+		font-family: var(--serif);
+		font-size: 26px;
+	}
+
+	.sc-ai-content .fs-stat__n {
+		font-family: var(--serif);
+		font-size: clamp(58px, 10vw, 120px);
+		line-height: 1.02;
+		font-weight: 700;
+		color: var(--orange);
+	}
+
+	.sc-ai-content .fs-stat__c {
+		font-family: var(--serif);
+		font-size: clamp(22px, 2.6vw, 34px);
+	}
+
+	.sc-ai-content .fs-tl {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.sc-ai-content .fs-tl__track,
+	.sc-ai-content .fs-tl__fill {
+		position: absolute;
+		top: 15px;
+		height: 4px;
+		border-radius: 999px;
+	}
+
+	.sc-ai-content .fs-tl__track {
+		left: 16.6%;
+		right: 16.6%;
+		background: #EBDFCC;
+	}
+
+	.sc-ai-content .fs-tl__fill {
+		left: 16.6%;
+		width: 33.4%;
+		background: var(--orange);
+	}
+
+	.sc-ai-content .fs-tl__i {
+		text-align: center;
+		padding: 0 14px;
+	}
+
+	.sc-ai-content .fs-tl__d {
+		position: relative;
+		z-index: 1;
+		width: 34px;
+		height: 34px;
+		border-radius: 999px;
+		background: #fff;
+		border: 3px solid #EBDFCC;
+		display: grid;
+		place-items: center;
+		margin: 0 auto 18px;
+		color: transparent;
+	}
+
+	.sc-ai-content .fs-tl__i.is-done .fs-tl__d {
+		background: var(--orange);
+		border-color: var(--orange);
+		color: #fff;
+	}
+
+	.sc-ai-content .fs-tl__d svg {
+		display: block;
+	}
+
+	.sc-ai-content .fs-tl__t {
+		font-family: var(--serif);
+		font-size: 19px;
+		font-weight: 700;
+		margin-bottom: 6px;
+	}
+
+	.sc-ai-content .fs-tl__p {
+		font-size: 14px;
+		color: var(--ink-soft);
+	}
+
+	@media (max-width: 639px) {
+		.sc-ai-content .fs-tl {
+			grid-template-columns: 1fr;
+			gap: 26px;
+		}
+
+		.sc-ai-content .fs-tl__track,
+		.sc-ai-content .fs-tl__fill {
+			display: none;
+		}
+	}
+
+	.sc-ai-content .fs-cmp {
+		background: #fff;
+		border-radius: 28px;
+		padding: 46px 20px;
+	}
+
+	.sc-ai-content .fs-tbl {
+		width: 100%;
+		max-width: 780px;
+		margin-inline: auto;
+		border-collapse: collapse;
+	}
+
+	.sc-ai-content .fs-tbl,
+	.sc-ai-content .fs-tbl th,
+	.sc-ai-content .fs-tbl td {
+		border: 0;
+	}
+
+	.sc-ai-content .fs-tbl td,
+	.sc-ai-content .fs-tbl th {
+		padding: 15px 12px;
+		text-align: center;
+		font-size: 15px;
+	}
+
+	.sc-ai-content .fs-tbl th {
+		font-family: var(--serif);
+		font-size: 17px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-tbl tr>*:first-child {
+		text-align: left;
+		font-family: var(--serif);
+		font-size: 17px;
+	}
+
+	.sc-ai-content .fs-tbl tbody tr>*:first-child,
+	.sc-ai-content .fs-tbl tbody tr>*:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.sc-ai-content .fs-tbl tr>*:nth-child(2) {
+		background: #4A3423;
+		color: #fff;
+	}
+
+	.sc-ai-content .fs-tbl thead tr>*:nth-child(2) {
+		border-radius: 18px 18px 0 0;
+		padding-top: 24px;
+	}
+
+	.sc-ai-content .fs-tbl tbody tr:last-child>*:nth-child(2) {
+		border-radius: 0 0 18px 18px;
+		padding-bottom: 24px;
+	}
+
+	.sc-ai-content .fs-tbl svg {
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	.sc-ai-content .fs-tbl .fs-no {
+		color: var(--muted);
+	}
+
+	.sc-ai-content .fs-tbl .fs-fine {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	.sc-ai-content .fs-leg {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 34px;
+	}
+
+	@media (min-width: 860px) {
+		.sc-ai-content .fs-leg {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			align-items: start;
+		}
+	}
+
+	.sc-ai-content .fs-leg__y {
+		display: inline-block;
+		background: var(--orange);
+		color: #fff;
+		font-size: 14px;
+		font-weight: 800;
+		padding: 10px 20px;
+		border-radius: 999px;
+		margin-bottom: 16px;
+	}
+
+	.sc-ai-content .fs-leg__h {
+		font-family: var(--serif);
+		font-size: 22px;
+		font-weight: 700;
+		margin-bottom: 12px;
+	}
+
+	.sc-ai-content .fs-leg ul {
+		margin: 0;
+		padding-left: 20px;
+	}
+
+	.sc-ai-content .fs-leg li {
+		font-size: 15px;
+		color: var(--ink-soft);
+		margin-bottom: 8px;
+	}
+
+	.sc-ai-content .fs-crev {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 36px;
+		align-items: center;
+		margin-bottom: 46px;
+	}
+
+	@media (min-width: 860px) {
+		.sc-ai-content .fs-crev {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			gap: 56px;
+		}
+	}
+
+	.sc-ai-content .fs-crev__l {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		align-items: flex-start;
+	}
+
+	.sc-ai-content .fs-rvlist {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: block;
+	}
+
+	.sc-ai-content .fs-rvlist>li {
+		margin-block-start: 0;
+		border-top: 1px solid var(--line);
+		padding: 28px 0;
+	}
+
+	.sc-ai-content .fs-rvlist>li:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.sc-ai-content .fs-rv {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		align-items: flex-start;
+	}
+
+	.sc-ai-content .fs-rvtop {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+
+	.sc-ai-content .fs-rvdate {
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.sc-ai-content .fs-rvtitle {
+		font-family: var(--serif);
+		font-size: 21px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-rvbody {
+		font-family: var(--serif);
+		font-size: 17px;
+		line-height: 1.65;
+	}
+
+	.sc-ai-content .fs-rvfoot {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		flex-wrap: wrap;
+		margin-top: 4px;
+	}
+
+	.sc-ai-content .fs-rvname {
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-rvver {
+		border: 1px solid var(--line-ink);
+		border-radius: 999px;
+		padding: 5px 13px;
+		font-size: 13px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-pag {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		margin-top: 32px;
+		flex-wrap: wrap;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-pag a,
+	.sc-ai-content .fs-pag button {
+		color: var(--ink) !important;
+		box-shadow: none !important;
+	}
+
+	.sc-ai-content .fs-sticky {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.sc-ai-content .fs-stickyimg {
+		width: 56px;
+		height: 56px;
+		object-fit: cover;
+		border-radius: 10px;
+		display: block;
+		flex: 0 0 auto;
+	}
+
+	.sc-ai-content .fs-sticky__i {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		flex: 1 1 170px;
+	}
+
+	.sc-ai-content .fs-sticky__i h4 {
+		font-family: var(--serif);
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.sc-ai-content .fs-sticky__c {
+		flex: 0 0 auto;
+		min-width: 190px;
+	}
+
+	.sc-ai-content .fs-sticky__var {
+		flex: 0 0 auto;
+		min-width: 200px;
+	}
+
+	.sc-ai-content .fs-sticky__var .sc-form-label {
+		display: none;
+	}
+
+	.sc-ai-content .fs-sticky__var select {
+		appearance: none;
+		-webkit-appearance: none;
+		width: 100%;
+		cursor: pointer;
+		height: auto !important;
+		min-height: 0 !important;
+		background-color: var(--cream-2);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2345301F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 12px center;
+		background-size: 18px;
+		border: 1.5px solid var(--line-ink) !important;
+		border-radius: 10px !important;
+		padding: 11px 38px 11px 14px !important;
+		margin: 0 !important;
+		font-family: var(--sans);
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--ink);
+		line-height: 1.4 !important;
+		box-shadow: none !important;
+	}
+
+	.sc-ai-content .fs-sticky__var select:focus-visible {
+		outline: 2px solid var(--orange);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 700px) {
+
+		.sc-ai-content .fs-sticky__var,
+		.sc-ai-content .fs-sticky__c {
+			flex: 1 1 100%;
+			min-width: 0;
+		}
+	}
+</style>
+
+<div class="fs">
+
+	<div class="fs-promo">Back To School | 20% Sitewide, 50% Subscriptions</div>
+
+	<div class="fs-wrap">
+		<div class="fs-hero">
+
+			<div>
+				<div class="fs-flags">
+					<span class="fs-flag"><a href="https://"></a>New</span>
+					<span class="fs-flag"><em></em>Online Exclusive</span>
+				</div>
+				<sc-product-media desktop-gallery="true" show-thumbnails="true" thumbnails-per-page="5" lightbox="true"
+					auto-height="true"></sc-product-media>
+			</div>
+
+			<div class="fs-buy">
+
+				<div class="fs-h1"><sc-product-title level="1"></sc-product-title></div>
+
+				<div class="fs-rate">
+					<sc-product-review-average-rating-stars size="20px" fill-color="#E8751A"
+						link-to-reviews="false"></sc-product-review-average-rating-stars>
+					<sc-product-review-total-rating show-label="true"
+						link-to-reviews="false"></sc-product-review-total-rating>
+				</div>
+
+				<div>
+					<div class="fs-pick">
+						<span>Pack Size:</span>
+						<sc-product-selected-variant class="fs-selvar" separator=" / "></sc-product-selected-variant>
+					</div>
+					<div class="fs-pack">
+						<sc-product-variant-pills>
+							<sc-product-variant-pill></sc-product-variant-pill>
+						</sc-product-variant-pills>
+					</div>
+				</div>
+
+				<div>
+					<div class="fs-pick"><span>Pick a Delivery Option:</span></div>
+					<div class="fs-prices">
+						<sc-product-price-chooser label="" columns="1">
+
+							<sc-product-price-choice-template for="recurring">
+								<div class="fs-row">
+									<div class="fs-row__top">
+										<div class="fs-row__label">
+											<span class="fs-radio"></span>
+											<sc-price-name class="fs-pname"></sc-price-name>
+											<span class="fs-badge">SAVE 50%</span>
+										</div>
+										<div class="fs-row__money">
+											<div class="fs-money">
+												<sc-price-scratch-amount class="fs-scratch"></sc-price-scratch-amount>
+												<sc-price-amount class="fs-amt"></sc-price-amount>
+											</div>
+											<div class="fs-unit">$0.83/Serving</div>
+											<sc-price-interval class="fs-int"></sc-price-interval>
+										</div>
+									</div>
+									<hr class="fs-hr" />
+									<div class="fs-perks">
+										<div class="fs-perk"><sc-icon icon-name="check-circle-2"
+												size="22"></sc-icon><span><b>50% OFF</b> of first order</span></div>
+										<div class="fs-perk"><sc-icon icon-name="check-circle-2"
+												size="22"></sc-icon><span><b>20% OFF</b> on recurring orders</span>
+										</div>
+										<div class="fs-perk"><sc-icon icon-name="check-circle-2"
+												size="22"></sc-icon><span>Lowest Price Option</span></div>
+										<div class="fs-perk"><sc-icon icon-name="check-circle-2"
+												size="22"></sc-icon><span>Cancel Any Time</span></div>
+									</div>
+								</div>
+							</sc-product-price-choice-template>
+
+							<sc-product-price-choice-template for="one-time">
+								<div class="fs-row">
+									<div class="fs-row__top">
+										<div class="fs-row__label">
+											<span class="fs-radio"></span>
+											<sc-price-name class="fs-pname"></sc-price-name>
+											<span class="fs-badge">SAVE 20%</span>
+										</div>
+										<div class="fs-row__money">
+											<div class="fs-money">
+												<sc-price-scratch-amount class="fs-scratch"></sc-price-scratch-amount>
+												<sc-price-amount class="fs-amt"></sc-price-amount>
+											</div>
+											<div class="fs-unit">$1.33/Serving</div>
+										</div>
+									</div>
+								</div>
+							</sc-product-price-choice-template>
+
+						</sc-product-price-chooser>
+					</div>
+				</div>
+
+				<div class="fs-cta">
+					<sc-product-buy-buttons>
+						<sc-product-buy-button text="Add To Cart" add-to-cart="true" width="100"
+							out-of-stock-text="Sold Out" unavailable-text="Unavailable"></sc-product-buy-button>
+					</sc-product-buy-buttons>
+				</div>
+
+				<div class="fs-trust">
+					<div class="fs-trust__i"><sc-icon icon-name="truck" size="22"></sc-icon><span>Ships in 24 Hours
+							(Mon-Fri)</span></div>
+					<div class="fs-trust__i"><sc-icon icon-name="credit-card" size="22"></sc-icon><span>60-day Money
+							Back Guarantee</span></div>
+					<div class="fs-trust__i"><sc-icon icon-name="shopping-bag" size="22"></sc-icon><span>+400 Million
+							Cups Sold</span></div>
+				</div>
+
+				<div class="fs-clin">
+					<div class="fs-clin__h"><sc-icon icon-name="users" size="24"></sc-icon><span>Loved By Customers
+							new</span></div>
+					<div class="fs-clinp"><sc-product-review-total-rating class="fs-cnt" show-label="false"
+							show-for-zero-reviews="true" link-to-reviews="false"></sc-product-review-total-rating>
+						customers have reviewed this product.</div>
+				</div>
+
+				<div class="fs-carousel" data-wp-interactive='{"namespace":"surecart/ai-content"}'
+					data-wp-context='{"atStart":true,"atEnd":true}'>
+					<button type="button" class="fs-arrow fs-arrow--prev" data-wp-on--click="actions.railPrev"
+						aria-label="Previous review"><sc-icon icon-name="arrow-left" size="20"></sc-icon></button>
+					<button type="button" class="fs-arrow fs-arrow--next" data-wp-on--click="actions.railNext"
+						aria-label="Next review"><sc-icon icon-name="arrow-right" size="20"></sc-icon></button>
+					<div class="fs-scroll" data-wp-init="callbacks.railInit">
+						<sc-product-review-list>
+							<sc-product-review-list-content>
+								<sc-product-review-template class="fs-rlist">
+									<div class="fs-rcard">
+										<sc-product-review-rating-stars size="20px"
+											fill-color="#E8751A"></sc-product-review-rating-stars>
+										<sc-product-review-title class="fs-rtitle"></sc-product-review-title>
+										<sc-product-review-content class="fs-rbody"></sc-product-review-content>
+										<div class="fs-rfoot">
+											<sc-product-review-reviewer-name
+												class="fs-rname"></sc-product-review-reviewer-name>
+											<sc-product-review-verified-badge class="fs-rver" show-label="true"
+												label="Verified Buyer"
+												icon-size="16"></sc-product-review-verified-badge>
+										</div>
+									</div>
+								</sc-product-review-template>
+							</sc-product-review-list-content>
+							<sc-product-review-list-no-reviews>
+								<div class="fs-empty">
+									<p>No reviews yet.</p>
+								</div>
+							</sc-product-review-list-no-reviews>
+						</sc-product-review-list>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<h2 class="fs-h2 fs-center">Focus and Energy without the Jitters</h2>
+		<div class="fs-focus">
+			<div class="fs-shot">
+				<img class="fs-shotimg"
+					src="http://sc.local/wp-content/uploads/2026/09/Benefits_-_Original_Mushroom_Coffee_-_2_5196eac5-e8bd-4d9a-b8cb-3dd6e79e42bb.webp"
+					alt="Original Mushroom Coffee benefits" loading="lazy" />
+			</div>
+			<div class="fs-acc" data-wp-interactive='{"namespace":"surecart/ai-content"}'
+				data-wp-context='{"selected":"b1"}'>
+				<div class="fs-acc__row">
+					<button type="button" class="fs-acc__btn is-default" data-value="b1"
+						data-wp-on--click="actions.select" data-wp-class--is-on="state.isSelected">
+						<span class="fs-blob"><sc-icon icon-name="target" size="24"></sc-icon></span>
+						<span class="fs-acc__t">Enhanced Mental Focus</span>
+						<span class="fs-chev"><sc-icon icon-name="chevron-down" size="20"></sc-icon></span>
+					</button>
+					<div class="fs-acc__panel is-default" data-value="b1" data-wp-class--is-on="state.isSelected">Lion's
+						Mane is the headline mushroom here, traditionally used to support clarity and concentration.
+						Paired with a lower caffeine dose, you get attention without the edge.</div>
+				</div>
+				<div class="fs-acc__row">
+					<button type="button" class="fs-acc__btn" data-value="b2" data-wp-on--click="actions.select"
+						data-wp-class--is-on="state.isSelected">
+						<span class="fs-blob"><sc-icon icon-name="trending-up" size="24"></sc-icon></span>
+						<span class="fs-acc__t">Boost Of Energy</span>
+						<span class="fs-chev"><sc-icon icon-name="chevron-down" size="20"></sc-icon></span>
+					</button>
+					<div class="fs-acc__panel" data-value="b2" data-wp-class--is-on="state.isSelected">50mg of caffeine,
+						roughly half a standard cup, plus Vitamin B12 for normal energy metabolism. Enough lift to start
+						the day, not enough to wreck the afternoon.</div>
+				</div>
+				<div class="fs-acc__row">
+					<button type="button" class="fs-acc__btn" data-value="b3" data-wp-on--click="actions.select"
+						data-wp-class--is-on="state.isSelected">
+						<span class="fs-blob"><sc-icon icon-name="activity" size="24"></sc-icon></span>
+						<span class="fs-acc__t">Gut Health</span>
+						<span class="fs-chev"><sc-icon icon-name="chevron-down" size="20"></sc-icon></span>
+					</button>
+					<div class="fs-acc__panel" data-value="b3" data-wp-class--is-on="state.isSelected">Prebiotic fibre
+						and one billion CFU of probiotics per serving. Low acidity also makes it easier going than a
+						dark roast on an empty stomach.</div>
+				</div>
+				<div class="fs-acc__row">
+					<button type="button" class="fs-acc__btn" data-value="b4" data-wp-on--click="actions.select"
+						data-wp-class--is-on="state.isSelected">
+						<span class="fs-blob"><sc-icon icon-name="wind" size="24"></sc-icon></span>
+						<span class="fs-acc__t"><strong></strong>No Jitters</span>
+						<span class="fs-chev"><sc-icon icon-name="chevron-down" size="20"></sc-icon></span>
+					</button>
+					<div class="fs-acc__panel" data-value="b4" data-wp-class--is-on="state.isSelected">Chaga is an
+						adaptogen used traditionally to help the body handle stress. Combined with the halved caffeine
+						load, the result is a much softer landing.</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-tabs" data-wp-interactive='{"namespace":"surecart/ai-content"}'
+			data-wp-context='{"selected":"taste"}'>
+			<div class="fs-pills">
+				<button type="button" class="fs-pill is-default" data-value="taste" data-wp-on--click="actions.select"
+					data-wp-class--is-on="state.isSelected">Taste</button>
+				<button type="button" class="fs-pill" data-value="benefits" data-wp-on--click="actions.select"
+					data-wp-class--is-on="state.isSelected">Benefits</button>
+				<button type="button" class="fs-pill" data-value="ingredients" data-wp-on--click="actions.select"
+					data-wp-class--is-on="state.isSelected">Ingredients</button>
+				<button type="button" class="fs-pill" data-value="faqs" data-wp-on--click="actions.select"
+					data-wp-class--is-on="state.isSelected">FAQs</button>
+			</div>
+
+			<div class="fs-panel is-default" data-value="taste" data-wp-class--is-on="state.isSelected">
+				<h2 class="fs-h2 fs-center">How To Use &amp; Taste</h2>
+				<div class="fs-card">
+					<div class="fs-cols">
+						<div class="fs-col">
+							<div class="fs-lab">Product Description</div>
+							<sc-product-description class="fs-desc"></sc-product-description>
+						</div>
+						<div class="fs-col">
+							<div class="fs-lab">Tasting Notes</div>
+							<p>Notes of caramel and toasted nut, smooth and low-acid, with a faint earthiness from the
+								Chaga.</p>
+						</div>
+						<div class="fs-col">
+							<div class="fs-lab">Caffeine Level</div>
+							<p>Half-caf, 50mg</p>
+						</div>
+						<div class="fs-col">
+							<div class="fs-lab">Usage</div>
+							<p>30 servings/bag. Pour 1 Tbsp into a mug. Add 8 fl. oz. of hot water. Mix well and enjoy.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="fs-panel" data-value="benefits" data-wp-class--is-on="state.isSelected">
+				<h2 class="fs-h2 fs-center">Coffee Made Smarter</h2>
+				<div class="fs-bens">
+					<div class="fs-ben">
+						<div class="fs-blob"><sc-icon icon-name="target" size="26"></sc-icon></div>
+						<h3>Mental Focus</h3>
+						<p>Lion's Mane for clarity through the morning.</p>
+					</div>
+					<div class="fs-ben">
+						<div class="fs-blob"><sc-icon icon-name="zap" size="26"></sc-icon></div>
+						<h3>Energy Boost</h3>
+						<p>Half the caffeine, a much softer landing.</p>
+					</div>
+					<div class="fs-ben">
+						<div class="fs-blob"><sc-icon icon-name="sun" size="26"></sc-icon></div>
+						<h3>Stress Relief</h3>
+						<p>Chaga, a traditional adaptogen.</p>
+					</div>
+					<div class="fs-ben">
+						<div class="fs-blob"><sc-icon icon-name="heart" size="26"></sc-icon></div>
+						<h3>Gut Health</h3>
+						<p>Prebiotics, probiotics and B12.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="fs-panel" data-value="ingredients" data-wp-class--is-on="state.isSelected">
+				<h2 class="fs-h2 fs-center">What's Inside</h2>
+				<div class="fs-facts">
+					<div class="fs-fact"><span>Organic instant Arabica coffee</span><span>1.5 g</span></div>
+					<div class="fs-fact"><span>Organic Lion's Mane extract</span><span>500 mg</span></div>
+					<div class="fs-fact"><span>Organic Chaga extract</span><span>250 mg</span></div>
+					<div class="fs-fact"><span>Vitamin B12</span><span>2.4 mcg</span></div>
+					<div class="fs-fact"><span>Prebiotic fibre &amp; probiotics</span><span>1 billion CFU</span></div>
+					<div class="fs-fact"><span>Caffeine per serving</span><span>50 mg</span></div>
+				</div>
+			</div>
+
+			<div class="fs-panel" data-value="faqs" data-wp-class--is-on="state.isSelected">
+				<h2 class="fs-h2 fs-center">Frequently Asked Questions</h2>
+				<div class="fs-faqs" data-wp-interactive='{"namespace":"surecart/ai-content"}'
+					data-wp-context='{"selected":"none"}'>
+					<div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q1" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Does this coffee taste
+									like mushrooms?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q1" data-wp-class--is-on="state.isSelected">Despite the
+								name, no. It reads as a smooth medium roast with notes of caramel; the extracts are
+								dosed for effect rather than flavour, so they sit under the coffee as a faint
+								earthiness.</div>
+						</div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q2" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Is this product
+									organic?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q2" data-wp-class--is-on="state.isSelected">Yes. USDA
+								Organic certified, and every batch is third-party tested for heavy metals and mycotoxins
+								before it ships.</div>
+						</div>
+					</div>
+					<div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q3" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Do I need to set up a
+									subscription?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q3" data-wp-class--is-on="state.isSelected">No. Try Once
+								is a straightforward one-off purchase. Subscribing is simply the cheaper option, and you
+								can cancel from your account at any time.</div>
+						</div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q4" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Can I drink this coffee
+									every day?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q4" data-wp-class--is-on="state.isSelected">It is made as
+								a daily cup. If you are pregnant, nursing or on medication, check with your doctor
+								first, as with any supplement.</div>
+						</div>
+					</div>
+					<div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q5" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Do you offer a money-back
+									guarantee?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q5" data-wp-class--is-on="state.isSelected">Yes, 60 days.
+								If it is not for you, get in touch and we will refund it, even if the pouch is open.
+							</div>
+						</div>
+						<div class="fs-fq">
+							<button type="button" class="fs-fq__btn" data-value="q6" data-wp-on--click="actions.select"
+								data-wp-class--is-on="state.isSelected"><span class="fs-fq__q">Is there caffeine in
+									it?</span><span class="fs-chev"><sc-icon icon-name="chevron-down"
+										size="20"></sc-icon></span></button>
+							<div class="fs-fq__a" data-value="q6" data-wp-class--is-on="state.isSelected">About 50mg per
+								serving, roughly half a standard cup of drip coffee. Enough to feel it, little enough to
+								have it later in the day.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-badges">
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="coffee" size="26"></sc-icon></div><span>Smooth Taste</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="award" size="26"></sc-icon></div><span>Certified
+					Organic</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="x-circle" size="26"></sc-icon></div><span>No Filler
+					Mycelium</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="sun" size="26"></sc-icon></div><span>Plant-Based</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="book-open" size="26"></sc-icon></div>
+				<span>Science-Backed</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="shield" size="26"></sc-icon></div><span>Tested For
+					Toxins</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="x" size="26"></sc-icon></div><span>Gluten Free</span>
+			</div>
+			<div class="fs-bdg">
+				<div class="fs-bdg__c"><sc-icon icon-name="activity" size="26"></sc-icon></div><span>Keto</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-stat">
+			<div class="fs-stat__o">Over</div>
+			<div class="fs-stat__n">400M+</div>
+			<div class="fs-stat__c">Cups Of Mushroom Coffee Served</div>
+			<div class="fs-eyebrow">&amp; Thousands Of Lives Changed</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-center">
+			<div class="fs-eyebrow">Formulated To Change Your Day</div>
+			<h2 class="fs-h2">Subscribe And Start Feeling The Benefits</h2>
+			<p class="fs-sub">What most people describe over the first week of switching.</p>
+		</div>
+		<div class="fs-tl">
+			<div class="fs-tl__track"></div>
+			<div class="fs-tl__fill"></div>
+			<div class="fs-tl__i is-done">
+				<div class="fs-tl__d"><sc-icon icon-name="check" size="18"></sc-icon></div>
+				<div class="fs-tl__t">Immediately</div>
+				<div class="fs-tl__p">Enjoy a cup of coffee, full of flavour, without the jitters.</div>
+			</div>
+			<div class="fs-tl__i is-done">
+				<div class="fs-tl__d"><sc-icon icon-name="check" size="18"></sc-icon></div>
+				<div class="fs-tl__t">In a few days</div>
+				<div class="fs-tl__p">Sustained energy and a softer landing throughout your day.</div>
+			</div>
+			<div class="fs-tl__i">
+				<div class="fs-tl__d"><sc-icon icon-name="check" size="18"></sc-icon></div>
+				<div class="fs-tl__t">Within 7 days</div>
+				<div class="fs-tl__p">Less irritable, more focused, while still enjoying delicious coffee.</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-cmp">
+			<div class="fs-center">
+				<div class="fs-eyebrow">Mushroom Coffee vs Regular Coffee</div>
+				<h2 class="fs-h2">Coffee Made Smarter</h2>
+			</div>
+			<table class="fs-tbl">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Mushroom Coffee</th>
+						<th>Regular Coffee</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Coffee Quality</td>
+						<td>Premium Arabica</td>
+						<td class="fs-no">Low Quality</td>
+					</tr>
+					<tr>
+						<td>No Jitters</td>
+						<td><sc-icon icon-name="check" size="20"></sc-icon></td>
+						<td class="fs-no"><sc-icon icon-name="x" size="20"></sc-icon></td>
+					</tr>
+					<tr>
+						<td>Positive Mood</td>
+						<td><sc-icon icon-name="check" size="20"></sc-icon></td>
+						<td class="fs-no"><sc-icon icon-name="x" size="20"></sc-icon></td>
+					</tr>
+					<tr>
+						<td>Gut Support</td>
+						<td><sc-icon icon-name="check" size="20"></sc-icon></td>
+						<td class="fs-no"><sc-icon icon-name="x" size="20"></sc-icon></td>
+					</tr>
+					<tr>
+						<td>Less Acidic</td>
+						<td><sc-icon icon-name="check" size="20"></sc-icon></td>
+						<td class="fs-no"><sc-icon icon-name="x" size="20"></sc-icon></td>
+					</tr>
+					<tr>
+						<td>USDA Organic</td>
+						<td><sc-icon icon-name="check" size="20"></sc-icon></td>
+						<td class="fs-no"><sc-icon icon-name="x" size="20"></sc-icon></td>
+					</tr>
+					<tr>
+						<td>100% Real Mushroom</td>
+						<td class="fs-fine">Fruiting body extracts only, no cheap mycelium</td>
+						<td class="fs-no fs-fine">No mushroom, no benefits</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<h2 class="fs-h2 fs-center">Mushroom Legacy Beyond A Decade</h2>
+		<div class="fs-leg">
+			<div>
+				<span class="fs-leg__y">2012 - 2017</span>
+				<div class="fs-leg__h">Finnish Funguys</div>
+				<ul>
+					<li>Founded by a 13th-generation farmer and a team of Finnish funguys.</li>
+					<li>After years of perfecting, Mushroom Coffee was born.</li>
+					<li>From freezing Finland to sunny California, the leap was made.</li>
+				</ul>
+			</div>
+			<div>
+				<span class="fs-leg__y">2018 - 2023</span>
+				<div class="fs-leg__h">The Shroom Boom Starts</div>
+				<ul>
+					<li>The team grows; three offices later, roots planted in Venice, CA.</li>
+					<li>Mushroom Coffee becomes a sensation with podcasts and a-list fans.</li>
+					<li>Shroom Rooms open in Venice and Soho, serving free mushroom coffee.</li>
+				</ul>
+			</div>
+			<div>
+				<span class="fs-leg__y">2024 &amp; Beyond</span>
+				<div class="fs-leg__h">400 Million Cups Sold</div>
+				<ul>
+					<li>Found in thousands of US stores including Whole Foods and Sprouts.</li>
+					<li>A number-one bestseller on Amazon, outrunning the big coffee brands.</li>
+					<li>Over 400 million cups served, and there is much more brewing.</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<div class="fs-center">
+			<div class="fs-clin__h" style="justify-content:center"><sc-icon icon-name="users"
+					size="24"></sc-icon><span>Clinician Reviews</span></div>
+			<h2 class="fs-h2">Independent Clinician Evaluations</h2>
+			<p class="fs-sub">Clinicians can receive product samples and are never compensated to submit evaluations.
+			</p>
+		</div>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<h2 class="fs-h2">Customer Reviews</h2>
+		<div class="fs-crev">
+			<div class="fs-crev__l">
+				<sc-product-review-average-rating-stars size="30px"
+					fill-color="#E8751A"></sc-product-review-average-rating-stars>
+				<div class="fs-rate"><sc-product-review-total-rating show-label="true" show-for-zero-reviews="true"
+						link-to-reviews="false"></sc-product-review-total-rating></div>
+				<div class="fs-addrev"><sc-product-review-add-button
+						label="Write a review"></sc-product-review-add-button></div>
+			</div>
+			<sc-product-review-breakdown columns="1" size="16px" fill-color="#E8751A" bar-fill-color="#E8751A"
+				bar-background-color="#EBDFCC"></sc-product-review-breakdown>
+		</div>
+
+		<sc-product-review-list>
+			<sc-product-review-list-content>
+				<sc-product-review-template class="fs-rvlist">
+					<div class="fs-rv">
+						<div class="fs-rvtop">
+							<sc-product-review-rating-stars size="18px"
+								fill-color="#E8751A"></sc-product-review-rating-stars>
+							<sc-product-review-date class="fs-rvdate"></sc-product-review-date>
+						</div>
+						<sc-product-review-title class="fs-rvtitle"></sc-product-review-title>
+						<sc-product-review-content class="fs-rvbody"></sc-product-review-content>
+						<div class="fs-rvfoot">
+							<sc-product-review-reviewer-name class="fs-rvname"></sc-product-review-reviewer-name>
+							<sc-product-review-verified-badge class="fs-rvver" show-label="true" label="Verified Buyer"
+								icon-size="15"></sc-product-review-verified-badge>
+						</div>
+					</div>
+				</sc-product-review-template>
+			</sc-product-review-list-content>
+
+			<sc-product-review-list-no-reviews>
+				<div class="fs-empty">
+					<p>No reviews yet. Be the first to tell people how it tastes.</p>
+				</div>
+			</sc-product-review-list-no-reviews>
+
+			<sc-product-review-pagination class="fs-pag" show-label="true">
+				<sc-product-review-pagination-previous label="Previous"></sc-product-review-pagination-previous>
+				<sc-product-review-pagination-numbers></sc-product-review-pagination-numbers>
+				<sc-product-review-pagination-next label="Next"></sc-product-review-pagination-next>
+			</sc-product-review-pagination>
+		</sc-product-review-list>
+	</div>
+
+	<div class="fs-wrap fs-sec">
+		<h2 class="fs-h2 fs-center">You May Also Like</h2>
+		<div class="fs-scroll">
+			<sc-product-list-related limit="8">
+				<sc-product-list-content>
+					<sc-product-template class="fs-plist">
+						<div class="fs-pcard">
+							<div class="fs-pcard__im">
+								<sc-product-image sizing="cover" aspect-ratio="1/1"></sc-product-image>
+							</div>
+							<div class="fs-pcard__b">
+								<sc-product-title level="3"></sc-product-title>
+								<sc-product-list-price class="fs-pprice" show-range="true"></sc-product-list-price>
+							</div>
+						</div>
+					</sc-product-template>
+				</sc-product-list-content>
+				<sc-product-list-no-products>
+					<div class="fs-empty">
+						<p>No related products yet.</p>
+					</div>
+				</sc-product-list-no-products>
+			</sc-product-list-related>
+		</div>
+	</div>
+
+	<sc-sticky-purchase width="1080px">
+		<div class="fs-sticky">
+			<img class="fs-stickyimg" src="http://sc.local/wp-content/uploads/2026/09/ogm-instant-ms-4bags-2026.webp"
+				alt="" loading="lazy" />
+			<div class="fs-sticky__i">
+				<sc-product-title level="4"></sc-product-title>
+				<div class="fs-money">
+					<sc-product-selected-price-scratch-amount
+						class="fs-scratch"></sc-product-selected-price-scratch-amount>
+					<sc-product-selected-price-amount class="fs-amt"></sc-product-selected-price-amount>
+					<sc-product-selected-price-interval class="fs-int"></sc-product-selected-price-interval>
+				</div>
+			</div>
+			<div class="fs-sticky__var">
+				<sc-product-variant-pills>
+					<sc-product-variant-pill></sc-product-variant-pill>
+				</sc-product-variant-pills>
+			</div>
+			<div class="fs-sticky__c fs-cta">
+				<sc-product-buy-buttons>
+					<sc-product-buy-button text="Add To Cart" add-to-cart="true" width="100"></sc-product-buy-button>
+				</sc-product-buy-buttons>
+			</div>
+		</div>
+	</sc-sticky-purchase>
+
+</div>
+
+<sc-product-review-form></sc-product-review-form>

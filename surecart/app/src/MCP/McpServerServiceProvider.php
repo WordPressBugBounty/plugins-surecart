@@ -7,7 +7,6 @@ use SureCartCore\ServiceProviders\ServiceProviderInterface;
 /**
  * Service provider for MCP (Model Context Protocol) integration.
  *
- * Handles AJAX handlers for MCP adapter plugin install/activate.
  * The MCP adapter plugin's default server automatically exposes
  * all abilities registered via wp_register_ability().
  */
@@ -26,6 +25,12 @@ class McpServerServiceProvider implements ServiceProviderInterface {
 
 		$app = $container[ SURECART_APPLICATION_KEY ];
 		$app->alias( 'aiConnections', 'surecart.ai_connections' );
+
+		$container['surecart.mcp.desktop_extension'] = function () {
+			return new DesktopExtension();
+		};
+
+		$app->alias( 'desktopExtension', 'surecart.mcp.desktop_extension' );
 	}
 
 	/**
@@ -37,5 +42,9 @@ class McpServerServiceProvider implements ServiceProviderInterface {
 	public function bootstrap( $container ) {
 		// AI requests are REST requests, so this can't be admin-only.
 		$container['surecart.ai_connections']->bootstrap();
+
+		if ( is_admin() ) {
+			$container['surecart.mcp.desktop_extension']->bootstrap();
+		}
 	}
 }

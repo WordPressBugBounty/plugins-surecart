@@ -24,10 +24,33 @@ $product_terms = array_map(
 		return [
 			'href' => $params->removeFilterArg( $term->taxonomy, $term->slug ),
 			'name' => $term->name,
-			'id'   => $term->slug,
 		];
 	},
 	$product_terms ?? []
 );
+
+// Variant options, labelled with the option ("Size: M") since a bare value is often ambiguous.
+// Only values the store has, in their stored spelling: the list ignores the rest, and a
+// crafted link must not get its text shown as a filter.
+$variant_option_args = $params->getAllVariantOptionArgs();
+if ( ! empty( $variant_option_args ) ) {
+	foreach ( \SureCart::variantOptionFilters()->resolveArgs( $variant_option_args ) as $handle => $resolved ) {
+		foreach ( $resolved['values'] as $value ) {
+			$product_terms[] = [
+				'href' => $params->removeVariantOptionArg( $handle, $value ),
+				/* translators: 1: variant option name, e.g. Size. 2: selected value, e.g. M. */
+				'name' => sprintf( __( '%1$s: %2$s', 'surecart' ), $resolved['names'][0], $value ),
+			];
+		}
+	}
+}
+
+// One tag for the whole price range; removing it clears both bounds.
+if ( $params->hasPriceArgs() ) {
+	$product_terms[] = [
+		'href' => $params->removePriceArgs(),
+		'name' => \SureCart::priceFilter()->label( $params->getPriceArgs() ),
+	];
+}
 
 return 'file:/view.php';

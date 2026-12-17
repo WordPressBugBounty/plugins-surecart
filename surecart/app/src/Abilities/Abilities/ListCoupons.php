@@ -45,7 +45,7 @@ class ListCoupons extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or search coupons. To search by name, use the "query" parameter (not "search" or "name") — e.g. query="SUMMER". Set archived=true to include archived coupons. For full details on a single coupon, use get-coupon instead. Only known parameters are accepted: query, archived, page, per_page.';
+		return 'Use this to browse or search coupons. To search by name, use the "query" parameter (not "search" or "name") — e.g. query="SUMMER". archived=true returns only archived coupons instead of active ones. For full details on a single coupon, use get-coupon instead. Only known parameters are accepted: query, archived, ids, page, per_page.';
 	}
 
 	/**
@@ -68,7 +68,7 @@ class ListCoupons extends AbstractAbility {
 				),
 				'archived' => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether to include archived coupons.', 'surecart' ),
+					'description' => __( 'true returns only archived coupons instead of active ones.', 'surecart' ),
 					'default'     => false,
 				),
 				'ids'      => array(
@@ -118,7 +118,7 @@ class ListCoupons extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array(

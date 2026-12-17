@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 4.14.1
+Stable tag: 5.0.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,6 +17,8 @@ Sell online with a fast WordPress shop: Stripe & PayPal checkout, digital downlo
 
 SureCart turns WordPress into a fast online store. Add products, a shopping cart, and a conversion-optimized checkout in minutes, then accept one-time and recurring payments with Stripe, PayPal, Mollie, Razorpay, or Paystack.
 
+With SureCart 5.0, you can start your store design with a single prompt and customize it right in WordPress.
+
 Everything is built in: subscriptions with free trials and payment plans, order bumps and upsells, abandoned cart recovery, coupons, an affiliate program, software licensing, taxes, and a customer dashboard.
 
 Looking for a lightweight WooCommerce alternative? SureCart runs payments, subscriptions, and checkout on its own cloud platform, so your site stays fast and your database stays small.
@@ -25,11 +27,21 @@ Looking for a lightweight WooCommerce alternative? SureCart runs payments, subsc
 
 [What’s New](https://surecart.com/whats-new/) | [Blog](https://surecart.com/blog/) | [Docs](https://surecart.com/docs/) | [Video Tutorials](https://www.youtube.com/@SureCartOfficial/) | [Get Help](https://surecart.com/support/open-a-ticket/) | [Community](https://www.facebook.com/groups/surecrafted)
 
-## Start With a Completely Free Store ##
+## Start Selling With $0 Upfront ##
 
-With SureCart’s free plan, you can create a store with full core functionalities: unlimited products, flexible checkout customization, subscription support, and powerful built-in features, without needing a stack of add-ons.
+SureCart’s Launch plan includes unlimited products, customizable checkout, subscriptions, and all built-in commerce features with no monthly base fee. A 2.9% Launch transaction fee applies, along with applicable payment processing and subscription billing fees.
 
 Scale when you’re ready. No forced upgrades. No unnecessary bloat.
+
+## AI eCommerce Store Builder for WordPress ##
+
+Describe the store you want to build in a single prompt. With SureCart’s AI Content Builder and a compatible AI assistant, you can design your shop, collection and product pages, header, footer, cart, checkout, and customer dashboard using your real products and SureCart blocks.
+
+Use Edit with AI in the WordPress admin bar to refine wording and storefront elements while viewing the page. To get started, connect your assistant under SureCart → Settings → AI Assistants. Claude Desktop has a one-click extension.
+
+## Get Your Store Up and Running ##
+
+Import a ready-made store with [SureCart Starter Templates](https://surecart.com/blog/surecart-starter-templates/). The setup guide walks you through adding your first product, branding your store, placing a test order, and connecting payments. Use Site Editor patterns to customize product pages, Quick View, and sticky purchase bars.
 
 ## What Makes SureCart Different? ##
 
@@ -42,7 +54,7 @@ Because of this architecture, you get:
 * A lighter WordPress footprint
 * Reduced database bloat
 * Fewer plugin conflicts
-* Compatibility with caching systems
+* Compatibility with caching systems such as WP Rocket and WP Super Cache
 * Built-in security, backups, and infrastructure handling
 
 The result is a smoother ecommerce experience with less technical overhead and fewer moving parts to manage.
@@ -59,15 +71,13 @@ Each year we send all of our users a survey, so here are the 2025-26 results of 
 
 ## Traditional Storefront ##
 
-Wanting to add a traditional online store to your websites?
+SureCart has all the features for selling products on your website. These include product variations, product collection, coupons, inventory tracking, shipping calculations, product fulfillment, product returns, and customer area. Shoppers can filter by price, color, or size, select variants from product listings, and save products to named lists.
 
-This is where you have a shop page to showcase all of your products, product pages, cart, then checkout?
-
-SureCart has all the features for selling products this way on your website. These include product variations, product collection, coupons, inventory tracking, shipping calculations, product fulfillment, product returns, and customer area.
+Connect [Shippo](https://surecart.com/docs/shippo-integration/) to show live carrier rates at checkout. When fulfilling an order, you can buy domestic or international shipping labels individually or in bulk. If you pack an order into multiple boxes, you can buy a label for each box. Customers can track shipments in their dashboard.
 
 [youtube https://www.youtube.com/watch?v=uIBCcIX8S54]
 
-## Product Pricing Options (Now with Dynamic Pricing) ##
+## Product Pricing Options and Dynamic Pricing ##
 
 SureCart gives you flexible, conversion-focused pricing control without duplicating products or creating complex checkout flows.
 
@@ -84,7 +94,7 @@ You can offer:
 * Setup discounts
 * "Name your own price"
 
-**Dynamic Pricing (New)**
+**Dynamic Pricing**
 
 SureCart also includes built-in Dynamic Pricing, allowing prices to automatically adjust at checkout based on real conditions.
 
@@ -99,6 +109,8 @@ You can:
 Pricing updates instantly at checkout exactly where buying decisions happen.
 
 This makes it easier to increase average order value (AOV), reward loyal customers, and run smarter promotions without adding extra plugins.
+
+Use location-based pricing to adjust prices, discounts, or fees by shopper country. Use product bundles to sell related products and variants together, such as a physical kit with a digital guide.
 
 [youtube https://www.youtube.com/watch?v=vHOamau4BWw]
 
@@ -136,7 +148,7 @@ The second major source of churn is subscribers choosing to cancel. SureCart's [
 
 You can:
 
-* Offer upgrade or downgrade paths with automatic proration
+* Offer upgrade or downgrade paths with automatic proration and choose how credits are calculated for each price
 * Pause a subscription for a set period instead of cancelling it
 * Reactivate cancelled subscriptions
 * Let customers change payment methods
@@ -153,36 +165,25 @@ Because SureCart is cloud-based and API-driven, recurring billing is handled rel
 
 This gives you greater control over subscriber experience, retention, and recurring revenue, all from a single platform.
 
-## The Best WooCommerce Alternative ##
-SureCart is the [WooCommerce alternative](https://wpastra.com/comparison/shopify-vs-woocommerce-vs-surecart/) WordPress users have been asking for!
+## A Lightweight WooCommerce Alternative ##
+SureCart gives you a WordPress storefront with managed checkout, payments, and subscriptions.
 
-We highly respect WooCommerce and how it has paved the way for adding an online store to WordPress. But it's not ideal for everyone.
-
-It would cost you **$2,849 per year, per store**, in WooCommerce add-ons to get the same features SureCart offers out of the box! And your store would be more prone to plugin conflicts, security vulnerabilities, constant updates required for each plugin, and a potentially slower website.
-
-(These are reasons told to us by SureCart merchants that switched from WooCommerce)
-
-There are cases where using WooCommerce may be the only choice for your store due to their deep ecosystem of paid add-ons and payment gateways if you have very specific requirements.
-
-Where SureCart's approach is different. Everything is built in, no add-on required. Everything is made easier, your site will run faster, we are there to support you, you are never alone.
+Already selling with WooCommerce? [Import supported WooCommerce products](https://surecart.com/docs/import-from-woocommerce/) during setup or later under SureCart → Settings → Advanced → Syncing.
 
 ## SureCart Features ##
 These are just some of the key features SureCart users love.
 
 * **Multiple Payment Processors, Express Checkout Apple Pay & Google Pay:**
-Easily connect to Stripe, PayPal, Mollie, Razorpay, and Paystack with support for 135+ currencies, 45+ countries, and dozens of payment methods including cards, wallets, bank debits, and more. You can use multiple processors on a single checkout form. Also, you can optionally accept Apple Pay or Google Pay express checkout options.
+Easily connect to Stripe, PayPal, Mollie, Razorpay, and Paystack with support for 135+ currencies, 45+ countries, and dozens of payment methods including cards, wallets, bank debits, and more. You can use multiple processors on a single checkout form. Also, you can optionally accept Apple Pay or Google Pay express checkout options. You can also offer manual payments such as bank transfer or cash on delivery.
 
 * **Powerful Payment Options:**
 One-time payments, subscriptions with or without free trials, setup fees, payment plans (installments), pay what you want, donations. SureCart covers most ways you may want to be paid, all included on the free plan.
 
-* **Most Complete Subscription Payments System:**
-There is a lot more to recurring billing than rebilling on an interval. SureCart’s subscription engine is second to none, and it goes beyond other ecommerce platforms by offering prorated upgrades and downgrades. If a buyer on a monthly plan wants to move to annual, SureCart prorates the change.
-
 * **Built-In Product Reviews**
 SureCart includes a native product review system so you can collect and display verified customer feedback without installing a separate reviews plugin. You can enable star ratings with written feedback, moderate and approve reviews, and display them directly on product and checkout pages. Reviews are managed inside your SureCart dashboard and work seamlessly with your products and pricing options, helping build trust at the point of purchase without adding extra plugins or complexity.
 
-* **Dynamic Pricing**
-SureCart includes built-in Dynamic Pricing so you can automatically adjust prices at checkout based on real conditions without duplicating products or creating complex coupon rules. You can apply discounts or fees based on cart subtotal, product quantity, customer type, user role, or other checkout conditions, and pricing updates instantly where purchase decisions happen. Dynamic Pricing works seamlessly with one-time payments and subscription products, giving you more flexibility to increase average order value and run smarter promotions without adding extra plugins.
+* **Dynamic Pricing:**
+Add automatic discounts or fees based on rules such as cart subtotal, quantity, or customer role.
 
 * **Order Bumps & Upsell Funnels:**
 SureCart merchants have more profitable stores due to a full suite of revenue optimization features. Generate more revenue with one-click order bumps, post purchase [one-click upsells](https://www.youtube.com/watch?v=97gSH-KPFZU&t=25s), and cart abandonment recovery.
@@ -190,14 +191,17 @@ SureCart merchants have more profitable stores due to a full suite of revenue op
 * **Affiliate Platform:**
 Generate more sales by adding an affiliate program. Easily launch an affiliate program in just a few minutes. You can customize each aspect of your affiliate program, including lifetime commissions, custom affiliate rates, affiliate coupons, and more.
 
-* **Self Service Customer Area (Subscription Upgrades / Downgrades):**
-With our highly customizable customer area, you can have full control on what a customer sees and is able to do. For example, you can let your customers change their personal details, password, access secure digital downloads, update credit cards on file, upgrade a subscription, downgrade a subscription. All with a beautiful and modern user experience.
+* **Payable Invoices and Reporting:**
+Send customers a link to pay an invoice, then track sales and subscriptions with built-in reports.
+
+* **Customizable Customer Dashboard:**
+Design customer account screens in the Site Editor with 20+ dashboard blocks. Customers can manage orders, plans, payment methods, downloads, and licenses in one place.
 
 * **Customizable Shopping Experience:**
 Customize product pages, shop pages, cart, and customer dashboard using an intuitive and powerful drag and drop editor that utilizes the WordPress block editor.
 
 * **Flexible Checkout Form Builder:**
-Create a completely custom checkout form. In fact, create as many as you like. There is no other ecommerce platform with this much customizability. Simply drag and drop fields, price choosers, donation choosers, check boxes, and other parts to create the perfect checkout form.
+Create a completely custom checkout form. In fact, create as many as you like. Simply drag and drop fields, price choosers, donation choosers, check boxes, and other parts to create the perfect checkout form. You can also design Instant Checkout buy-link pages with blocks and custom fields.
 
 * **Coupon Discounts:**
 Incentivizing buyers with a coupon discount is a great way to increase sales. You can easily create unlimited coupons as well as automatically add coupons with a URL parameter.
@@ -208,17 +212,20 @@ Selling digital downloads? This could be software, printables, ebooks, you name 
 * **Slide-out Cart:**
 If you want to sell your products or services using a traditional cart allowing buyers to add items then checkout, you will love SureCart’s beautiful and lightning fast slide-out cart.
 
-* **Complete EU Compliance:**
-If you are an EU-based merchant, you know there are very strict requirements regarding VAT, how you display the prices inclusive of VAT, what information is on invoices, how invoices need to be numbered, etc. SureCart has you covered.
+* **EU VAT and Itemized Taxes:**
+Display VAT-inclusive prices and show named components of a manual tax rate as separate lines at checkout and on invoices.
 
 * **Integrate & Automate:**
 The most important part of an ecommerce platform is how it integrates with other plugins and external platforms. SureCart offers integrations with many WordPress plugins, so you can use SureCart for all of your ecommerce.
 
-* **Seamless Scaling:**
-With other ecommerce plugins, if you get an influx of buyers for that big sale or promotion, unless you have high-powered and high cost hosting, your website will be slow or worse, it will crash. Since SureCart is platform based, when you get an influx of new buyers, you have nothing to worry about because we take care of the scaling for you.
-
 * **Real-time VAT & Sales Tax Calculations:**
 Other ecommerce platforms let you integrate with expensive tax calculation services, usually costing $50 per month and up. Not with SureCart, we are fully integrated with TaxJar, and we pay for the calculations, so you don’t have to. And the setup is a breeze.
+
+* **Product Discovery:**
+Product variant structured data helps eligible variants appear in Google rich results and Merchant Center. Add product identifiers such as GTIN, MPN and brand to help Google match your products. The Agent-Ready Catalog is on by default and makes a public, read-only product feed available to AI shopping assistants. You can turn it off under SureCart → Settings → AI Assistants.
+
+* **AI-Assisted Store Management:**
+Use a connected AI assistant to update products in bulk, including SKUs, stock and shipping details. You can control whether the assistant can edit or delete store data.
 
 ## SureCart Integrations ##
 
@@ -308,26 +315,11 @@ SureCart works with any theme, including:
 * Presto Player
 * AffiliateWP
 
-### OttoKit Integrations ###
-SureCart also integrates with [OttoKit](https://wordpress.org/plugins/suretriggers/), which is like Zapier for WordPress. OttoKit integrates with over 500 apps and services. These will require you to add the OttoKit plugin to your website to integrate with:
+### Multilingual Stores ###
+Use WPML to translate product content and storefront pages, including cart, checkout, and the customer dashboard.
 
-* ActiveCampaign
-* ConvertKit
-* FluentCRM
-* Google Sheets
-* GoHighLevel
-* Klaviyo
-* MailChimp
-* MailGun
-* Restrict Content Pro
-* SendinBlue
-* Slack
-* The Events Calendar
-* Twilio
-* Webhooks
-* WhatsApp
-* Zoom
-* [See the full list](https://suretriggers.com/integrations/)
+### OttoKit Integrations ###
+Connect [OttoKit](https://wordpress.org/plugins/suretriggers/) to automate work across email, CRM, spreadsheets, and other tools. [See the full integrations list](https://suretriggers.com/integrations/).
 
 ## Join The SureCart Facebook Group ##
 Join our [Facebook group community](https://www.facebook.com/groups/surecrafted): Learn the tricks and techniques that other SureCart users are using to grow their business. Also, get exciting insider information on upcoming feature releases.
@@ -368,25 +360,33 @@ Without opting in, the plugin only sends your opt-in choice, the answers you giv
 
 There are 2 parts to SureCart, the platform and the plugin. In order for the plugin to function, it needs to be linked to your account on the platform.
 
+= Can I build my WordPress store with AI? =
+
+Yes. In SureCart 5.0, connect a compatible AI assistant under SureCart → Settings → AI Assistants. Describe the store you want and the AI Content Builder can design it using your products and SureCart blocks. You can refine the design in WordPress or use Edit with AI from the admin bar.
+
 = What payment processors can I use? =
 
-SureCart currently supports payment processing via Stripe, PayPal, Mollie, Razorpay, and Paystack with support for 135+ currencies, 45+ countries, and dozens of payment methods including cards, wallets, bank debits, and more. You can also offer Apple Pay and Google Pay express checkout.
+SureCart currently supports payment processing via Stripe, PayPal, Mollie, Razorpay, and Paystack with support for 135+ currencies, 45+ countries, and dozens of payment methods including cards, wallets, bank debits, and more. You can also offer Apple Pay and Google Pay express checkout. You can also set up manual payment methods such as bank transfer and cash on delivery.
 
 = Does SureCart support subscriptions and recurring payments? =
 
-Yes. You can sell subscriptions with daily, weekly, monthly, yearly, or custom billing intervals, free or paid trials, setup fees, and installment plans. Failed payments are retried automatically, and customers can upgrade, downgrade, or update their payment method from their customer dashboard. Subscriptions can also be paused and resumed.
+Yes. You can sell subscriptions with daily, weekly, monthly, yearly, or custom billing intervals, free or paid trials, setup fees, and installment plans. Failed payments are retried automatically, and customers can upgrade, downgrade, or update their payment method from their customer dashboard. Subscriptions can also be paused and resumed. You can choose how proration credits are calculated for each price.
 
 = Can I sell digital downloads and software license keys? =
 
-Yes. SureCart delivers digital downloads securely to your buyers, and its built-in licensing system lets you sell WordPress plugins, themes, and other software with license keys.
+Yes. SureCart delivers digital downloads securely to your buyers, and its built-in licensing system lets you sell WordPress plugins, themes, and other software with license keys. You can also attach different files and license settings to individual product variants.
 
 = Can I sell physical products and charge for shipping? =
 
-Yes. SureCart includes product variations, inventory tracking, shipping rates, order fulfillment, and returns, so you can run a traditional online store.
+Yes. SureCart includes product variations, inventory tracking, shipping rates, order fulfillment, and returns, so you can run a traditional online store. Connect Shippo to display live carrier rates at checkout. When buying shipping labels, you can pack one order into multiple boxes and get a label for each box. International labels support customs declarations, and customers can track shipments from their dashboard.
 
 = Does SureCart include a shopping cart? =
 
-Yes. SureCart includes a shop page, product pages, and a fast slide-out shopping cart. You can also skip the cart and send buyers straight to checkout with buy buttons and direct checkout links.
+Yes. SureCart includes a shop page, product pages, and a fast slide-out shopping cart. You can also skip the cart and send buyers straight to checkout with buy buttons and direct checkout links. Customers can save items from product pages or the cart and find them again in their Saved Items list.
+
+= Can I sell product bundles? =
+
+Yes. Combine products, prices, or variants into one purchasable bundle. You can include physical and digital products in the same bundle.
 
 = Can I accept donations? =
 
@@ -406,7 +406,7 @@ Because of SureCart’s innovative approach to performance, all the tasks that w
 
 = Is SureCart fully translatable? =
 
-Yes, all the strings in SureCart can be translated. You can help translate SureCart into your language on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/surecart/).
+Yes. SureCart includes 33 translations, with updates delivered through WordPress. With WPML, you can translate your own product names, descriptions, and store pages, including checkout and the customer dashboard.
 
 = Will SureCart work with my theme? =
 
@@ -418,7 +418,7 @@ The best way is to request features via our [dedicated website](https://surecart
 
 = What are the ecommerce fees? =
 
-SureCart offers multiple payment processors and each charges different fees that can vary depending on their pricing. In the Launch plan, you can connect to your payment processor, and they will charge you processing fees and there will be a transaction fee of 2.9%. This fee goes toward support for our free users. Paid plans have no transaction fee. This is explained in our doc [understanding fees](https://surecart.com/docs/understanding-ecommerce-fees/), which has a full breakdown of how this works.
+The Launch plan has no monthly base fee and carries a 2.9% SureCart transaction fee. Pro plans waive that transaction fee. SureCart charges a separate subscription billing fee on eligible recurring payments across all free and pro plans. Your payment processor, such as Stripe or PayPal, charges its own processing fees. See [Understanding eCommerce Fees](https://surecart.com/docs/understanding-ecommerce-fees/) and the [Stripe Application Fee guide](https://surecart.com/docs/stripe-application-fee/) for details.
 
 = Where can I find complete documentation? =
 
@@ -426,11 +426,11 @@ We have an extensive knowledgebase here [https://surecart.com/docs/](https://sur
 
 = Where can I ask for help with my online store? =
 
-You can submit a support ticket via the [support forum](https://wordpress.org/support/plugin/surecart/) at anytime. You can also seek help via our support desk.
+You can submit a support ticket via the [support forum](https://wordpress.org/support/plugin/surecart/) at any time. You can also seek help via our support desk.
 
 = How do I migrate from WooCommerce? =
 
-SureCart can import your products, customers, and active Stripe subscriptions. We have documentation on it here [https://surecart.com/docs/migrate-to-surecart/](https://surecart.com/docs/migrate-to-surecart/)
+Use the [built-in WooCommerce importer](https://surecart.com/docs/import-from-woocommerce/) to bring over supported products during setup or later under SureCart → Settings → Advanced → Syncing. For customers, historical purchases, or active subscriptions, follow the separate steps in the [migration guide](https://surecart.com/docs/migrate-to-surecart/). Eligible Stripe subscriptions can include saved payment methods.
 
 = Can I setup an affiliate program? =
 
@@ -438,7 +438,11 @@ SureCart comes with a full-featured affiliate platform built in. There is no nee
 
 = Can I give my customers downloadable PDF Invoices? =
 
-SureCart comes with a customer area on your website where your customers can see all their orders and download PDF invoices and receipts that you can customize for them.
+SureCart comes with a customer area on your website where your customers can see all their orders and download PDF invoices and receipts that you can customize for them. You can also send payable invoices with a link customers can use to pay online.
+
+= Can I customize the customer dashboard? =
+
+Yes. In SureCart 5.0, use the Site Editor and more than 20 customer dashboard blocks to customize screens for orders, plans, downloads, licenses, billing, and more. Preview the new dashboard before enabling it for customers.
 
 = Does SureCart require WooCommerce? =
 
@@ -446,13 +450,47 @@ SureCart is a standalone ecommerce, payments & subscription plugin and does not 
 
 = Can I customize the checkout form? =
 
-Yes, the checkout form can be customized using our visual builder. You can change the order of the form fields, remove fields that aren’t required and also add extra fields to the form like Inputs, Checkboxes, Radio buttons, and more. You can even add conditional containers.
+Yes, the checkout form can be customized using our visual builder. You can change the order of the form fields, remove fields that aren’t required and also add extra fields to the form like Inputs, Checkboxes, Radio buttons, and more. You can even add conditional containers. You can also design Instant Checkout pages for direct buy links in the Site Editor. Returning shoppers can sign in at checkout with an email access code when the checkout login prompt is enabled.
 
 = Is SureCart accessible? =
 
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 5.0.0 - December 17th, 2026 =
+- New: AI Content Builder lets your AI assistant design shop, collection and product pages, the header, footer and cart drawer, instant checkout, the checkout and customer dashboard pages, and your own pages, using your real products and SureCart blocks.
+- New: Edit with AI in the admin bar lets you change wording and store element settings directly on the page, and leave notes your AI assistant can apply with one copied prompt.
+- New: Customizable Customer Dashboard. Design every dashboard screen (overview, orders, plans, downloads, licenses, billing, payment methods and account) with blocks in the Site Editor. Preview it from the admin bar, only you see the preview, then turn it on for customers when you're ready.
+- New: 20+ customer dashboard blocks, including Customer List, Customer Field, Customer Action, Cancel Plan, Plan Switcher, Add Payment Method, Billing Details, Account and Password forms, Login, Navigation and Breadcrumbs.
+- New: Install SureCart in Claude Desktop as a one-click extension from Settings → AI Assistants.
+- New: The setup guide and Brand settings offer to build or redesign your store with your AI assistant.
+- New: AI assistants can set up product variants, product galleries, collections, draft products and compare-at prices.
+- New: AI assistants can update many products at once, and can change more product details, including status, slug, SKU, stock, tax, shipping, reviews, licensing, weight and dimensions.
+- New: Variant pills can show image swatches with captions.
+- New: Price Selector rows can target subscription or one-time prices, and a new Selected Price Name block shows the chosen price's name.
+- New: The Sticky Purchase bar can be built from other blocks and appears when the page's buy button scrolls out of view.
+- New: Product Quantity increase and decrease buttons can hold custom content.
+- New: Ship one order in more than one box. Each box gets its own items, package, weight and shipping label, from the order's fulfill drawer and from bulk shipping labels.
+- New: WPML support. Translate product names, descriptions, slugs, SEO fields and featured images, and the text in SureCart blocks. Shoppers see them in their language, including product names in the cart and checkout, and translated checkout, customer dashboard and other store pages and checkout forms.
+- New: Filter the Product List by variant option, such as Color or Size, as a dropdown or checkboxes with product counts. Active choices show as removable filter tags.
+- New: Price Filter block lets shoppers narrow the Product List to a price range with From/To fields or a range slider. It works with the Currency Switcher, and the Product List Sidebar includes it by default.
+- New: Add a GTIN, MPN, brand, condition, age group and gender to products, and a GTIN and MPN to each variant. They're included in the product page's structured data for Google Shopping and Merchant Center.
+- Improvement: The Customizable Customer Dashboard and Customizable Instant Checkout settings moved to Settings → Design & Branding. Their old places in Advanced and Orders & Invoices link there.
+- Improvement: Settings → AI Assistants has a new "Whole store" design prompt you can copy into your AI app.
+- Improvement: Related products lists can show product images, ratings and Quick View like other product lists.
+- Improvement: The WooCommerce importer now brings over product and variation GTINs, and each product's brand.
+- Improvement: SureCart admin screens now follow your WordPress admin color scheme. A new Admin Colors card under Settings → Branding shows your current scheme.
+- Improvement: Shop and review filter links now use the same URL whatever order the filters are picked in, so search engines and bots find fewer duplicate pages and page caching works better.
+- Fix: Editing a subscription whose purchase was revoked gave the customer their integration access back, such as a user role, course or membership.
+- Fix: Products priced at $0, or without price data, were sorted and filtered by price incorrectly.
+- Fix: A hand-picked product list showed every product when none of the chosen products could be found.
+- Fix: Two copies of the same block on a page now get their own ids, so labels point to the right control and paging one review list no longer moves the other.
+- Fix: The HTML anchor setting on SureCart blocks is now rendered, so in-page links to those blocks work.
+- Fix: Custom product page designs could lose their styles and icons after the product's price, SKU or name was changed.
+- Fix: Strengthened security of product quick view.
+- Fix: Strengthened webhook security by rejecting replayed webhooks with an expired signature timestamp (props to Ekenedilichukwu Umegakwe).
+- Fix: Retrying a webhook event that SureCart doesn't act on showed "Webhook retry failed" even though the event was processed.
 
 = 4.14.1 - December 10th, 2026 =
 - Fix: Strengthened security of the customer dashboard.

@@ -1,3 +1,7 @@
+<?php
+// Image swatches reuse the gallery's per-image variant option tag, so they need no extra setup.
+$option_swatches = $product->variant_option_swatches;
+?>
 <?php foreach ( $product->variant_options->data as $key => $option ) : ?>
 	<div
 		<?php echo get_block_wrapper_attributes(); ?>

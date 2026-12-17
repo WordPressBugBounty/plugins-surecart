@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-payment-method-add",
+  "title": "Add Payment Method",
+  "description": "Lets the customer save a new card, PayPal or other payment method with your store's payment processors. As a link, it is the button to that screen.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "payment method",
+    "card",
+    "paypal"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "linkOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Render a link to the add payment method screen instead of the form."
+    },
+    "label": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "reusable": false,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner",
+    "surecart-customer-dashboard-payment-method",
+    "surecart-alert",
+    "surecart-tag",
+    "surecart-radio-checkbox",
+    "wp-block-button",
+    "surecart-wp-button"
+  ],
+  "viewScript": [
+    "wp-url",
+    "wp-api-fetch"
+  ],
+  "viewScriptModule": "@surecart/customer-dashboard-payment-method"
+}

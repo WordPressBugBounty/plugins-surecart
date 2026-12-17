@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "surecart/sticky-purchase",
   "title": "Sticky purchase",
-  "description": "Display the sticky purchase.",
+  "description": "A purchase bar fixed to the bottom of the screen. It reveals itself once the page's buy button scrolls out of view.",
   "version": "1.0.0",
   "example": {},
   "category": "surecart-cart",

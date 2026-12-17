@@ -10,5 +10,5 @@
 		'data-wp-on--keydown'             => 'callbacks.onQuantityIncrease',
 	]
 ); ?>>
-	<?php echo wp_kses( SureCart::svg()->get( 'plus' ), sc_allowed_svg_html() ); ?>
+	<?php echo \SureCart::block()->slot( $content, wp_kses( SureCart::svg()->get( 'plus' ), sc_allowed_svg_html() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>

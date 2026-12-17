@@ -2,12 +2,15 @@
 
 namespace SureCart\Abilities\Abilities;
 
+use SureCart\Abilities\Concerns\LimitsPromotions;
 use SureCart\Models\Promotion;
 
 /**
  * Create a new promotion.
  */
 class CreatePromotion extends AbstractAbility {
+	use LimitsPromotions;
+
 
 	/**
 	 * {@inheritDoc}
@@ -45,7 +48,7 @@ class CreatePromotion extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Requires a valid coupon ID. The code field is the customer-facing promotion code entered at checkout. Optionally set a customer ID to restrict the promotion to a single customer. Each call creates a new promotion.';
+		return 'Requires a valid coupon ID. The code field is the customer-facing promotion code entered at checkout. Optionally set a customer ID to restrict the promotion to a single customer, max_redemptions to cap how often the code is used, and redeem_by (Unix timestamp) for when it stops working. Each call creates a new promotion.';
 	}
 
 	/**
@@ -74,7 +77,7 @@ class CreatePromotion extends AbstractAbility {
 					'type'        => 'string',
 					'description' => __( 'Optional customer ID to restrict this promotion to a specific customer.', 'surecart' ),
 				),
-			),
+			) + $this->promotion_limit_properties(),
 			'required'   => array( 'coupon' ),
 		);
 	}
@@ -108,7 +111,12 @@ class CreatePromotion extends AbstractAbility {
 			}
 		}
 
-		$promotion = Promotion::create( $data );
+		$limits = $this->promotion_limits( $input );
+		if ( is_wp_error( $limits ) ) {
+			return $limits;
+		}
+
+		$promotion = Promotion::create( array_merge( $data, $limits ) );
 		if ( is_wp_error( $promotion ) ) {
 			return $promotion;
 		}

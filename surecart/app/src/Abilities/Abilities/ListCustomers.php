@@ -113,7 +113,7 @@ class ListCustomers extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();
@@ -122,10 +122,8 @@ class ListCustomers extends AbstractAbility {
 			$args['query'] = sanitize_text_field( $input['query'] );
 		}
 
-		// Filter by live/test mode. Defaults to live mode (true).
-		if ( isset( $input['live_mode'] ) && false === $input['live_mode'] ) {
-			$args['live_mode'] = false;
-		}
+		// Always sent: the API returns both modes when live_mode is left out.
+		$args['live_mode'] = false !== ( $input['live_mode'] ?? true );
 
 		$customers = Customer::where( $args )->paginate(
 			array(

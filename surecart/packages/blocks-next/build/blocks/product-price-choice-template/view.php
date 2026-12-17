@@ -14,11 +14,14 @@
 </div>
 
 <?php
-if ( isset( $attributes['highlight_border'] ) && ! empty( $attributes['highlight_border'] ) ) {
+// Only a real colour may reach the stylesheet; `border-color:true` removes the border.
+$highlight = \SureCart::block()->styles()->color( $attributes['highlight_border'] ?? '' );
+
+if ( '' !== $highlight ) {
 	printf(
 		'<style class="price-choice-custom-css">div.sc-choice--checked{border-color:%s!important;box-shadow: 0 0 0 1px %s;}</style>',
-		esc_attr( $attributes['highlight_border'] ?? '' ),
-		esc_attr( $attributes['highlight_border'] ?? '' )
+		esc_attr( $highlight ),
+		esc_attr( $highlight )
 	);
 }
 ?>

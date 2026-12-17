@@ -12,7 +12,10 @@
     "surecart/product-list-filter-checkboxes"
   ],
   "usesContext": [
-    "taxonomySlug"
+    "taxonomySlug",
+    "surecart/filter/source",
+    "surecart/filter/variantOption",
+    "surecart/filter/isAllOptions"
   ],
   "attributes": {
     "label": {

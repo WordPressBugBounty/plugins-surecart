@@ -21,7 +21,7 @@ class VariantOptionValues {
 	 *
 	 * @var integer
 	 */
-	protected $version = 2;
+	protected $version = 3;
 
 	/**
 	 * Table name.
@@ -56,6 +56,8 @@ class VariantOptionValues {
 	 * @return mixed
 	 */
 	public function install() {
+		// name_value serves the storefront filter (name IN … AND value IN …). Its prefixes keep the
+		// key under the 767-byte limit of older MySQL/MariaDB, where a longer key fails CREATE TABLE.
 		return $this->table->create(
 			$this->name,
 			'
@@ -70,6 +72,7 @@ class VariantOptionValues {
 			PRIMARY KEY  (id),
             KEY value (value),
             KEY name (name),
+			KEY name_value (name(80),value(80)),
 			KEY post_id (post_id),
 			KEY product_id (product_id),
 			KEY account_id (account_id),

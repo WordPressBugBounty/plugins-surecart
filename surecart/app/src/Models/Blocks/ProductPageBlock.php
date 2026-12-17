@@ -14,10 +14,43 @@ class ProductPageBlock {
 	protected $url;
 
 	/**
-	 * Constructor.
+	 * The page's inner blocks, read for anything that changes the starting state.
+	 *
+	 * @var array
 	 */
-	public function __construct() {
-		$this->url = \SureCart::block()->urlParams();
+	protected $blocks;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param array $blocks The page's parsed inner blocks.
+	 */
+	public function __construct( $blocks = array() ) {
+		$this->url    = \SureCart::block()->urlParams();
+		$this->blocks = (array) $blocks;
+	}
+
+	/**
+	 * The price the page starts on: the product's initial price, unless a scoped price chooser hides it.
+	 *
+	 * @return object|null
+	 */
+	public function initialPrice() {
+		$product = sc_get_product();
+		$initial = $product->initial_price ?? null;
+		$chooser = new PriceChooserBlock( wp_get_first_block( $this->blocks, 'surecart/product-price-chooser' )['innerBlocks'] ?? array() );
+
+		if ( ! $chooser->isScoped() || ( $initial && $chooser->rowFor( $initial ) ) ) {
+			return $initial;
+		}
+
+		foreach ( $product->active_prices ?? array() as $price ) {
+			if ( $chooser->rowFor( $price ) ) {
+				return $price;
+			}
+		}
+
+		return $initial;
 	}
 
 	/**
@@ -144,6 +177,7 @@ class ProductPageBlock {
 		}
 
 		$selected_variant = $this->getSelectedVariant();
+		$initial_price    = $this->initialPrice();
 
 		return wp_parse_args(
 			$context,
@@ -154,9 +188,10 @@ class ProductPageBlock {
 				'urlPrefix'                  => $this->urlParams()->getKey(),
 				'updateUrl'                  => true, // Only a single-product context owns the page URL. A product list renders many pills, so it doesn't update the URL.
 				'product'                    => ! empty( $product ) && ! empty( $product->id ) ? $product->only( [ 'id', 'name', 'has_unlimited_stock', 'available_stock', 'archived', 'permalink', 'preview_image' ] ) : null,
-				'selectedPrice'              => ! empty( $product->initial_price ) && ! empty( $product->initial_price->id ) ? $product->initial_price->only(
+				'selectedPrice'              => ! empty( $initial_price->id ) ? $initial_price->only(
 					[
 						'id',
+						'name',
 						'archived',
 						'amount',
 						'display_amount',
@@ -183,6 +218,7 @@ class ProductPageBlock {
 					fn( $price ) => $price->only(
 						[
 							'id',
+							'name',
 							'archived',
 							'amount',
 							'display_amount',
@@ -224,7 +260,7 @@ class ProductPageBlock {
 				),
 				'quantity'                   => 1,
 				'busy'                       => false,
-				'adHocAmount'                => ( ! empty( $product->initial_price->ad_hoc ) ? $product->initial_price->amount : 0 ) / ( ! empty( $product->initial_price->is_zero_decimal ) ? 1 : 100 ),
+				'adHocAmount'                => ( ! empty( $initial_price->ad_hoc ) ? $initial_price->amount : 0 ) / ( ! empty( $initial_price->is_zero_decimal ) ? 1 : 100 ),
 				'variantValues'              => array_filter(
 					array(
 						'option_1' => $selected_variant->option_1 ?? null,
@@ -411,14 +447,14 @@ class ProductPageBlock {
 		if ( empty( $product ) ) {
 			return [];
 		}
-		$selected_price   = $product->initial_price;
+		$selected_price   = $this->initialPrice();
 		$selected_variant = $this->getSelectedVariant();
 
 		return wp_parse_args(
 			$state,
 			[
 				'quantity'              => 1,
-				'selectedDisplayAmount' => $product->display_amount,
+				'selectedDisplayAmount' => count( $product->active_prices ?? [] ) > 1 && ! empty( $selected_price->display_amount ) ? $selected_price->display_amount : $product->display_amount,
 				'isOnSale'              => function () {
 					$context        = wp_interactivity_get_context();
 					$selected_price = $context['selectedPrice'] ?? [];

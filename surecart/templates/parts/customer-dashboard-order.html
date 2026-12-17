@@ -1,0 +1,39 @@
+<!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group"><!-- wp:surecart/customer-dashboard-breadcrumbs /-->
+
+<!-- wp:surecart/customer-record {"resource":"order"} -->
+<!-- wp:surecart/customer-field {"field":"fulfillments"} /-->
+
+<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group"><!-- wp:surecart/customer-field {"field":"number","tagName":"h2"} /-->
+
+<!-- wp:surecart/customer-field {"field":"mode"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:surecart/customer-field {"field":"instructions"} /-->
+
+<!-- wp:group {"className":"sc-customer-card sc-customer-card--rows","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group sc-customer-card sc-customer-card--rows"><!-- wp:surecart/customer-field {"field":"status","showLabel":true} /-->
+
+<!-- wp:surecart/customer-field {"field":"date","showLabel":true} /-->
+
+<!-- wp:surecart/customer-field {"field":"payment_method","showLabel":true} /-->
+
+<!-- wp:surecart/customer-field {"field":"line_items"} /-->
+
+<!-- wp:surecart/customer-field {"field":"summary"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:surecart/customer-action {"action":"receipt"} /-->
+
+<!-- wp:surecart/customer-list {"resource":"download","paginate":false,"hideWhenEmpty":true,"forRecord":true} -->
+<!-- wp:surecart/customer-list-template -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.25em"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+<div class="wp-block-group"><!-- wp:surecart/customer-field {"field":"product","className":"sc-customer-field--strong"} /-->
+
+<!-- wp:surecart/customer-field {"field":"summary","className":"sc-customer-field--meta"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:surecart/customer-list-template -->
+<!-- /wp:surecart/customer-list -->
+<!-- /wp:surecart/customer-record --></div>
+<!-- /wp:group -->

@@ -240,6 +240,21 @@ class SettingService {
 		);
 		$this->register(
 			'surecart',
+			'customer_dashboard_design',
+			[
+				'type'              => 'string',
+				'show_in_rest'      => [
+					'schema' => [
+						'type' => 'string',
+						'enum' => [ 'classic', 'blocks' ],
+					],
+				],
+				// No registered default: it would make add_option() overwrite a stored 'blocks' on update.
+				'sanitize_callback' => fn( $value ) => 'classic' === $value ? 'classic' : 'blocks',
+			]
+		);
+		$this->register(
+			'surecart',
 			'cart_menu_alignment',
 			[
 				'capability'        => 'manage_sc_shop_settings',

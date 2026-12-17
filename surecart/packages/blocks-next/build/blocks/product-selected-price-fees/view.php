@@ -1,4 +1,5 @@
 <div <?php echo get_block_wrapper_attributes(); ?>
+	data-wp-interactive='{ "namespace": "surecart/product-page" }'
 	data-wp-text="context.selectedPrice.setup_fee_text_with_punctuation"
 	data-wp-class--is-hidden="!context.selectedPrice.setup_fee_text_with_punctuation"
 	data-wp-bind--hidden="!context.selectedPrice.setup_fee_text_with_punctuation"

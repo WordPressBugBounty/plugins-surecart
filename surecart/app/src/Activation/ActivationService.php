@@ -2,6 +2,7 @@
 namespace SureCart\Activation;
 
 use SureCart\AgentCatalog\AgentCatalogService;
+use SureCart\CustomerDashboard\CustomerDashboardService;
 use SureCart\MCP\AIConnectionsService;
 use SureCart\Integrations\NpsSurvey\NpsSurveyNotice;
 use SureCart\Models\ApiToken;
@@ -322,6 +323,8 @@ class ActivationService {
 		delete_option( 'sc_previous_account' );
 		delete_option( 'sc_uninstall' );
 		delete_option( 'surecart_order_bump_design' );
+		delete_option( 'surecart_customer_dashboard_design' );
+		delete_metadata( 'user', 0, CustomerDashboardService::PREVIEW_META, '', true );
 		delete_option( 'surecart_customizable_instant_checkout_enabled' );
 		delete_option( NpsSurveyNotice::LAST_SUBMITTED_OPTION );
 		delete_option( NpsSurveyNotice::NPS_SURVEY_ID );
@@ -330,11 +333,11 @@ class ActivationService {
 		delete_option( 'surecart_mcp_delete_abilities_enabled' );
 		delete_option( AgentCatalogService::ENABLED_OPTION );
 		delete_option( AgentCatalogService::CACHE_VERSION_OPTION );
+		delete_option( \SureCart\AIBuilder\ContentService::COMPILE_SALT_OPTION );
 		\SureCart::agentCatalog()->deleteCache();
 		delete_metadata( 'user', 0, AIConnectionsService::META_KEY, '', true );
 		delete_option( SetupGuideService::OPTION );
 		delete_option( SetupGuideService::REPORTED_OPTION );
-
 		delete_option( TelemetryService::CONSENT_OPTION );
 		delete_option( TelemetryService::INSTALL_OPTION );
 		delete_option( ConsentNotice::AFTER_OPTION );

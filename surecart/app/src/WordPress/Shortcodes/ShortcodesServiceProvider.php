@@ -445,7 +445,10 @@ class ShortcodesServiceProvider implements ServiceProviderInterface {
 			return;
 		}
 
-		$form = \SureCart::forms()->get( $atts['id'] );
+		// Serve the current language's translation of the form.
+		$form_id = (int) apply_filters( 'wpml_object_id', (int) $atts['id'], 'sc_form', true );
+
+		$form = \SureCart::forms()->get( $form_id );
 
 		// Validate the post is a published sc_form to prevent private post content disclosure.
 		if ( ! is_a( $form, 'WP_Post' ) || 'sc_form' !== $form->post_type || 'publish' !== $form->post_status ) {
@@ -456,7 +459,7 @@ class ShortcodesServiceProvider implements ServiceProviderInterface {
 		$load_sc_js = true;
 
 		global $sc_form_id;
-		$sc_form_id = $atts['id'];
+		$sc_form_id = $form_id;
 
 		return apply_filters( 'surecart/shortcode/render', do_blocks( $form->post_content ), $atts, $name, $form );
 	}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/ai-content-builder",
+  "title": "SureCart AI Content Builder",
+  "description": "A page built with AI. Edit it on the page itself, or its source here. It is not made of blocks you can move.",
+  "version": "1.0.0",
+  "category": "text",
+  "icon": "editor-code",
+  "attributes": {
+    "lock": {
+      "type": "object",
+      "default": {
+        "move": true,
+        "remove": true
+      }
+    },
+    "document": {
+      "type": "string",
+      "default": ""
+    },
+    "destination": {
+      "type": "string",
+      "default": "page"
+    }
+  },
+  "supports": {
+    "inserter": false,
+    "html": false,
+    "lock": false,
+    "reusable": false,
+    "customClassName": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true
+  },
+  "textdomain": "surecart",
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}

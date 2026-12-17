@@ -196,6 +196,11 @@ abstract class IntegrationService extends AbstractIntegration implements Integra
 	public function onPurchaseUpdated( Purchase $purchase, $request ) {
 		$this->purchase = $purchase;
 
+		// A revoked purchase's access was removed on revoke; an update must never grant it back.
+		if ( ! empty( $purchase->revoked ) ) {
+			return;
+		}
+
 		$data     = (object) $request->data->object ?? null;
 		$previous = (object) $request->data->previous_attributes ?? null;
 

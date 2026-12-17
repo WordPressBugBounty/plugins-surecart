@@ -22,7 +22,7 @@ $filter_block_context = static function ( $context ) use ( $settings ) {
 // Add the filter to the template.
 add_filter( 'render_block_context', $filter_block_context, 1 );
 
-// Render the template.
+// Render in place, inside the product page wrapper whose context the bar's blocks read.
 echo do_blocks( $template->content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 // Remove the filter from the template.

@@ -220,7 +220,7 @@ class CartService {
 		$object = get_queried_object();
 
 		if ( is_a( $object, \WP_Post::class ) ) {
-			$block = wp_get_first_block( parse_blocks( $object->post_content ), 'surecart/checkout-form' ) || has_shortcode( $object->post_content, 'sc_form' );
+			$block = \SureCart::post()->hasBlock( 'surecart/checkout-form', $object ) || has_shortcode( $object->post_content, 'sc_form' );
 			if ( ! empty( $block ) ) {
 				return false;
 			}

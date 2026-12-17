@@ -1,3 +1,8 @@
+<?php
+use SureCart\Models\Blocks\ProductListBlock;
+
+foreach ( $filters as $filter ) :
+	?>
 <div
 	<?php echo get_block_wrapper_attributes( [ 'class' => 'sc-dropdown' ] ); ?>
 	<?php
@@ -31,15 +36,15 @@
 		<?php
 		echo esc_attr(
 			sprintf(
-				// translators: %s is the taxonomy label.
+				// translators: %s is the taxonomy or variant option label.
 				__( 'Filter by: %s', 'surecart' ),
-				esc_html( $taxonomy_object->label )
+				esc_html( $filter['name'] )
 			)
 		);
 		?>
 		"
 	>
-		<span class="sc-button__label"><?php echo esc_html( $attributes['label'] ?? __( 'Filter', 'surecart' ) ); ?></span>
+		<span class="sc-button__label"><?php echo esc_html( $filter['label'] ); ?></span>
 		<span class="sc-button__caret"><?php echo wp_kses( SureCart::svg()->get( 'chevron-down' ), sc_allowed_svg_html() ); ?></span>
 	</div>
 
@@ -49,13 +54,15 @@
 		data-wp-bind--aria-hidden="!context.isMenuOpen"
 		hidden
 	>
-		<?php foreach ( $options as $key => $option ) : ?>
+		<?php foreach ( $filter['options'] as $option ) : ?>
 			<a
-				role="menuitem"
+				role="menuitemcheckbox"
+				aria-checked="<?php echo $option['checked'] ? 'true' : 'false'; ?>"
+				aria-label="<?php echo esc_attr( ProductListBlock::optionAccessibleName( $option, $show_count ) ); ?>"
 				tabindex="-1"
 				class="sc-dropdown__menu-item"
 				id="<?php echo esc_attr( wp_unique_id( 'sc-menu-item-' ) ); ?>"
-				href="<?php echo esc_url_raw( $option['href'] ); ?>"
+				href="<?php echo esc_url( $option['href'] ); ?>"
 				rel="nofollow"
 				data-wp-on--click="surecart/product-list::actions.navigate"
 				data-wp-on--mouseenter="surecart/product-list::actions.prefetch"
@@ -63,6 +70,14 @@
 			>
 				<span class="sc-dropdown__menu-item__label">
 					<?php echo esc_html( $option['label'] ?? '' ); ?>
+					<?php if ( $show_count && isset( $option['count'] ) ) : ?>
+						<span class="sc-dropdown__menu-item__count" aria-hidden="true">
+							<?php
+							/* translators: %s: number of products. */
+							echo esc_html( sprintf( __( '(%s)', 'surecart' ), number_format_i18n( (int) $option['count'] ) ) );
+							?>
+						</span>
+					<?php endif; ?>
 				</span>
 
 				<?php if ( $option['checked'] ) : ?>
@@ -74,3 +89,4 @@
 		<?php endforeach; ?>
 	</div>
 </div>
+<?php endforeach; ?>

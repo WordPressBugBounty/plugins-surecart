@@ -195,7 +195,9 @@ class FormPostTypeService {
 	 * @return WP_Post|null
 	 */
 	public function getDefault() {
-		$form_post = \SureCart::post()->getFormPost( get_option( 'surecart_checkout_page_id' ) );
+		$checkout_page_id = (int) apply_filters( 'wpml_object_id', (int) get_option( 'surecart_checkout_page_id' ), 'page', true );
+
+		$form_post = \SureCart::post()->getFormPost( $checkout_page_id );
 		return $form_post ?? $this->findByOption();
 	}
 

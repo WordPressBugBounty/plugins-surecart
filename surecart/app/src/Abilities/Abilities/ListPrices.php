@@ -10,6 +10,32 @@ use SureCart\Models\Price;
 class ListPrices extends AbstractAbility {
 
 	/**
+	 * What a price looks like in a list.
+	 *
+	 * @var array
+	 */
+	const COMPACT_FIELDS = array(
+		'id',
+		'product',
+		'name',
+		'amount',
+		'currency',
+		'display_amount',
+		'scratch_amount',
+		'scratch_display_amount',
+		'is_on_sale',
+		'ad_hoc',
+		'recurring_interval',
+		'recurring_interval_count',
+		'interval_text',
+		'archived',
+		'current_version',
+		'position',
+		'created_at',
+		'updated_at',
+	);
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function get_name(): string {
@@ -45,7 +71,7 @@ class ListPrices extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to view pricing for one or more products. Filter by product_ids (array of product IDs) to get prices for specific products. For full product details with prices included, use get-product instead. Only known parameters are accepted: product_ids, page, per_page.';
+		return 'Use this to view pricing for one or more products. Pass view="compact" when listing — it returns the fields that identify and price a record without the 10-15 KB full object. Filter by product_ids (array of product IDs) to get prices for specific products. For full product details with prices included, use get-product instead. archived=true returns only archived prices instead of active ones. Only known parameters are accepted: product_ids, archived, page, per_page, view.';
 	}
 
 	/**
@@ -62,6 +88,7 @@ class ListPrices extends AbstractAbility {
 		return array(
 			'type'       => 'object',
 			'properties' => array(
+				'view'        => $this->view_parameter(),
 				'product_ids' => array(
 					'type'        => 'array',
 					'items'       => array( 'type' => 'string' ),
@@ -69,7 +96,7 @@ class ListPrices extends AbstractAbility {
 				),
 				'archived'    => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether to include archived prices.', 'surecart' ),
+					'description' => __( 'true returns only archived prices instead of active ones.', 'surecart' ),
 					'default'     => false,
 				),
 				'page'        => array(
@@ -114,7 +141,7 @@ class ListPrices extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array(
@@ -137,7 +164,11 @@ class ListPrices extends AbstractAbility {
 
 		return $this->success(
 			array(
-				'prices'     => array_map( array( $this, 'model_to_array' ), $prices->data ?? array() ),
+				'prices'     => $this->project_all(
+					$prices->data ?? array(),
+					self::COMPACT_FIELDS,
+					'compact' === ( $input['view'] ?? 'full' ) ? 'compact' : 'full'
+				),
 				'pagination' => array(
 					'count' => $prices->pagination->count ?? 0,
 					'page'  => $page,

@@ -129,7 +129,7 @@ class ListAbandonedCheckouts extends AbstractAbility {
 	 * @param array $input The input data.
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();
@@ -151,10 +151,8 @@ class ListAbandonedCheckouts extends AbstractAbility {
 			$args['customer_ids'] = array( sanitize_text_field( $input['customer_id'] ) );
 		}
 
-		// Default to live mode; only override when caller explicitly passes false.
-		if ( isset( $input['live_mode'] ) && false === $input['live_mode'] ) {
-			$args['live_mode'] = false;
-		}
+		// Always sent: the API returns both modes when live_mode is left out.
+		$args['live_mode'] = false !== ( $input['live_mode'] ?? true );
 
 		$abandoned = AbandonedCheckout::where( $args )
 			->with( array( 'recovered_checkout', 'checkout', 'customer' ) )

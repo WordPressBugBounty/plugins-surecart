@@ -4,10 +4,10 @@
 echo wp_kses_data(
 	wp_interactivity_data_wp_context(
 		array(
-			'option_value'      => $block->context['value'],
-			'option_name'       => $block->context['name'],
-			'option_name_slug'  => sanitize_title( $block->context['name'] ),
-			'option_value_slug' => sanitize_title( $block->context['value'] ),
+			'option_value'      => $option_value,
+			'option_name'       => $option_name,
+			'option_name_slug'  => sanitize_title( $option_name ),
+			'option_value_slug' => sanitize_title( $option_value ),
 		)
 	)
 );
@@ -26,11 +26,12 @@ data-wp-on--keydown="callbacks.setOption"
 		printf(
 			// translators: %s is the name of the variant option.
 			esc_html__( 'Select %s', 'surecart' ),
-			esc_html(
-				$block->context['name']
-			)
+			esc_html( $option_name )
 		);
 		?>
 	</span>
-	<?php echo esc_html( $block->context['value'] ); ?>
+	<?php
+	// The screen-reader label stays outside the slot so an image-only pill still announces itself.
+	echo \SureCart::block()->slot( $content, esc_html( $option_value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	?>
 </div>

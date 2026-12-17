@@ -73,37 +73,16 @@ class Block extends DashboardPage {
 
 		// call the correct block controller.
 		if ( ! empty( $this->blocks[ $model ] ) && ( 'saved_item' !== $model || \SureCart::saved_items()->enabled() ) ) {
-			$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : false;
+			$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+			$block  = new $this->blocks[ $model ]();
 
-			if ( $this->isRoutable( $this->blocks[ $model ], $action ) ) {
-				$block = new $this->blocks[ $model ]();
+			// The controller's own allowlist decides what is routable; isRoutable() is a structural backstop.
+			if ( $block->canHandle( $action ) && $this->isRoutable( $this->blocks[ $model ], $action ) ) {
 				return $this->passwordNag() . '<sc-spacing class="sc-customer-dashboard" style="--spacing: var(--sc-spacing-xx-large); font-size: 15px;">' . $before . $block->handle( $action ) . $after . '</sc-spacing>';
 			}
 		}
 
 		return $this->passwordNag() . '<sc-spacing class="sc-customer-dashboard" style="--spacing: var(--sc-spacing-xx-large); font-size: 15px;">' . $before . filter_block_content( $content ) . $after . '</sc-spacing>';
-	}
-
-	/**
-	 * Whether a URL `action` may run on a controller.
-	 *
-	 * Only the controller's own public actions that take no arguments: anything else (base
-	 * plumbing, helpers that need input) would fatal or bypass middleware when named in the URL.
-	 *
-	 * @param string       $controller Controller class.
-	 * @param string|false $action     Action from the URL.
-	 *
-	 * @return bool
-	 */
-	protected function isRoutable( $controller, $action ) {
-		if ( ! $action || ! method_exists( $controller, $action ) ) {
-			return false;
-		}
-		$method = new \ReflectionMethod( $controller, $action );
-		return $method->isPublic()
-			&& ! $method->isStatic()
-			&& \SureCartBlocks\Controllers\BaseController::class !== $method->getDeclaringClass()->getName()
-			&& 0 === $method->getNumberOfRequiredParameters();
 	}
 
 	/**

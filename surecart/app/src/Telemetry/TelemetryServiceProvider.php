@@ -67,6 +67,15 @@ class TelemetryServiceProvider implements ServiceProviderInterface {
 			}
 		);
 
+		// Last: flushQueued() may close the FPM connection, cutting off any later shutdown output.
+		add_action(
+			'shutdown',
+			function () use ( $container ) {
+				$container['surecart.telemetry.sender']->flushQueued();
+			},
+			PHP_INT_MAX
+		);
+
 		if ( is_admin() ) {
 			$container['surecart.telemetry.consent_notice']->bootstrap();
 			$container['surecart.telemetry.site_health']->bootstrap();

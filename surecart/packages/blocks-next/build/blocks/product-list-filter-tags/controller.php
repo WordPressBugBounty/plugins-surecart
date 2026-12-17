@@ -8,6 +8,6 @@ if ( 'surecart/product-list-filter-tag' === $block->parsed_block['innerBlocks'][
 	return;
 }
 
-$all_taxonomies = \SureCart::block()->urlParams( 'products' )->getAllTaxonomyArgs();
+$has_filters = \SureCart::block()->urlParams( 'products' )->hasActiveFilters();
 
 return 'file:/view.php';

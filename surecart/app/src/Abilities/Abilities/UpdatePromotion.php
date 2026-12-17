@@ -2,12 +2,15 @@
 
 namespace SureCart\Abilities\Abilities;
 
+use SureCart\Abilities\Concerns\LimitsPromotions;
 use SureCart\Models\Promotion;
 
 /**
  * Update an existing promotion.
  */
 class UpdatePromotion extends AbstractAbility {
+	use LimitsPromotions;
+
 
 	/**
 	 * {@inheritDoc}
@@ -27,7 +30,7 @@ class UpdatePromotion extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Update an existing SureCart promotion by its ID. Supports changing the promotion code, associated coupon, and customer restriction. Only provided fields are updated.', 'surecart' );
+		return __( 'Update an existing SureCart promotion by its ID. Supports changing the promotion code, associated coupon, customer restriction, redemption limit and expiry, and switching it off (archived). Only provided fields are updated.', 'surecart' );
 	}
 
 	/**
@@ -78,7 +81,11 @@ class UpdatePromotion extends AbstractAbility {
 					'type'        => 'string',
 					'description' => __( 'The customer ID to restrict this promotion to a specific customer.', 'surecart' ),
 				),
-			),
+				'archived' => array(
+					'type'        => 'boolean',
+					'description' => __( 'true switches the code off without deleting it; false switches it back on.', 'surecart' ),
+				),
+			) + $this->promotion_limit_properties(),
 			'required'   => array( 'id' ),
 		);
 	}
@@ -115,7 +122,16 @@ class UpdatePromotion extends AbstractAbility {
 			}
 		}
 
-		$promotion = Promotion::update( $data );
+		if ( isset( $input['archived'] ) ) {
+			$data['archived'] = rest_sanitize_boolean( $input['archived'] );
+		}
+
+		$limits = $this->promotion_limits( $input );
+		if ( is_wp_error( $limits ) ) {
+			return $limits;
+		}
+
+		$promotion = Promotion::update( array_merge( $data, $limits ) );
 		if ( is_wp_error( $promotion ) ) {
 			return $promotion;
 		}

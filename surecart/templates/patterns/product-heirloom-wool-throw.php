@@ -235,7 +235,7 @@ return [
 <!-- /wp:surecart/product-review-summary -->
 
 <!-- wp:group {"metadata":{"name":"Header"},"style":{"spacing":{"margin":{"bottom":"10px"},"padding":{"top":"0","bottom":"0","left":"0","right":"0"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group" style="margin-bottom:10px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:surecart/product-review-list-sidebar-toggle {"label":' . wp_json_encode( __( 'Filters', 'surecart' ) ) . '} /-->
+<div class="wp-block-group" style="margin-bottom:10px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:surecart/product-review-list-sidebar-toggle /-->
 
 <!-- wp:surecart/product-review-add-button {"width":100,"className":"is-style-fill","style":{"elements":{"link":{"color":{"text":"#f1f1f1"}}},"color":{"background":"#e8643a","text":"#f1f1f1"}}} /--></div>
 <!-- /wp:group -->

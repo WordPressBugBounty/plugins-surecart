@@ -27,7 +27,7 @@ class DuplicateProduct extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Duplicate an existing SureCart product by its ID, creating a new product with all prices, variants, variant options, and settings copied. The duplicated product is created in active state with a modified name.', 'surecart' );
+		return __( 'Duplicate an existing SureCart product by its ID, creating a new product with all prices, variants, variant options, and settings copied. The copy gets a modified name; read its status in the result and publish it with update-product (status published) if it should be on sale.', 'surecart' );
 	}
 
 	/**

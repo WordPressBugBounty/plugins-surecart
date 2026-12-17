@@ -9,7 +9,7 @@ return [
 	'priority'   => 1,
 	'content'    => '<!-- wp:surecart/product-list {"limit":null,"query":{"perPage":9,"pages":0,"offset":0,"postType":"sc_product","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"include":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"metadata":{"categories":["surecart_shop"],"patternName":"surecart-list-sidebar","name":"Product List Sidebar"},"align":"wide"} -->
 <!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group"><!-- wp:surecart/product-list-sidebar-toggle {"label":' . wp_json_encode( __( 'Filters', 'surecart' ) ) . '} /-->
+<div class="wp-block-group"><!-- wp:surecart/product-list-sidebar-toggle /-->
 
 <!-- wp:surecart/product-list-search {"style":{"layout":{"selfStretch":"fixed","flexSize":"300px"}}} /--></div>
 <!-- /wp:group -->
@@ -35,7 +35,21 @@ return [
 <!-- /wp:surecart/product-list-sort-radio-group -->
 
 <!-- wp:surecart/product-list-filter-checkboxes {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"8px"}}} -->
-<!-- wp:surecart/product-list-filter-checkboxes-label {"label":' . wp_json_encode( __( 'Collections', 'surecart' ) ) . ',"style":{"typography":{"fontWeight":"700","fontStyle":"normal","fontSize":"16px"}}} /-->
+<!-- wp:surecart/product-list-filter-checkboxes-label {"style":{"typography":{"fontWeight":"700","fontStyle":"normal","fontSize":"16px"}}} /-->
+
+<!-- wp:surecart/product-list-filter-checkboxes-template {"style":{"spacing":{"blockGap":"6px","margin":{"top":"0","bottom":"0"}},"typography":{"fontSize":"16px"}}} -->
+<!-- wp:surecart/product-list-filter-checkbox {"style":{"typography":{"fontSize":"16px"}}} /-->
+<!-- /wp:surecart/product-list-filter-checkboxes-template -->
+<!-- /wp:surecart/product-list-filter-checkboxes -->
+
+<!-- wp:surecart/product-list-filter-price {"style":{"typography":{"fontSize":"16px"}}} -->
+<!-- wp:surecart/product-list-filter-price-slider /-->
+
+<!-- wp:surecart/product-list-filter-price-fields /-->
+<!-- /wp:surecart/product-list-filter-price -->
+
+<!-- wp:surecart/product-list-filter-checkboxes {"source":"variant_option","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"8px"}}} -->
+<!-- wp:surecart/product-list-filter-checkboxes-label {"style":{"typography":{"fontWeight":"700","fontStyle":"normal","fontSize":"16px"}}} /-->
 
 <!-- wp:surecart/product-list-filter-checkboxes-template {"style":{"spacing":{"blockGap":"6px","margin":{"top":"0","bottom":"0"}},"typography":{"fontSize":"16px"}}} -->
 <!-- wp:surecart/product-list-filter-checkbox {"style":{"typography":{"fontSize":"16px"}}} /-->

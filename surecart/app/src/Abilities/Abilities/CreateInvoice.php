@@ -47,7 +47,7 @@ class CreateInvoice extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'This ability creates a full invoice in one step. It requires a customer_id and a price_id (use surecart/list-prices to find one). For products with multiple variants, you MUST also provide a variant_id — use surecart/get-product to retrieve the product and inspect its variants array to find the correct variant ID. Without a variant_id on multi-variant products, the invoice will fail with "Item no longer available". If the price has ad_hoc enabled, you can override the amount with ad_hoc_amount in smallest currency unit (e.g., 9999 for $99.99). A due_date in YYYY-MM-DD format is required. The invoice is created as a draft, populated with the line item and customer, then opened automatically. Each call creates a new invoice — do not call multiple times for the same invoice. Always confirm the details with the user before creating.';
+		return 'This ability creates a full invoice in one step. It requires a customer_id and a price_id (use surecart/list-prices to find one). For products with multiple variants, you MUST also provide a variant_id — use surecart/get-product to retrieve the product and inspect its variants array to find the correct variant ID. Without a variant_id on multi-variant products, the invoice will fail with "Item no longer available". If the price has ad_hoc enabled, you can override the amount with ad_hoc_amount in smallest currency unit (e.g., 9999 for $99.99). A due_date in YYYY-MM-DD format is required. The invoice is created as a draft, populated with the line item and customer, then opened automatically. Each call creates a new invoice — do not call multiple times for the same invoice. If any step fails, the draft is deleted, so a failed call leaves nothing behind and is safe to retry once the cause is fixed. A product that ships needs the customer\'s shipping address: set it with update-customer first, or opening fails with "Please enter additional shipping address information". Always confirm the details with the user before creating.';
 	}
 
 	/**
@@ -146,6 +146,10 @@ class CreateInvoice extends AbstractAbility {
 			$quantity = 1;
 		}
 
+		if ( isset( $input['ad_hoc_amount'] ) && intval( $input['ad_hoc_amount'] ) < 0 ) {
+			return $this->error( 'invalid_ad_hoc_amount', __( 'ad_hoc_amount must be zero or greater. Negative invoice amounts are not supported.', 'surecart' ) );
+		}
+
 		// Step 1: Create a draft invoice.
 		// Do not hardcode live_mode — let SureCart inherit the store's active mode.
 		// This ensures invoices can be created for both live and test mode customers.
@@ -155,6 +159,34 @@ class CreateInvoice extends AbstractAbility {
 			return $invoice;
 		}
 
+		$opened = $this->fill_and_open( $invoice, $customer_id, $price_id, $due_date, $quantity, $input );
+
+		// A failure past this point would otherwise leave an empty draft invoice in the store.
+		if ( is_wp_error( $opened ) ) {
+			Invoice::delete( $invoice->id );
+			return $opened;
+		}
+
+		return $this->success(
+			array(
+				'invoice' => $this->model_to_array( $opened ),
+			)
+		);
+	}
+
+	/**
+	 * Attach the customer and line item to a new draft invoice, then open it.
+	 *
+	 * @param \SureCart\Models\Invoice $invoice     The draft invoice.
+	 * @param string                  $customer_id The customer id.
+	 * @param string                  $price_id    The price id.
+	 * @param string                  $due_date    Due date, YYYY-MM-DD.
+	 * @param int                     $quantity    Line item quantity.
+	 * @param array                   $input       The ability input, for the optional fields.
+	 *
+	 * @return \SureCart\Models\Invoice|\WP_Error The opened invoice.
+	 */
+	private function fill_and_open( $invoice, string $customer_id, string $price_id, string $due_date, int $quantity, array $input ) {
 		$checkout_id = $invoice->checkout ?? '';
 		if ( is_object( $checkout_id ) ) {
 			$checkout_id = $checkout_id->id ?? '';
@@ -216,11 +248,7 @@ class CreateInvoice extends AbstractAbility {
 		}
 
 		if ( isset( $input['ad_hoc_amount'] ) ) {
-			$ad_hoc_amount = intval( $input['ad_hoc_amount'] );
-			if ( $ad_hoc_amount < 0 ) {
-				return $this->error( 'invalid_ad_hoc_amount', __( 'ad_hoc_amount must be zero or greater. Negative invoice amounts are not supported.', 'surecart' ) );
-			}
-			$line_item_data['ad_hoc_amount'] = $ad_hoc_amount;
+			$line_item_data['ad_hoc_amount'] = intval( $input['ad_hoc_amount'] );
 		}
 
 		$line_item = LineItem::create( $line_item_data );
@@ -261,14 +289,6 @@ class CreateInvoice extends AbstractAbility {
 			)
 		)->open( $updated_invoice->id );
 
-		if ( is_wp_error( $opened_invoice ) ) {
-			return $opened_invoice;
-		}
-
-		return $this->success(
-			array(
-				'invoice' => $this->model_to_array( $opened_invoice ),
-			)
-		);
+		return $opened_invoice;
 	}
 }

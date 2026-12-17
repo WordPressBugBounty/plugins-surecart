@@ -11,6 +11,15 @@ use SureCart\Models\User;
  */
 class PaymentMethodController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'create',
+	);
+
+	/**
 	 * List all payment methods.
 	 *
 	 * @param array  $attributes Block attributes.

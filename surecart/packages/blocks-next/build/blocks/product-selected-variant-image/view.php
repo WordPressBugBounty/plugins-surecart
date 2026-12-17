@@ -5,6 +5,7 @@
 			'style' => $style,
 		)
 	); ?>
+	data-wp-interactive='{ "namespace": "surecart/product-page" }'
 	data-wp-bind--hidden="!state.selectedVariantImage.src"
 >
 	<img

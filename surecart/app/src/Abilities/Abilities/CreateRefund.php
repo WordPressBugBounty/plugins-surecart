@@ -45,7 +45,7 @@ class CreateRefund extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'This is a destructive financial action that cannot be reversed — money is returned to the customer\'s payment method. Only works for charges processed through a real payment processor (Stripe, PayPal, etc.). Refunds against manual-payment charges (e-Transfer, bank transfer, cash, etc.) are not supported by SureCart and the API will reject the request; any reimbursement for manual payments must be handled offline and tracked outside SureCart. Before issuing a refund, confirm the underlying charge has a processor_type set — if it routed through a manual_payment_method, do not call this ability. All three parameters are required: charge (the charge UUID, not charge_id), amount (in smallest currency unit, e.g. 49000 for $490), and reason (one of: duplicate, fraudulent, requested_by_customer, expired_uncaptured_charge). The amount must not exceed the original charge amount minus any previous refunds. A charge that has already been fully refunded cannot be refunded again. Always confirm the refund amount and reason with the user before executing.';
+		return 'This is a destructive financial action that cannot be reversed, so confirm must be true — money is returned to the customer\'s payment method. Only works for charges processed through a real payment processor (Stripe, PayPal, etc.). Refunds against manual-payment charges (e-Transfer, bank transfer, cash, etc.) are not supported by SureCart and the API will reject the request; any reimbursement for manual payments must be handled offline and tracked outside SureCart. Before issuing a refund, confirm the underlying charge has a processor_type set — if it routed through a manual_payment_method, do not call this ability. All three parameters are required: charge (the charge UUID, not charge_id), amount (in smallest currency unit, e.g. 49000 for $490), and reason (one of: duplicate, fraudulent, requested_by_customer, expired_uncaptured_charge). The amount must not exceed the original charge amount minus any previous refunds. A charge that has already been fully refunded cannot be refunded again. Always confirm the refund amount and reason with the user before executing.';
 	}
 
 	/**
@@ -72,6 +72,7 @@ class CreateRefund extends AbstractAbility {
 				),
 				'reason'         => array(
 					'type'        => 'string',
+					'enum'        => array( 'duplicate', 'fraudulent', 'requested_by_customer', 'expired_uncaptured_charge' ),
 					'description' => __( 'Reason for the refund: duplicate, fraudulent, requested_by_customer, or expired_uncaptured_charge.', 'surecart' ),
 				),
 				'return_request' => array(
@@ -103,8 +104,12 @@ class CreateRefund extends AbstractAbility {
 						),
 					),
 				),
+				'confirm'        => array(
+					'type'        => 'boolean',
+					'description' => __( 'Must be true. Set it only after the merchant has confirmed the charge and the amount, since a refund cannot be undone.', 'surecart' ),
+				),
 			),
-			'required'   => array( 'charge', 'amount', 'reason' ),
+			'required'   => array( 'charge', 'amount', 'reason', 'confirm' ),
 		);
 	}
 
@@ -125,6 +130,10 @@ class CreateRefund extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
+		if ( empty( $input['confirm'] ) ) {
+			return $this->error( 'confirmation_required', __( 'A refund returns money and cannot be undone. Confirm the charge and amount with the merchant, then set confirm to true.', 'surecart' ) );
+		}
+
 		$data = array(
 			'charge' => sanitize_text_field( $input['charge'] ),
 			'amount' => absint( $input['amount'] ),

@@ -3,10 +3,15 @@
 namespace SureCart\Abilities;
 
 use SureCart\Abilities\Abilities\ArchiveProduct;
+use SureCart\Abilities\Abilities\BulkUpdateProducts;
 use SureCart\Abilities\Abilities\GetAbandonedCheckout;
 use SureCart\Abilities\Abilities\ListAbandonedCheckouts;
 use SureCart\Abilities\Abilities\CancelSubscription;
 use SureCart\Abilities\Abilities\CreateCoupon;
+use SureCart\Abilities\Abilities\CreateBump;
+use SureCart\Abilities\Abilities\GetBump;
+use SureCart\Abilities\Abilities\ListBumps;
+use SureCart\Abilities\Abilities\UpdateBump;
 use SureCart\Abilities\Abilities\CreateCustomer;
 use SureCart\Abilities\Abilities\CreateFulfillment;
 use SureCart\Abilities\Abilities\CreateInvoice;
@@ -20,6 +25,8 @@ use SureCart\Abilities\Abilities\CreatePromotion;
 use SureCart\Abilities\Abilities\CreateRefund;
 use SureCart\Abilities\Abilities\GetRefund;
 use SureCart\Abilities\Abilities\CreatePrice;
+use SureCart\Abilities\Abilities\SetProductVariants;
+use SureCart\Abilities\Abilities\SetProductGallery;
 use SureCart\Abilities\Abilities\DuplicateProduct;
 use SureCart\Abilities\Abilities\FilterCustomers;
 use SureCart\Abilities\Abilities\FilterOrders;
@@ -43,6 +50,22 @@ use SureCart\Abilities\Abilities\ListPrices;
 use SureCart\Abilities\Abilities\ListProducts;
 use SureCart\Abilities\Abilities\ListPromotions;
 use SureCart\Abilities\Abilities\ListRefunds;
+use SureCart\Abilities\Abilities\GetContentVocabulary;
+use SureCart\Abilities\Abilities\PreviewContent;
+use SureCart\Abilities\Abilities\ApplyContent;
+use SureCart\Abilities\Abilities\PatchContent;
+use SureCart\Abilities\Abilities\ListContent;
+use SureCart\Abilities\Abilities\GetContentElement;
+use SureCart\Abilities\Abilities\GetDesignGuide;
+use SureCart\Abilities\Abilities\ApplySitePart;
+use SureCart\Abilities\Abilities\DeleteContent;
+use SureCart\Abilities\Abilities\AssignProductCollections;
+use SureCart\Abilities\Abilities\CreateProductCollection;
+use SureCart\Abilities\Abilities\UpdateProductCollection;
+use SureCart\Abilities\Abilities\DeleteProductCollection;
+use SureCart\Abilities\Abilities\ListProductCollections;
+use SureCart\Abilities\Abilities\GetProductTemplate;
+use SureCart\Abilities\Abilities\ApplyProductTemplate;
 use SureCart\Abilities\Abilities\ListSubscriptions;
 use SureCart\Abilities\Abilities\DeleteCoupon;
 use SureCart\Abilities\Abilities\DeleteCustomer;
@@ -155,8 +178,11 @@ class AbilityRegistrar {
 			new GetProduct(),
 			new CreateProduct(),
 			new UpdateProduct(),
+			new BulkUpdateProducts(),
 			new ArchiveProduct(),
 			new DuplicateProduct(),
+			new SetProductVariants(),
+			new SetProductGallery(),
 			// Orders.
 			new ListOrders(),
 			new GetOrder(),
@@ -191,6 +217,11 @@ class AbilityRegistrar {
 			new CreateCoupon(),
 			new UpdateCoupon(),
 			new DeleteCoupon(),
+			// Order bumps.
+			new ListBumps(),
+			new GetBump(),
+			new CreateBump(),
+			new UpdateBump(),
 			// Promotions.
 			new ListPromotions(),
 			new GetPromotion(),
@@ -215,6 +246,23 @@ class AbilityRegistrar {
 			new ListRefunds(),
 			new GetRefund(),
 			new CreateRefund(),
+			// AI Content Builder.
+			new GetDesignGuide(),
+			new GetContentVocabulary(),
+			new GetContentElement(),
+			new ListProductCollections(),
+			new CreateProductCollection(),
+			new UpdateProductCollection(),
+			new DeleteProductCollection(),
+			new AssignProductCollections(),
+			new GetProductTemplate(),
+			new ApplyProductTemplate(),
+			new ApplySitePart(),
+			new PreviewContent(),
+			new ApplyContent(),
+			new PatchContent(),
+			new ListContent(),
+			new DeleteContent(),
 		);
 	}
 }

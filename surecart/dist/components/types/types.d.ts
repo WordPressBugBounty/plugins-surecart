@@ -350,6 +350,24 @@ export interface Activation {
     updated_at: number;
     updated_at_date: string;
 }
+export interface GoogleProductData {
+    gtin: string | null;
+    mpn: string | null;
+    condition: 'new' | 'refurbished' | 'used' | null;
+    age_group: 'newborn' | 'infant' | 'toddler' | 'kids' | 'adult' | null;
+    gender: 'male' | 'female' | 'unisex' | null;
+    color: string | null;
+    size: string | null;
+    size_type: Array<'regular' | 'petite' | 'plus' | 'tall' | 'big' | 'maternity'> | null;
+    size_system: string | null;
+    material: string | null;
+    pattern: string | null;
+}
+/** The API fills in Google's defaults on read: condition "new" and adult false. */
+export interface ProductGoogleProductData extends GoogleProductData {
+    brand: string | null;
+    adult: boolean;
+}
 export interface Variant {
     id: string;
     amount: number;
@@ -370,6 +388,8 @@ export interface Variant {
     hs_code?: string | null;
     country_of_origin?: string | null;
     manufacturer_code?: string | null;
+    /** Unset keys are null and inherit the product's value. */
+    google_product_data?: GoogleProductData;
     display_amount?: string;
     has_unlimited_stock?: boolean | null;
     downloads_enabled?: boolean | null;
@@ -409,6 +429,7 @@ export interface Product extends Object {
     hs_code?: string | null;
     country_of_origin?: string | null;
     manufacturer_code?: string | null;
+    google_product_data?: ProductGoogleProductData;
     featured_product_media?: string | ProductMedia;
     prices: {
         object: 'list';

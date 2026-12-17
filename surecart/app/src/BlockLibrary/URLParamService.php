@@ -28,6 +28,55 @@ class URLParamService {
 	protected $search_key = 'search';
 
 	/**
+	 * Variant option key prefix: `products-option-color[]=Red`.
+	 *
+	 * @var string
+	 */
+	protected $variant_option_key = 'option';
+
+	/**
+	 * Price range keys: `products-price_min=10&products-price_max=50`.
+	 *
+	 * @var array<string,string>
+	 */
+	protected $price_keys = [
+		'min' => 'price_min',
+		'max' => 'price_max',
+	];
+
+	/**
+	 * Largest price the meta query can compare: DECIMAL(12,2).
+	 *
+	 * @var float
+	 */
+	const MAX_PRICE = 9999999999.99;
+
+	/**
+	 * Most variant options one URL may filter by.
+	 *
+	 * Each one becomes a sub-select, so a crafted URL must not be able to stack hundreds.
+	 *
+	 * @var int
+	 */
+	const MAX_VARIANT_OPTIONS = 10;
+
+	/**
+	 * Most values one variant option may filter by, and lists (as on Shopify).
+	 *
+	 * One number for both, so every value a shopper can see can also be ticked.
+	 *
+	 * @var int
+	 */
+	const MAX_VARIANT_OPTION_VALUES = 100;
+
+	/**
+	 * Parsed variant option args, per instance.
+	 *
+	 * @var array<string,array>
+	 */
+	protected $variant_option_args = [];
+
+	/**
 	 * Unique instance ID.
 	 *
 	 * @var string
@@ -168,6 +217,21 @@ class URLParamService {
 	}
 
 	/**
+	 * Give a set of filters one URL, whatever order they were picked in.
+	 *
+	 * Otherwise every click order is a separate, uncached page for crawlers.
+	 *
+	 * @param  array $filters Filter values.
+	 *
+	 * @return array Unique values, sorted and reindexed.
+	 */
+	protected function normalizeFilters( array $filters ): array {
+		$filters = array_unique( $filters );
+		sort( $filters, SORT_STRING );
+		return $filters;
+	}
+
+	/**
 	 * Get the filter arguments.
 	 *
 	 * @param  string $instance_id Unique instance ID.
@@ -213,6 +277,349 @@ class URLParamService {
 		}
 
 		return $star_args;
+	}
+
+	/**
+	 * Get the variant option filter arguments.
+	 *
+	 * Keyed by option handle (VariantOptionFilterService::handle()), not by option name:
+	 * PHP mangles spaces and dots in query keys, and WordPress does not re-encode
+	 * nested keys when it rebuilds a URL, so a raw "Size & Fit" would break links.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return array<string,string[]> Map of option handle to selected values.
+	 */
+	public function getAllVariantOptionArgs( $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+
+		// Every option link on a filter re-reads this, so parse once per instance.
+		if ( isset( $this->variant_option_args[ $instance_id ] ) ) {
+			return $this->variant_option_args[ $instance_id ];
+		}
+
+		$option_args = [];
+
+		foreach ( $this->getVariantOptionKeys( $instance_id ) as $handle => $key ) {
+			if ( count( $option_args ) >= self::MAX_VARIANT_OPTIONS ) {
+				break;
+			}
+
+			$values = [];
+			foreach ( $this->toList( $_GET[ $key ] ?? null ) as $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- normalized below, only ever used as a prepared SQL value or escaped output.
+				// Stop before de-duplicating a crafted list of thousands; that is quadratic.
+				if ( count( $values ) >= self::MAX_VARIANT_OPTION_VALUES ) {
+					break;
+				}
+
+				$value = $this->normalizeVariantOptionValue( $value );
+				if ( '' !== $value && ! \SureCart::variantOptionFilters()->contains( $values, $value ) ) {
+					$values[] = $value;
+				}
+			}
+
+			if ( ! empty( $values ) ) {
+				$option_args[ $handle ] = $values;
+			}
+		}
+
+		$this->variant_option_args[ $instance_id ] = $option_args;
+
+		return $option_args;
+	}
+
+	/**
+	 * Check if a variant option value is selected in the URL.
+	 *
+	 * @param  string $handle      Option handle.
+	 * @param  string $value       Option value.
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return bool
+	 */
+	public function hasVariantOptionArg( $handle, $value, $instance_id = '' ) {
+		$selected = $this->getAllVariantOptionArgs( $instance_id )[ (string) $handle ] ?? [];
+		return \SureCart::variantOptionFilters()->contains( $selected, (string) $value );
+	}
+
+	/**
+	 * Get the URL with a variant option value selected.
+	 *
+	 * @param  string $handle      Option handle.
+	 * @param  string $value       Option value.
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return string
+	 */
+	public function addVariantOptionArg( $handle, $value, $instance_id = '' ) {
+		$selected = $this->getAllVariantOptionArgs( $instance_id )[ (string) $handle ] ?? [];
+
+		if ( ! \SureCart::variantOptionFilters()->contains( $selected, (string) $value ) ) {
+			$selected[] = (string) $value;
+		}
+
+		return $this->withVariantOptionValues( $handle, $selected, $instance_id );
+	}
+
+	/**
+	 * Get the URL with a variant option value deselected.
+	 *
+	 * @param  string $handle      Option handle.
+	 * @param  string $value       Option value.
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return string
+	 */
+	public function removeVariantOptionArg( $handle, $value, $instance_id = '' ) {
+		$selected = $this->getAllVariantOptionArgs( $instance_id )[ (string) $handle ] ?? [];
+		$selected = array_filter(
+			$selected,
+			fn( $item ) => ! \SureCart::variantOptionFilters()->equals( $item, (string) $value )
+		);
+
+		return $this->withVariantOptionValues( $handle, $selected, $instance_id );
+	}
+
+	/**
+	 * The price range in the URL, in the shopper's display currency.
+	 *
+	 * Unusable values (text, negative, beyond what the query can compare) are
+	 * dropped, and a reversed range is swapped rather than matching nothing.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return array{min:float|null,max:float|null}
+	 */
+	public function getPriceArgs( $instance_id = '' ) {
+		$keys = $this->getPriceKeys( $instance_id );
+		$min  = $this->normalizePrice( $_GET[ $keys['min'] ] ?? null ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as a number.
+		$max  = $this->normalizePrice( $_GET[ $keys['max'] ] ?? null ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated as a number.
+
+		if ( null !== $min && null !== $max && $min > $max ) {
+			[ $min, $max ] = [ $max, $min ];
+		}
+
+		// "From 0" filters nothing, and as a clause it would drop products with no price meta.
+		if ( null !== $min && $min <= 0 ) {
+			$min = null;
+		}
+
+		return [
+			'min' => $min,
+			'max' => $max,
+		];
+	}
+
+	/**
+	 * Whether a price range is applied.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return bool
+	 */
+	public function hasPriceArgs( $instance_id = '' ) {
+		return array_filter( $this->getPriceArgs( $instance_id ), fn( $value ) => null !== $value ) !== [];
+	}
+
+	/**
+	 * The query keys a price form submits, per list instance.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return array{min:string,max:string}
+	 */
+	public function getPriceKeys( $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+
+		return [
+			'min' => $this->getKey( $this->price_keys['min'], $instance_id ),
+			'max' => $this->getKey( $this->price_keys['max'], $instance_id ),
+		];
+	}
+
+	/**
+	 * Every price bound key in the current request, for any product list on the page.
+	 *
+	 * Bounds are in the shopper's display currency, so switching currency must drop them:
+	 * "$10–$50" read as yen would match a different set of products.
+	 *
+	 * @return string[]
+	 */
+	public static function getAllPriceKeys() {
+		return array_values(
+			array_filter(
+				array_map( 'strval', array_keys( (array) $_GET ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only key names are read.
+				fn( $key ) => (bool) preg_match( '/^products(?:-.+)?-price_(?:min|max)$/', $key )
+			)
+		);
+	}
+
+	/**
+	 * Get the URL with the price range removed.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return string
+	 */
+	public function removePriceArgs( $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+
+		return remove_query_arg(
+			array_merge( array_values( $this->getPriceKeys( $instance_id ) ), [ $this->getKey( $this->pagination_key, $instance_id ) ] ),
+			$this->url
+		);
+	}
+
+	/**
+	 * Every current query arg as flat form fields, except the given keys and the page.
+	 *
+	 * A GET form replaces the whole query string, so a filter form re-submits
+	 * everything else (other filters, sort, search, currency) as hidden fields.
+	 *
+	 * @param  string[] $exclude     Top-level query keys to leave out.
+	 * @param  string   $instance_id Unique instance ID.
+	 *
+	 * @return array<int,array{name:string,value:string}>
+	 */
+	public function getFormFieldsExcept( array $exclude, $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+		$exclude[]   = $this->getKey( $this->pagination_key, $instance_id );
+		$fields      = [];
+
+		foreach ( wp_unslash( $_GET ) as $key => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- echoed back escaped, never trusted.
+			if ( ! in_array( (string) $key, $exclude, true ) ) {
+				$this->flattenFormField( (string) $key, $value, $fields );
+			}
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Flatten a nested query value into `name[key]` form fields.
+	 *
+	 * @param  string $name   Field name so far.
+	 * @param  mixed  $value  Value.
+	 * @param  array  $fields Fields collected so far.
+	 *
+	 * @return void
+	 */
+	protected function flattenFormField( $name, $value, array &$fields ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $key => $item ) {
+				$this->flattenFormField( $name . '[' . $key . ']', $item, $fields );
+			}
+			return;
+		}
+
+		if ( is_scalar( $value ) ) {
+			$fields[] = [
+				'name'  => $name,
+				'value' => (string) $value,
+			];
+		}
+	}
+
+	/**
+	 * Normalize a price read from the URL.
+	 *
+	 * @param  mixed $value Raw value.
+	 *
+	 * @return float|null The price, or null when unusable.
+	 */
+	protected function normalizePrice( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			return null;
+		}
+
+		$value = trim( wp_unslash( (string) $value ) );
+		if ( '' === $value || ! is_numeric( $value ) ) {
+			return null;
+		}
+
+		$value = (float) $value;
+
+		return is_finite( $value ) && $value >= 0 && $value <= self::MAX_PRICE ? $value : null;
+	}
+
+	/**
+	 * Whether any product filter (taxonomy, variant option or price) is applied.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return bool
+	 */
+	public function hasActiveFilters( $instance_id = '' ) {
+		if ( ! empty( $this->getAllTaxonomyArgs( $instance_id ) ) || $this->hasPriceArgs( $instance_id ) ) {
+			return true;
+		}
+
+		$option_args = $this->getAllVariantOptionArgs( $instance_id );
+
+		// Only values the store has: the list ignores the rest, so they show no tag either.
+		return ! empty( $option_args ) && ! empty( \SureCart::variantOptionFilters()->resolveArgs( $option_args ) );
+	}
+
+	/**
+	 * Map each variant option handle in the URL to its raw query key.
+	 *
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return array<string,string>
+	 */
+	protected function getVariantOptionKeys( $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+		$prefix      = $this->variant_option_key . '-';
+		$keys        = [];
+
+		foreach ( array_keys( $this->getArgs( $instance_id ) ) as $key ) {
+			$name = $this->getName( (string) $key, $instance_id );
+
+			if ( 0 === strpos( $name, $prefix ) && strlen( $name ) > strlen( $prefix ) ) {
+				$keys[ substr( $name, strlen( $prefix ) ) ] = (string) $key;
+			}
+		}
+
+		return $keys;
+	}
+
+	/**
+	 * Build the URL for a variant option with exactly these values selected.
+	 *
+	 * @param  string $handle      Option handle.
+	 * @param  array  $values      Selected values; empty removes the option.
+	 * @param  string $instance_id Unique instance ID.
+	 *
+	 * @return string
+	 */
+	protected function withVariantOptionValues( $handle, array $values, $instance_id = '' ) {
+		$instance_id = $instance_id ? $instance_id : $this->instance_id;
+
+		// Appended after getKey(), which would strtolower() a multibyte handle byte by byte.
+		$key = $this->getKey( $this->variant_option_key, $instance_id ) . '-' . $handle;
+
+		// add_query_arg() re-encodes the existing query but not new values, so encode ours.
+		return remove_query_arg(
+			[ $this->getKey( $this->pagination_key, $instance_id ) ],
+			add_query_arg( $key, empty( $values ) ? false : urlencode_deep( array_values( $values ) ), $this->url )
+		);
+	}
+
+	/**
+	 * Normalize a variant option value read from the URL.
+	 *
+	 * Validated rather than sanitize_text_field()'d: that collapses whitespace and
+	 * entity-encodes a lone "<", so a real value like "<5 kg" would never match its row.
+	 *
+	 * @param  string $value Raw value.
+	 *
+	 * @return string The value, or '' when unusable.
+	 */
+	protected function normalizeVariantOptionValue( $value ) {
+		$value = trim( wp_check_invalid_utf8( wp_unslash( (string) $value ) ) );
+
+		// The column is varchar(155); anything longer can never match.
+		return mb_strlen( $value ) <= 155 ? $value : '';
 	}
 
 	/**
@@ -290,7 +697,7 @@ class URLParamService {
 		$existing_filters = $this->toList( $_GET[ $key ] ?? null );
 
 		// add the new filter.
-		$filters = array_unique( array_merge( $existing_filters, [ $value ] ) );
+		$filters = $this->normalizeFilters( array_merge( $existing_filters, [ $value ] ) );
 
 		// return the new URL without pagination for filtering, preserving search.
 		return remove_query_arg(
@@ -361,7 +768,10 @@ class URLParamService {
 	public function removeAllFilterArgs( $instance_id = '' ) {
 		$instance_id      = $instance_id ? $instance_id : $this->instance_id;
 		$existing_filters = $this->getAllTaxonomyArgs( $instance_id );
-		return $this->removeAllArgs( $existing_filters, $instance_id );
+		$url              = $this->removeAllArgs( $existing_filters, $instance_id );
+		$filter_keys      = array_merge( array_values( $this->getVariantOptionKeys( $instance_id ) ), array_values( $this->getPriceKeys( $instance_id ) ) );
+
+		return remove_query_arg( $filter_keys, $url );
 	}
 
 	/**
@@ -397,7 +807,7 @@ class URLParamService {
 		$existing_filters = $this->toList( $_GET[ $key ] ?? null );
 
 		// remove the new filter.
-		$filters = array_diff( $existing_filters, [ $value ] );
+		$filters = $this->normalizeFilters( array_diff( $existing_filters, [ $value ] ) );
 
 		// return the new URL without pagination for filtering, preserving search.
 		return remove_query_arg(

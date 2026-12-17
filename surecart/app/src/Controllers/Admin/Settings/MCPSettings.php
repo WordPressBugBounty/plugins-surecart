@@ -31,10 +31,7 @@ class MCPSettings {
 	const AGENT_CATALOG_DOCS_URL = 'https://surecart.com/docs/agent-ready-catalog/';
 
 	/**
-	 * Get the data required by the client-side MCP settings tab.
-	 *
-	 * Called from the main Settings controller to localize `scMCPData` on
-	 * the shared settings script (the MCP tab no longer has its own entry).
+	 * Data localized as `scMCPData` on the shared settings script.
 	 *
 	 * @return array
 	 */
@@ -46,6 +43,7 @@ class MCPSettings {
 		$all_plugins  = get_plugins();
 		$is_installed = isset( $all_plugins[ self::MCP_ADAPTER_SLUG ] );
 		$is_active    = is_plugin_active( self::MCP_ADAPTER_SLUG );
+		$extension    = \SureCart::desktopExtension();
 
 		$catalog       = \SureCart::agentCatalog();
 		$checkout_form = $catalog->checkoutForm();
@@ -67,6 +65,11 @@ class MCPSettings {
 			'agent_catalog_checkout'  => [
 				'mode'     => $catalog->checkoutMode(),
 				'edit_url' => $checkout_form ? get_edit_post_link( $checkout_form->ID, 'raw' ) : admin_url( 'admin.php?page=sc-restore&restore=checkout' ),
+			],
+			'desktop_extension'       => [
+				'available'    => $extension->available(),
+				'download_url' => $extension->url(),
+				'filename'     => $extension->filename(),
 			],
 		];
 	}

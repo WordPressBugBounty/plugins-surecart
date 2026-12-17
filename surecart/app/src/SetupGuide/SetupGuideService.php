@@ -120,6 +120,7 @@ class SetupGuideService {
 			'congrats'  => false,
 			'guide'     => false,
 			'templates' => false,
+			'ai'        => false,
 		],
 		'completed'  => [],
 		'has_orders' => false,
@@ -248,6 +249,7 @@ class SetupGuideService {
 			'profile'                => $option['onboarding'],
 			'dismissed'              => $option['dismissed'],
 			'demo_seed_available'    => $this->demoSeedAvailable(),
+			'ai_setup'               => \SureCart::aiConnections()->setup(),
 			// Consent can change in Settings without a reload; the guide's events gate on this copy.
 			'telemetry_consent'      => \SureCart::telemetry()->consent(),
 		];
@@ -769,7 +771,7 @@ class SetupGuideService {
 	 *
 	 * @return array `payments` and `live_payments`.
 	 */
-	protected function paymentSignals(): array {
+	public function paymentSignals(): array {
 		$signals = [
 			'payments'      => false,
 			'live_payments' => false,

@@ -57,7 +57,9 @@ $more_icon = wp_kses( SureCart::svg()->get( 'more-horizontal', [ 'aria-hidden' =
 
 	<?php if ( $heading || $view_all ) : ?>
 		<div class="sc-saved-items__heading">
-			<h2 class="sc-saved-items__heading-title"><?php echo wp_kses_post( $heading ); ?></h2>
+			<?php if ( $heading ) : ?>
+				<h2 class="sc-saved-items__heading-title"><?php echo wp_kses_post( $heading ); ?></h2>
+			<?php endif; ?>
 			<?php if ( $view_all ) : ?>
 				<a class="sc-saved-items__view-all" href="<?php echo esc_url( $view_all ); ?>">
 					<?php esc_html_e( 'View all', 'surecart' ); ?>
@@ -76,7 +78,7 @@ $more_icon = wp_kses( SureCart::svg()->get( 'more-horizontal', [ 'aria-hidden' =
 	<?php if ( $lists ) : ?>
 	<div class="sc-saved-items__layout">
 		<nav class="sc-saved-items__nav" aria-labelledby="sc-saved-items-lists-label">
-			<p class="sc-saved-items__nav-label" id="sc-saved-items-lists-label"><?php esc_html_e( 'Lists', 'surecart' ); ?></p>
+			<p class="sc-saved-items__nav-label" id="sc-saved-items-lists-label"><?php echo ! empty( $attributes['listsLabel'] ) ? wp_kses( $attributes['listsLabel'], [ 'strong' => [], 'em' => [] ] ) : esc_html__( 'Lists', 'surecart' ); ?></p>
 			<ul>
 				<?php foreach ( $lists as $list ) : ?>
 					<li>
@@ -90,7 +92,7 @@ $more_icon = wp_kses( SureCart::svg()->get( 'more-horizontal', [ 'aria-hidden' =
 				<?php if ( count( $lists ) < \SureCart\Models\SavedList::MAX_PER_CUSTOMER ) : ?>
 					<li>
 						<button type="button" class="sc-saved-items__nav-new" data-wp-context='{ "dialogMode": "create" }' data-wp-on--click="actions.openListDialog">
-							<?php esc_html_e( '+ New list', 'surecart' ); ?>
+							<?php echo ! empty( $attributes['newListLabel'] ) ? wp_kses( $attributes['newListLabel'], [ 'strong' => [], 'em' => [] ] ) : esc_html__( '+ New list', 'surecart' ); ?>
 						</button>
 					</li>
 				<?php endif; ?>
@@ -164,7 +166,7 @@ $more_icon = wp_kses( SureCart::svg()->get( 'more-horizontal', [ 'aria-hidden' =
 			echo esc_html(
 				$list_empty
 					? __( 'Move saved items here from the menu on any item.', 'surecart' )
-					: __( 'Tap the heart on any product to save it for later.', 'surecart' )
+					: ( ! empty( $attributes['emptyMessage'] ) ? $attributes['emptyMessage'] : __( 'Tap the heart on any product to save it for later.', 'surecart' ) )
 			);
 			?>
 		</p>

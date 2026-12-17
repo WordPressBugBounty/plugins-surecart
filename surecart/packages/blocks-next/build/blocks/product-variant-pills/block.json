@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "surecart/product-variant-pills",
   "title": "Variants Selector",
-  "description": "Display product variants as pills selector.",
+  "description": "Lets a shopper choose a variant. Each option shows as pills, or as a dropdown when that option is set to one in the product's variant settings.",
   "version": "1.0.0",
   "category": "surecart-product-page",
   "ancestor": [

@@ -15,6 +15,34 @@ abstract class BaseController {
 	protected $middleware = array();
 
 	/**
+	 * Actions this controller will dispatch from the `action` query parameter; only public, argument-free methods.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array();
+
+	/**
+	 * Whether an action may be dispatched from the query string.
+	 *
+	 * @param string $action The requested action.
+	 *
+	 * @return bool
+	 */
+	public function canHandle( $action ) {
+		if ( ! is_string( $action ) || ! in_array( $action, $this->actions, true ) ) {
+			return false;
+		}
+
+		try {
+			$method = new \ReflectionMethod( $this, $action );
+		} catch ( \ReflectionException $e ) {
+			return false;
+		}
+
+		return $method->isPublic() && 0 === $method->getNumberOfRequiredParameters();
+	}
+
+	/**
 	 * Block controller middleware.
 	 *
 	 * @param  string[] $middleware Middleware.

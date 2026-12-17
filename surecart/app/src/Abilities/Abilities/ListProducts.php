@@ -10,6 +10,37 @@ use SureCart\Models\Product;
 class ListProducts extends AbstractAbility {
 
 	/**
+	 * What a product looks like in a list.
+	 *
+	 * @var array
+	 */
+	const COMPACT_FIELDS = array(
+		'wp_post_id' => 'post.ID',
+		'id',
+		'name',
+		'slug',
+		'status',
+		'archived',
+		'featured',
+		'bundle',
+		'recurring',
+		'display_amount',
+		'range_display_amount',
+		'is_on_sale',
+		'scratch_display_amount',
+		'metrics',
+		'has_variants',
+		'has_multiple_prices',
+		'stock_enabled',
+		'in_stock',
+		'available_stock',
+		'permalink',
+		'image'      => 'featured_image.url',
+		'created_at',
+		'updated_at',
+	);
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function get_name(): string {
@@ -27,7 +58,7 @@ class ListProducts extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Retrieve a paginated list of SureCart products. Supports filtering by search query and archived status. Returns product names, IDs, prices, and metadata. By default returns only active (non-archived) products, 10 per page.', 'surecart' );
+		return __( 'Retrieve a paginated list of SureCart products. Supports filtering by search query and archived status. Returns product names, IDs, display prices, and metadata; use list-prices for the price records. By default returns only active (non-archived) products, 10 per page.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +76,7 @@ class ListProducts extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or search the product catalog. To search by name, use the "query" parameter (not "search" or "name") — e.g. query="T-Shirt". Set archived=true to include soft-deleted products. Maximum 100 results per page. For full details on a single product, use get-product instead. Only known parameters are accepted: query, archived, page, per_page.';
+		return 'Use this to browse or search the product catalog. Pass view="compact" — it returns everything needed to identify, price and link a product at a fraction of the size, and a page of full products is 10-15 KB each. To search by name, use the "query" parameter (not "search" or "name") — e.g. query="T-Shirt". archived=true returns only archived products instead of active ones. Maximum 100 results per page. For full details on a single product, use get-product instead. Only known parameters are accepted: query, archived, page, per_page, view.';
 	}
 
 	/**
@@ -64,11 +95,12 @@ class ListProducts extends AbstractAbility {
 			'properties' => array(
 				'query'    => array(
 					'type'        => 'string',
-					'description' => __( 'Search query to filter products by name.', 'surecart' ),
+					'description' => __( 'Search products by name. This is the search parameter — there is no "search" or "name" parameter.', 'surecart' ),
 				),
+				'view'     => $this->view_parameter(),
 				'archived' => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether to include archived products.', 'surecart' ),
+					'description' => __( 'true returns only archived products instead of active ones.', 'surecart' ),
 					'default'     => false,
 				),
 				'page'     => array(
@@ -111,10 +143,13 @@ class ListProducts extends AbstractAbility {
 
 	/**
 	 * {@inheritDoc}
+	 *
+	 * @param array $input The input data.
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
+		$view     = 'compact' === ( $input['view'] ?? 'full' ) ? 'compact' : 'full';
 
 		$args = array(
 			'archived' => ! empty( $input['archived'] ),
@@ -124,7 +159,14 @@ class ListProducts extends AbstractAbility {
 			$args['query'] = sanitize_text_field( $input['query'] );
 		}
 
-		$products = Product::where( $args )->paginate(
+		// The compact fields derive from prices and variants (display_amount, is_on_sale, has_variants), which read
+		// empty unexpanded. The full view is already 10-15 KB a product and does not need them added.
+		$query = Product::where( $args );
+		if ( 'compact' === $view ) {
+			$query->with( array( 'prices', 'variants' ) );
+		}
+
+		$products = $query->paginate(
 			array(
 				'page'     => $page,
 				'per_page' => $per_page,
@@ -136,7 +178,7 @@ class ListProducts extends AbstractAbility {
 
 		return $this->success(
 			array(
-				'products'   => array_map( array( $this, 'model_to_array' ), $products->data ?? array() ),
+				'products'   => $this->project_all( $products->data ?? array(), self::COMPACT_FIELDS, $view ),
 				'pagination' => array(
 					'count' => $products->pagination->count ?? 0,
 					'page'  => $page,

@@ -53,7 +53,7 @@ if ( ! $query->have_posts() ) {
 		// Wrap the render inner blocks in a `li` element with the appropriate post classes.
 		$post_classes = implode( ' ', get_post_class( 'wp-block-post' ) );
 
-		$controller = new ProductPageBlock();
+		$controller = new ProductPageBlock( $block->parsed_block['innerBlocks'] ?? array() );
 		$state      = $controller->state();
 		// Every card shares the page URL, so no card may write its variant selection to it.
 		$context = $controller->context( array( 'updateUrl' => false ) );

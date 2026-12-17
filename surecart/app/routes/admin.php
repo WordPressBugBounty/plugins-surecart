@@ -644,6 +644,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ->where( 'admin', 'sc-restore' )
 ->middleware( 'user.can:manage_options' )
 ->middleware( 'assets.components' )
+->middleware( 'assets.admin_colors' )
 ->setNamespace( '\\SureCart\\Controllers\\Admin\\Restore\\' )
 ->group(
 	function () {

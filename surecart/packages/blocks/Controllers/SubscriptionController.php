@@ -16,6 +16,22 @@ use SureCartBlocks\Controllers\Middleware\SubscriptionNonceVerificationMiddlewar
  */
 class SubscriptionController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+		'edit',
+		'cancel',
+		'payment',
+		'confirm',
+		'confirm_amount',
+		'confirm_variation',
+		'update_payment_method',
+	);
+
+	/**
 	 * The middleware for this controller.
 	 *
 	 * @var array
@@ -90,7 +106,7 @@ class SubscriptionController extends BaseController {
 			'sc-subscriptions-list',
 			'#customer-subscriptions-index',
 			[
-				'heading'    => $attributes['title'] ?? __( 'Plans', 'surecart' ),
+				'heading'    => __( 'Plans', 'surecart' ),
 				'isCustomer' => User::current()->isCustomer(),
 				'query'      => apply_filters(
 					'surecart/dashboard/subscription_list/query',

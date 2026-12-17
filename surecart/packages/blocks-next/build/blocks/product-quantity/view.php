@@ -1,4 +1,5 @@
-<div <?php echo get_block_wrapper_attributes(); ?> data-wp-class--quantity--disabled="state.isQuantityDisabled">
+<div <?php echo get_block_wrapper_attributes(); ?>
+	data-wp-interactive='{ "namespace": "surecart/product-page" }' data-wp-class--quantity--disabled="state.isQuantityDisabled">
 	<label class="sc-form-label <?php echo esc_attr( ! empty( $attributes['hidden_label'] ) ? 'sc-screen-reader-text' : '' ); ?>">
 		<?php echo wp_kses_post( $attributes['label'] ); ?>
 	</label>

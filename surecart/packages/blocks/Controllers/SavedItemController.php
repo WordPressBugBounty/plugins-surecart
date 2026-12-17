@@ -8,6 +8,15 @@ namespace SureCartBlocks\Controllers;
  */
 class SavedItemController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+	);
+
+	/**
 	 * Breadcrumbs plus the shared Saved Items list block.
 	 *
 	 * @return string

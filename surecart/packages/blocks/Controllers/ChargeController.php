@@ -6,6 +6,15 @@ use SureCart\Models\User;
 
 class ChargeController extends BaseController {
 	/**
+	 * Actions dispatchable from the `action` query parameter.
+	 *
+	 * @var string[]
+	 */
+	protected $actions = array(
+		'index',
+	);
+
+	/**
 	 * List all charges and paginate.
 	 *
 	 * @return function

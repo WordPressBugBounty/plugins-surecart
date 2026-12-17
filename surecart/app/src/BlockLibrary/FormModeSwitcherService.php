@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace SureCart\BlockLibrary;
 
+use SureCart\Models\Product;
+
 /**
  * Provide general block-related functionality.
  */
@@ -23,6 +25,20 @@ class FormModeSwitcherService {
 	protected $mode = 'live';
 
 	/**
+	 * Whether the menu switches a product's instant checkout rather than a checkout form.
+	 *
+	 * @var bool
+	 */
+	protected $buy_link = false;
+
+	/**
+	 * The admin-post action that switches an instant checkout's mode.
+	 *
+	 * @var string
+	 */
+	const BUY_LINK_ACTION = 'sc_change_buy_link_mode';
+
+	/**
 	 * Bootstrap the service.
 	 *
 	 * @return void
@@ -32,6 +48,8 @@ class FormModeSwitcherService {
 		add_action( 'admin_bar_menu', [ $this, 'addAdminBarMenu' ], 99 );
 		// add the script to confirm changing the cart.
 		add_action( 'wp_after_admin_bar_render', [ $this, 'confirmScript' ] );
+		// switch an instant checkout's mode.
+		add_action( 'admin_post_' . self::BUY_LINK_ACTION, [ $this, 'changeBuyLinkMode' ] );
 	}
 
 	/**
@@ -43,10 +61,10 @@ class FormModeSwitcherService {
 		ob_start(); ?>
 
 		<span style="color: #fff;">
-				<?php echo esc_html__( 'Checkout Form', 'surecart' ); ?>
+			<?php echo $this->buy_link ? esc_html__( 'Instant Checkout', 'surecart' ) : esc_html__( 'Checkout Form', 'surecart' ); ?>
 		</span>
 		<span style="color: <?php echo 'live' === $this->mode ? 'var(--sc-color-success-900, #21382a)' : 'var(--sc-color-warning-900, #4d3d11)'; ?>; display: inline-block; background-color: <?php echo 'live' === $this->mode ? 'var(--sc-color-success-400, #49de80)' : 'var(--sc-color-warning-400, #fbbf24)'; ?>; font-size: 10px; line-height: 1; border-radius: 999px; padding: 3px 6px; margin: 0 5px; text-transform: uppercase; font-weight: bold; vertical-align: text-bottom;">
-				<?php echo 'live' === $this->mode ? esc_html__( 'Live Mode', 'surecart' ) : esc_html__( 'Test Mode', 'surecart' ); ?>
+			<?php echo 'live' === $this->mode ? esc_html__( 'Live Mode', 'surecart' ) : esc_html__( 'Test Mode', 'surecart' ); ?>
 		</span>
 
 		<?php
@@ -97,7 +115,7 @@ class FormModeSwitcherService {
 		}
 
 		// The post must have a checkout form block.
-		if ( ! has_block( 'surecart/checkout-form', get_post() ) ) {
+		if ( ! \SureCart::post()->hasBlock( 'surecart/checkout-form', get_post() ) ) {
 			return;
 		}
 
@@ -126,6 +144,95 @@ class FormModeSwitcherService {
 			get_home_url( null, 'surecart/change-checkout-mode' )
 		);
 
+		$this->addMenu( $wp_admin_bar, $url );
+	}
+
+	/**
+	 * Add the switcher for a product's instant checkout, whose mode is the product's buy link setting.
+	 *
+	 * The buy page passes the product it fetched, so the menu shows the mode the page is rendering.
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar The admin bar.
+	 * @param Product       $product      The buy page's product.
+	 *
+	 * @return void
+	 */
+	public function addBuyLinkMenu( $wp_admin_bar, $product ): void {
+		if ( is_admin() || empty( $product->id ) || ! current_user_can( 'edit_sc_products' ) ) {
+			return;
+		}
+
+		$this->buy_link = true;
+		$this->mode     = $product->buyLink()->getMode();
+
+		$url = wp_nonce_url(
+			add_query_arg(
+				[
+					'action'  => self::BUY_LINK_ACTION,
+					'product' => $product->id,
+				],
+				admin_url( 'admin-post.php' )
+			),
+			self::BUY_LINK_ACTION . '_' . $product->id
+		);
+
+		$this->addMenu( $wp_admin_bar, $url );
+	}
+
+	/**
+	 * Flip a product's instant checkout between test and live mode, then return to its buy page.
+	 *
+	 * @return void
+	 */
+	public function changeBuyLinkMode(): void {
+		$product_id = isset( $_GET['product'] ) ? sanitize_text_field( wp_unslash( $_GET['product'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verified below with the id in the action.
+
+		check_admin_referer( self::BUY_LINK_ACTION . '_' . $product_id );
+
+		if ( ! current_user_can( 'edit_sc_products' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'surecart' ), '', [ 'response' => 403 ] );
+		}
+
+		// The id becomes an API path, so only a product id's shape may reach it.
+		if ( ! wp_is_uuid( $product_id ) ) {
+			wp_die( esc_html__( 'Invalid request.', 'surecart' ), '', [ 'response' => 400 ] );
+		}
+
+		// Fresh from the platform: metadata is one bag shared with every buy link setting, and a cached copy would revert them.
+		$product = Product::find( $product_id );
+
+		if ( is_wp_error( $product ) || empty( $product->id ) ) {
+			wp_die( esc_html__( 'Invalid request.', 'surecart' ) );
+		}
+
+		$updated = Product::update(
+			[
+				'id'       => $product->id,
+				'metadata' => array_merge(
+					(array) ( $product->metadata ?? [] ),
+					[ 'wp_buy_link_test_mode_enabled' => 'test' === $product->buyLink()->getMode() ? 'false' : 'true' ]
+				),
+			]
+		);
+
+		if ( is_wp_error( $updated ) ) {
+			wp_die( esc_html( $updated->get_error_message() ) );
+		}
+
+		// The buy page is derived from the product, never from the request, so this cannot redirect off-site.
+		wp_safe_redirect( $product->buyLink()->url() );
+		exit;
+	}
+
+	/**
+	 * Add the switcher menu: the current mode, and the other mode linking to the switch.
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar The admin bar.
+	 * @param string        $url          The url that switches the mode.
+	 *
+	 * @return void
+	 */
+	protected function addMenu( $wp_admin_bar, $url ): void {
 		// add the top level menu item.
 		$wp_admin_bar->add_menu(
 			[
@@ -170,8 +277,11 @@ class FormModeSwitcherService {
 
 		$mode = 'test' === $this->mode ? esc_html__( 'live mode', 'surecart' ) : esc_html__( 'test mode', 'surecart' );
 
-		// translators: %s: live mode or test mode.
-		$message = sprintf( esc_html__( "Are you sure you want to change this form to %1\$s? \n\nThis will change the form to %2\$s for EVERYONE, and %3\$s cart contents will be used - your cart contents may not transfer.", 'surecart' ), $mode, $mode, $mode );
+		$message = $this->buy_link
+			// translators: 1: live mode or test mode, 2: live mode or test mode.
+			? sprintf( esc_html__( "Are you sure you want to change this product's instant checkout to %1\$s? \n\nThis will change it to %2\$s for EVERYONE who opens its buy link.", 'surecart' ), $mode, $mode )
+			// translators: %s: live mode or test mode.
+			: sprintf( esc_html__( "Are you sure you want to change this form to %1\$s? \n\nThis will change the form to %2\$s for EVERYONE, and %3\$s cart contents will be used - your cart contents may not transfer.", 'surecart' ), $mode, $mode, $mode );
 		?>
 
 		<script>
@@ -203,23 +313,7 @@ class FormModeSwitcherService {
 			return null;
 		}
 
-		// Check post has block surecart/checkout-form and then check the attributes.
-		$blocks = parse_blocks( $post->post_content );
-
-		if ( ! has_block( 'surecart/checkout-form', $post ) ) {
-			return null;
-		}
-
-		$checkout_form_block = wp_get_first_block( $blocks, 'surecart/checkout-form' );
-
-		// Get the form post id.
-		$checkout_form_post_id = $checkout_form_block['attrs']['id'] ?? null;
-
-		if ( ! $checkout_form_post_id ) {
-			return null;
-		}
-
-		return get_post( $checkout_form_post_id ) ?? null;
+		return \SureCart::post()->getFormPostFromBlock( $post );
 	}
 
 	/**

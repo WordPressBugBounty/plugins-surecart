@@ -93,7 +93,7 @@ $current_currency = Currency::getCurrentCurrency();
 		<?php foreach ( $currencies as $currency ) : ?>
 			<?php
 			// Get the current URL.
-			$url = add_query_arg( 'currency', strtolower( $currency->currency ), remove_query_arg( 'currency' ) );
+			$url = add_query_arg( 'currency', strtolower( $currency->currency ), remove_query_arg( array_merge( [ 'currency' ], \SureCart\BlockLibrary\URLParamService::getAllPriceKeys() ) ) );
 			?>
 			<a
 				role="menuitem"

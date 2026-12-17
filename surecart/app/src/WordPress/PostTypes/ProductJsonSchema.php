@@ -37,6 +37,8 @@ class ProductJsonSchema {
 			if ( '' !== $sku ) {
 				$schema['sku'] = $sku;
 			}
+
+			$schema = array_merge( $schema, $this->getIdentifiersSchema( $this->getGoogleProductData( $product ) ) );
 		}
 
 		// Merchant Center's is_bundle, which has no schema.org property for bundle product.
@@ -95,13 +97,21 @@ class ProductJsonSchema {
 			return array();
 		}
 
+		// A component variant's condition describes the component, not the bundle.
+		$data       = $this->getGoogleProductData( $product, $component ? null : $variant );
+		$conditions = array(
+			'new'         => 'https://schema.org/NewCondition',
+			'refurbished' => 'https://schema.org/RefurbishedCondition',
+			'used'        => 'https://schema.org/UsedCondition',
+		);
+
 		$offer = array(
 			'@type'         => 'Offer',
 			'url'           => $url ?? $this->getProductUrl( $product ),
 			'price'         => Currency::maybeConvertAmount( $amount, $price->currency ),
 			'priceCurrency' => $currency,
 			'availability'  => $in_stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-			'itemCondition' => apply_filters( 'surecart/product/json_schema/condition', 'https://schema.org/NewCondition', $product ),
+			'itemCondition' => apply_filters( 'surecart/product/json_schema/condition', $conditions[ $data['condition'] ?? 'new' ] ?? $conditions['new'], $product ),
 		);
 
 		// The scratch amount belongs to the price, so it only applies when no variant amount overrides it.
@@ -252,6 +262,15 @@ class ProductJsonSchema {
 			'aggregateRating' => $this->getAggregateRatingSchema( $product ),
 		);
 
+		// GTIN and MPN identify a single item, so only the variants carry them.
+		$schema = array_merge(
+			$schema,
+			array_intersect_key(
+				$this->getIdentifiersSchema( $this->getGoogleProductData( $product ) ),
+				array_flip( array( 'brand', 'audience' ) )
+			)
+		);
+
 		if ( ! empty( $varies_by ) ) {
 			$schema['variesBy'] = array_values(
 				array_map(
@@ -380,7 +399,105 @@ class ProductJsonSchema {
 			}
 		}
 
+		// GTIN and MPN identify one item, so a variant never takes the product's: shared ones are duplicates to Merchant Center.
+		// A component variant's describe the component, so a bundle's variants have none.
+		$data = array_diff_key( $this->getGoogleProductData( $product ), array_flip( array( 'gtin', 'mpn' ) ) );
+		if ( ! $component ) {
+			$data = array_merge( $data, $this->getGoogleProductData( $variant ) );
+		}
+		$schema = array_merge( $schema, $this->getIdentifiersSchema( $data ) );
+
 		return $this->withoutEmptyValues( $schema );
+	}
+
+	/**
+	 * Get the product's Google product data, with the variant's non-empty values overriding the product's.
+	 *
+	 * @param \SureCart\Models\Product      $product The product.
+	 * @param \SureCart\Models\Variant|null $variant The variant, if any.
+	 *
+	 * @return array Field (gtin, mpn, brand, condition, age_group, gender, …) => non-empty value.
+	 */
+	protected function getGoogleProductData( $product, $variant = null ): array {
+		$filled = function ( $model ) {
+			// Products cached before the API added the field have none.
+			return array_filter(
+				(array) ( $model->google_product_data ?? array() ),
+				function ( $value ) {
+					return null !== $value && '' !== $value && array() !== $value;
+				}
+			);
+		};
+
+		return array_merge( $filled( $product ), $variant ? $filled( $variant ) : array() );
+	}
+
+	/**
+	 * Get the brand, GTIN, MPN and audience properties for the given Google product data.
+	 *
+	 * @param array $data Field => non-empty value, from getGoogleProductData().
+	 *
+	 * @return array Only the properties that have a value.
+	 */
+	protected function getIdentifiersSchema( array $data ): array {
+		$schema = array();
+
+		if ( isset( $data['brand'] ) ) {
+			$schema['brand'] = array(
+				'@type' => 'Brand',
+				'name'  => (string) $data['brand'],
+			);
+		}
+
+		if ( isset( $data['gtin'] ) ) {
+			$gtin = (string) $data['gtin'];
+			// Google asks for the most specific GTIN property.
+			$property            = ctype_digit( $gtin ) && in_array( strlen( $gtin ), array( 8, 12, 13, 14 ), true ) ? 'gtin' . strlen( $gtin ) : 'gtin';
+			$schema[ $property ] = $gtin;
+		}
+
+		if ( isset( $data['mpn'] ) ) {
+			$schema['mpn'] = (string) $data['mpn'];
+		}
+
+		// Not a typo: schema.org has no Unisex GenderType, so Google takes the bare word.
+		$genders = array(
+			'male'   => 'https://schema.org/Male',
+			'female' => 'https://schema.org/Female',
+			'unisex' => 'unisex',
+		);
+		// Google's age ranges for Merchant Center's age groups, in years.
+		$ages = array(
+			'newborn' => array( 0, 0.25 ),
+			'infant'  => array( 0.25, 1 ),
+			'toddler' => array( 1, 5 ),
+			'kids'    => array( 5, 13 ),
+			'adult'   => array( 13, null ),
+		);
+
+		$audience = array();
+		if ( isset( $genders[ $data['gender'] ?? '' ] ) ) {
+			$audience['suggestedGender'] = $genders[ $data['gender'] ];
+		}
+		if ( isset( $ages[ $data['age_group'] ?? '' ] ) ) {
+			list( $min, $max )        = $ages[ $data['age_group'] ];
+			$audience['suggestedAge'] = array_filter(
+				array(
+					'@type'    => 'QuantitativeValue',
+					'minValue' => $min,
+					'maxValue' => $max,
+					'unitCode' => 'ANN',
+				),
+				function ( $value ) {
+					return null !== $value;
+				}
+			);
+		}
+		if ( $audience ) {
+			$schema['audience'] = array_merge( array( '@type' => 'PeopleAudience' ), $audience );
+		}
+
+		return $schema;
 	}
 
 	/**

@@ -45,7 +45,7 @@ class ListRefunds extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or filter refunds. Filter by charge to see refunds for a specific payment, or by customer to see all refunds for a customer. Only known parameters are accepted: charge, customer, return_request, page, per_page.';
+		return 'Use this to browse or filter refunds. Filter by charge_ids to see refunds for specific payments, or by customer_ids to see all refunds for customers. Only known parameters are accepted: charge_ids, customer_ids, return_request_ids, page, per_page.';
 	}
 
 	/**
@@ -119,7 +119,7 @@ class ListRefunds extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();

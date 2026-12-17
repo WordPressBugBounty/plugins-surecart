@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-list-filter-price-slider",
+  "title": "Price Slider",
+  "description": "A two-handle slider for the price range. Applies a moment after shoppers let go.",
+  "version": "1.0.0",
+  "category": "surecart-product-list",
+  "keywords": [
+    "price",
+    "range",
+    "slider"
+  ],
+  "parent": [
+    "surecart/product-list-filter-price"
+  ],
+  "attributes": {
+    "accentColor": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "query",
+    "surecart/product-list/limit",
+    "surecart/product-list/type",
+    "surecart/product-list/ids",
+    "surecart/product-list/collection_id"
+  ],
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "color": {
+      "text": false,
+      "background": false,
+      "link": false,
+      "__experimentalDefaultControls": {
+        "background": false,
+        "text": false
+      }
+    },
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "textdomain": "surecart",
+  "editorScript": "file:./index.js"
+}

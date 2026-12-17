@@ -43,17 +43,19 @@ class SavedItemsList {
 	 * The first few rows, for the dashboard overview.
 	 *
 	 * @param string $customer_id Customer id.
+	 * @param int    $count       How many items to show.
 	 *
 	 * @return array|\WP_Error `rows`, and `more` when there are others to see.
 	 */
-	public function preview( $customer_id ) {
-		$items = $this->fetch( [ 'customer_ids' => [ $customer_id ] ], self::PREVIEW_COUNT, 1 );
+	public function preview( $customer_id, int $count = self::PREVIEW_COUNT ) {
+		$count = min( 20, max( 1, $count ) );
+		$items = $this->fetch( [ 'customer_ids' => [ $customer_id ] ], $count, 1 );
 		if ( is_wp_error( $items ) ) {
 			return $items;
 		}
 		return [
 			'rows' => ( new SavedItemRows() )->forItems( $items->data ?? [] ),
-			'more' => ( $items->pagination->count ?? 0 ) > self::PREVIEW_COUNT,
+			'more' => ( $items->pagination->count ?? 0 ) > $count,
 		];
 	}
 

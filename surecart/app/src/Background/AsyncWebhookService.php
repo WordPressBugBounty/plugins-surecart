@@ -59,7 +59,7 @@ class AsyncWebhookService extends AsyncRequest {
 	 * Handle a dispatched request.
 	 *
 	 * @param integer $id The webhook process id.
-	 * @return void
+	 * @return IncomingWebhook
 	 * @throws \Exception If no id is specified.
 	 */
 	public function handle( $id = 0 ) {
@@ -100,7 +100,7 @@ class AsyncWebhookService extends AsyncRequest {
 		// We don't have a model. That's okay since we only subscribe to specific items.
 		if ( empty( $class ) ) {
 			$webhook->update( [ 'processed_at' => current_time( 'mysql' ) ] );
-			return;
+			return $webhook;
 		}
 
 		// do the action.

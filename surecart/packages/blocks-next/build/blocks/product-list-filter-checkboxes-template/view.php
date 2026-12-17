@@ -3,12 +3,11 @@
 	<?php
 	echo get_block_wrapper_attributes(
 		[
-			'role'             => 'list',
-			'aria-describedby' => 'filter-checkboxes-label-' . $block->context['taxonomySlug'] . '-' . $sc_query_id,
+			'role'            => 'group',
+			'aria-labelledby' => 'filter-checkboxes-label-' . $filter_key . '-' . $sc_query_id,
 		]
 	);
 	?>
-	<?php echo wp_kses_data( wp_interactivity_data_wp_context( [ 'collections' => $options ] ) ); ?>
 >
 <?php
 foreach ( $options as $checkbox ) :
@@ -19,8 +18,9 @@ foreach ( $options as $checkbox ) :
 		// This ensures that for the inner instances of the Post Template block, we do not render any block supports.
 		$block_instance['blockName'] = 'core/null';
 
-		$filter_block_context = static function ( $context ) use ( $checkbox ) {
-			$context['surecart/checkbox'] = $checkbox;
+		$filter_block_context = static function ( $context ) use ( $checkbox, $show_count ) {
+			$context['surecart/checkbox']         = $checkbox;
+			$context['surecart/filter/showCount'] = $show_count;
 			return $context;
 		};
 

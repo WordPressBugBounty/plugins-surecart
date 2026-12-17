@@ -456,7 +456,10 @@ class AdminMenuPageService {
 			'shop'      => $this->getPage( 'shop', __( 'Shop', 'surecart' ) ),
 			'checkout'  => $this->getPage( 'checkout', __( 'Checkout', 'surecart' ) ),
 			'cart'      => $this->addTemplateSubMenuPage( 'cart', __( 'Cart', 'surecart' ), 'surecart/surecart//cart' ),
-			'dashboard' => $this->getPage( 'dashboard', __( 'Customer Area', 'surecart' ) ),
+			// With blocks on, the page content isn't used, so edit the template instead.
+			'dashboard' => \SureCart::customerDashboard()->usesBlocks()
+				? $this->addTemplateSubMenuPage( 'dashboard', __( 'Customer Area', 'surecart' ), \SureCart\Support\Blocks\TemplateUtilityService::PLUGIN_SLUG . '//' . \SureCart\CustomerDashboard\Router::slug() )
+				: $this->getPage( 'dashboard', __( 'Customer Area', 'surecart' ) ),
 			'forms'     => $this->addFormsSubMenuPage(),
 			'settings'  => \add_submenu_page( $this->slug, __( 'Settings', 'surecart' ), __( 'Settings', 'surecart' ), 'manage_sc_shop_settings', 'sc-settings', '__return_false' ),
 			'learn'     => get_option( 'surecart_learn_admin_menu', true ) ? \add_submenu_page( $this->slug, __( 'Learn', 'surecart' ), __( 'Learn', 'surecart' ) . $this->getLearnBadge(), 'manage_options', 'sc-learn', '__return_false' ) : null,

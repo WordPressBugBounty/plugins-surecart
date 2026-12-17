@@ -646,7 +646,11 @@ class Product extends Model implements PageModel {
 	 * @return string
 	 */
 	public function getMetaDescriptionAttribute(): string {
-		return $this->metadata->meta_description ?? $this->description ?? '';
+		$description = (string) ( $this->metadata->meta_description ?? $this->description ?? '' );
+
+		// The fallback is the product description, which may be HTML; a meta description is plain text.
+		// A space before each tag keeps "trail.</p><li>Rain" from collapsing into "trail.Rain".
+		return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '<', ' <', $description ) ) ) );
 	}
 
 	/**
@@ -1305,6 +1309,29 @@ class Product extends Model implements PageModel {
 		$this->setAttributeCache( 'gallery', $gallery );
 
 		return $gallery;
+	}
+
+	/**
+	 * Each variant option value's swatch: the first gallery image tagged with it, keyed lowercased.
+	 *
+	 * @return GalleryItem[]
+	 */
+	public function getVariantOptionSwatchesAttribute() {
+		$swatches = array();
+
+		foreach ( $this->gallery ?? array() as $media ) {
+			if ( $media->isVideo() ) {
+				continue;
+			}
+
+			$value = strtolower( trim( (string) $media->getMetadata( 'variant_option' ) ) );
+
+			if ( '' !== $value && ! isset( $swatches[ $value ] ) ) {
+				$swatches[ $value ] = $media;
+			}
+		}
+
+		return $swatches;
 	}
 
 	/**

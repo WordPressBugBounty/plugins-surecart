@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-dashboard-content",
+  "title": "Customer Dashboard Content",
+  "description": "Shows the dashboard screen the customer opened: overview, orders, a plan and so on. Each screen is its own template part.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "account"
+  ],
+  "textdomain": "surecart",
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "multiple": false,
+    "reusable": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "layout": true,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner",
+    "surecart-tag",
+    "surecart-alert",
+    "wp-block-button",
+    "surecart-wp-button"
+  ],
+  "viewScript": [
+    "wp-url",
+    "wp-api-fetch"
+  ],
+  "viewScriptModule": "@surecart/customer-dashboard"
+}

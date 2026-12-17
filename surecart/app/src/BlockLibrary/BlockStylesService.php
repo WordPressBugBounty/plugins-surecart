@@ -260,4 +260,21 @@ class BlockStylesService {
 
 		return "var(--wp--preset--spacing--$matches[1])";
 	}
+
+	/**
+	 * A value usable as a CSS colour, or '' — rejects flag words like `true` that would blank a border.
+	 *
+	 * @param string $value The authored value.
+	 * @return string
+	 */
+	public function color( $value ) {
+		$value = trim( (string) $value );
+
+		if ( '' === $value || in_array( strtolower( $value ), array( 'true', 'false', 'yes', 'no', 'on', 'off', '1', '0' ), true ) ) {
+			return '';
+		}
+
+		// Hex, a colour function, a custom property, or a bare keyword like `red` or `currentColor`.
+		return preg_match( '/^(#[0-9a-f]{3,8}|[a-z-]+\([^;{}]*\)|[a-z]+)$/i', $value ) ? $value : '';
+	}
 }

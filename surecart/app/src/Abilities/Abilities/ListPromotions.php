@@ -27,7 +27,7 @@ class ListPromotions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Retrieve a paginated list of SureCart promotions. Supports filtering by associated coupon and customer. Returns promotion codes, IDs, and linked coupon details.', 'surecart' );
+		return __( 'Retrieve a paginated list of SureCart promotions. Supports filtering by associated coupon, customer and ids. Returns promotion codes, IDs, and linked coupon details.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class ListPromotions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or filter promotion codes. Filter by coupon_ids to see promotions for a specific coupon, or by customer to see customer-specific promotions. Only known parameters are accepted: coupon_ids, customer, page, per_page.';
+		return 'Use this to browse or filter promotion codes. Filter by coupon_ids to see promotions for a specific coupon, or by customer_ids to see customer-specific promotions. archived=true returns only archived promotions instead of active ones. Only known parameters are accepted: archived, coupon_ids, customer_ids, ids, page, per_page.';
 	}
 
 	/**
@@ -64,7 +64,7 @@ class ListPromotions extends AbstractAbility {
 			'properties' => array(
 				'archived'     => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether to include archived promotions.', 'surecart' ),
+					'description' => __( 'true returns only archived promotions instead of active ones.', 'surecart' ),
 					'default'     => false,
 				),
 				'coupon_ids'   => array(
@@ -124,7 +124,7 @@ class ListPromotions extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array(

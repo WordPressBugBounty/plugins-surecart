@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-list-filter-price",
+  "title": "Price Filter",
+  "description": "Let shoppers narrow the product list to a price range.",
+  "version": "1.0.0",
+  "category": "surecart-product-list",
+  "keywords": [
+    "price",
+    "range",
+    "slider",
+    "filter"
+  ],
+  "example": {},
+  "ancestor": [
+    "surecart/product-list"
+  ],
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "query",
+    "surecart/product-list/limit",
+    "surecart/product-list/type",
+    "surecart/product-list/ids",
+    "surecart/product-list/collection_id"
+  ],
+  "variations": [
+    {
+      "name": "inputs",
+      "title": "Price Filter (Inputs)",
+      "description": "From and To price fields with an Apply button.",
+      "isDefault": true,
+      "innerBlocks": [
+        [
+          "surecart/product-list-filter-price-fields"
+        ],
+        [
+          "surecart/product-list-filter-price-apply"
+        ]
+      ],
+      "scope": [
+        "inserter"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Price Filter (Slider)",
+      "description": "A price slider with From and To fields. The list updates as shoppers slide or type.",
+      "innerBlocks": [
+        [
+          "surecart/product-list-filter-price-slider"
+        ],
+        [
+          "surecart/product-list-filter-price-fields"
+        ]
+      ],
+      "scope": [
+        "inserter"
+      ]
+    }
+  ],
+  "supports": {
+    "interactivity": true,
+    "spacing": {
+      "padding": true,
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "enableContrastChecker": true
+    }
+  },
+  "textdomain": "surecart",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-form-control",
+    "surecart-input-group",
+    "file:./style-index.css"
+  ]
+}

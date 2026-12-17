@@ -1,0 +1,119 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-list",
+  "title": "Customer List",
+  "description": "A list of the customer's orders, plans, invoices, downloads or licenses, with a heading, empty message and pagination.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "orders",
+    "subscriptions",
+    "invoices",
+    "licenses",
+    "downloads"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "resource": {
+      "type": "string",
+      "default": "order",
+      "description": "What the list shows. Its sc-customer-field and sc-customer-action children take the values listed for this resource."
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "emptyMessage": {
+      "type": "string"
+    },
+    "perPage": {
+      "type": "number",
+      "default": 10
+    },
+    "paginate": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show previous and next links when there are more items than per-page. Keep one paginated list per screen: they share the page number."
+    },
+    "viewAll": {
+      "type": "boolean",
+      "default": false,
+      "description": "Link the heading to the full list screen. For short lists on the overview."
+    },
+    "hideWhenEmpty": {
+      "type": "boolean",
+      "default": false,
+      "description": "Render nothing, heading included, when there are no items, instead of the empty message."
+    },
+    "forRecord": {
+      "type": "boolean",
+      "default": false,
+      "description": "Only the items of the record the screen shows, e.g. the files of the download on the download screen. Empty on a screen without a record."
+    }
+  },
+  "providesContext": {
+    "surecart/customer/resource": "resource",
+    "surecart/customer/perPage": "perPage",
+    "surecart/customer/paginate": "paginate",
+    "surecart/customer/forRecord": "forRecord"
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "reusable": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "layout": {
+      "default": {
+        "type": "flex",
+        "orientation": "vertical",
+        "justifyContent": "stretch"
+      },
+      "allowSwitching": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "shadow": true
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner",
+    "surecart-alert"
+  ],
+  "viewScript": [
+    "wp-url",
+    "wp-api-fetch"
+  ],
+  "viewScriptModule": "@surecart/customer-dashboard"
+}

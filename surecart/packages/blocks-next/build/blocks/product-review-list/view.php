@@ -2,7 +2,7 @@
 	id="reviews"
 	<?php echo get_block_wrapper_attributes(); ?>
 	data-wp-interactive='{ "namespace": "surecart/product-review" }'
-	data-wp-router-region="<?php echo esc_attr( 'product-reviews-' . $product->id ); ?>"
+	data-wp-router-region="<?php echo esc_attr( $review_region ); ?>"
 	role="region"
 	aria-label="<?php esc_attr_e( 'Customer Reviews', 'surecart' ); ?>"
 >

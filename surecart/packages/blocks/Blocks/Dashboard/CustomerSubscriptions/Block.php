@@ -56,7 +56,7 @@ class Block extends DashboardPage {
 			'sc-subscription',
 			'#customer-subscription',
 			[
-				'heading'      => $attributes['title'] ?? __( 'Update Plan', 'surecart' ),
+				'heading'      => __( 'Update Plan', 'surecart' ),
 				'subscription' => $subscription,
 			]
 		);
@@ -64,7 +64,7 @@ class Block extends DashboardPage {
 			'sc-subscription-switch',
 			'#customer-subscription-switch',
 			[
-				'heading'       => $attributes['title'] ?? __( 'Update Plan', 'surecart' ),
+				'heading'       => __( 'Update Plan', 'surecart' ),
 				'product-group' => $subscription->price->product->product_group ?? null,
 				'subscription'  => $subscription,
 			]

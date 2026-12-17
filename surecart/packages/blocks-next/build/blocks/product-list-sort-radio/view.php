@@ -1,10 +1,9 @@
 <a
 	<?php echo get_block_wrapper_attributes(
 		[
-			'aria-label'      => esc_html( $radio->label ),
-			'aria-checked'    => $radio->checked ? 'true' : 'false',
-			'aria-labelledby' => $radio->label,
-			'class'           => 'sc-form-check',
+			'aria-label'   => esc_html( $radio->label ),
+			'aria-checked' => $radio->checked ? 'true' : 'false',
+			'class'        => 'sc-form-check',
 		]
 	); ?>
 	href="<?php echo esc_url( $radio->href ); ?>"
@@ -13,7 +12,7 @@
 	data-wp-on--mouseenter="surecart/product-list::actions.prefetch"
 	role="radio"
 >
-	<input tabindex="-1" class="sc-check-input" type="radio" id="<?php echo (int) $radio->value; ?>" <?php checked( $radio->checked ); ?> />
-	<label for="<?php echo (int) $radio->value; ?>"><?php echo esc_html( $radio->label ); ?></label>
+	<input tabindex="-1" class="sc-check-input" type="radio" <?php checked( $radio->checked ); ?> />
+	<label><?php echo esc_html( $radio->label ); ?></label>
 </a>
 

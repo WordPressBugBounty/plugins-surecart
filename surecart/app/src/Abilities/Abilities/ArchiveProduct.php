@@ -27,7 +27,7 @@ class ArchiveProduct extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_description(): string {
-		return __( 'Archive (soft-delete) a SureCart product by its ID. Archived products are hidden from the storefront but can be restored later. This does not delete the product permanently.', 'surecart' );
+		return __( 'Archive (soft-delete) a SureCart product by its ID. Archived products are hidden from the storefront but can be restored later with update-product (archived false). This does not delete the product permanently.', 'surecart' );
 	}
 
 	/**
@@ -45,7 +45,7 @@ class ArchiveProduct extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'This is a soft-delete — the product can be restored by updating its archived status. Archiving hides the product from the storefront but preserves all data, prices, and purchase history.';
+		return 'This is a soft-delete — restore it with update-product and archived false. Archiving hides the product from the storefront but preserves all data, prices, and purchase history.';
 	}
 
 	/**

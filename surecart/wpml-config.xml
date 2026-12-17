@@ -1,0 +1,465 @@
+<wpml-config>
+	<!--
+		SureCart WPML integration manifest.
+
+		Strategy:
+		- sc_product and sc_upsell are translatable (they are local shadow/content CPTs).
+		- sc_cart is internal/authoring; not translated.
+		- sc_form is translatable: merchants frequently customize block labels (Address, Payment,
+		  secure_notice, etc.) directly in the form editor.
+		- wp_template_part and wp_template are translatable so SureCart's shipped block
+		  templates (templates/parts/*.html — product-info, product-quick-view, cart, etc.)
+		- Collection taxonomy is translatable (user-facing labels). sc_account is internal (store scoping).
+		- Numeric / identifier meta are marked `copy` so translated posts stay in sync with the
+		  authoritative API data synced from api.surecart.com by PostSyncService.
+		- Translatable user-facing content flows through post_title / post_excerpt /
+		  post_content (block markup), which WPML handles natively.
+		- Gutenberg block attribute translations are declared per-block below; anything
+		  rendered dynamically from the API (product title, price, etc.) is translated at
+		  runtime by the WPML integration service (see app/src/Integrations/WPML).
+	-->
+
+	<custom-types>
+		<custom-type translate="1">sc_product</custom-type>
+		<custom-type translate="1">sc_upsell</custom-type>
+		<custom-type translate="1">wp_template_part</custom-type>
+		<custom-type translate="1">wp_template</custom-type>
+		<custom-type translate="1">sc_cart</custom-type>
+		<custom-type translate="1">sc_form</custom-type>
+	</custom-types>
+
+	<taxonomies>
+		<taxonomy translate="1">sc_collection</taxonomy>
+		<taxonomy translate="0">sc_account</taxonomy>
+	</taxonomies>
+
+	<custom-fields>
+		<!-- Authoritative API data — keep identical across translations. -->
+		<custom-field action="copy">sc_id</custom-field>
+		<!-- Holds objects WPML can't copy (fatal on PHP 8). Translations read it from the original
+		post (OriginalProductMeta). Must be an explicit `ignore`: WPML keeps a stored `copy`. -->
+		<custom-field action="ignore">product</custom-field>
+		<custom-field action="copy">min_price_amount</custom-field>
+		<custom-field action="copy">max_price_amount</custom-field>
+		<custom-field action="copy">available_stock</custom-field>
+		<custom-field action="copy">stock_enabled</custom-field>
+		<custom-field action="copy">allow_out_of_stock_purchases</custom-field>
+		<custom-field action="copy">featured</custom-field>
+		<custom-field action="copy">recurring</custom-field>
+		<custom-field action="copy">shipping_enabled</custom-field>
+		<custom-field action="copy">purchase_limit</custom-field>
+		<custom-field action="copy">sku</custom-field>
+		<custom-field action="copy">weight</custom-field>
+		<custom-field action="copy">weight_unit</custom-field>
+		<custom-field action="copy">display_amount</custom-field>
+		<custom-field action="copy">scratch_display_amount</custom-field>
+		<custom-field action="copy">range_display_amount</custom-field>
+		<custom-field action="copy">is_on_sale</custom-field>
+		<custom-field action="copy">total_reviews</custom-field>
+		<custom-field action="copy">average_stars</custom-field>
+		<custom-field action="copy">reviews_enabled</custom-field>
+		<custom-field action="copy">_wp_page_template</custom-field>
+		<custom-field action="copy">_wp_page_template_part</custom-field>
+		<!-- `copy` won't pick per-language attachments under WPML Media Translation; override via
+		surecart/wpml/translate_product. -->
+		<custom-field action="copy">gallery</custom-field>
+		<custom-field action="copy">gallery_ids</custom-field>
+
+		<!-- SEO / user-facing strings authored per-language. -->
+		<custom-field action="translate">meta_description</custom-field>
+		<custom-field action="translate">page_title</custom-field>
+
+		<!-- Featured image: `translate` so WPML Media Translation can swap to the per-language
+		attachment. -->
+		<custom-field action="translate">_thumbnail_id</custom-field>
+	</custom-fields>
+
+	<custom-term-fields>
+		<!-- Collection meta that holds display strings. -->
+		<custom-term-field action="translate">description</custom-term-field>
+	</custom-term-fields>
+
+	<admin-texts>
+		<!-- Store-level strings shown on the storefront that store owners type in. -->
+		<key name="surecart_checkout_terms_url" />
+		<key name="surecart_checkout_privacy_url" />
+		<key name="surecart_upsell_accept_button_text" />
+		<key name="surecart_upsell_decline_button_text" />
+		<key name="surecart_cart_empty_message" />
+		<key name="surecart_cart_continue_shopping_text" />
+	</admin-texts>
+
+	<gutenberg-blocks>
+		<!--
+			Legacy block prefixes (packages/blocks/Blocks/). Inner block attributes like
+			`heading`, `text`, `buttonText` are picked up for translation. XPath rules catch
+			plain heading tags rendered inside the block markup.
+		-->
+		<gutenberg-block type="surecart/heading" translate="1">
+			<key name="title" />
+			<key name="description" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/button" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/buy-button" translate="1">
+			<key name="label" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/add-to-cart-button" translate="1">
+			<key name="button_text" />
+			<key name="ad_hoc_label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-message" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-submit" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-coupon" translate="1">
+			<key name="text" />
+			<key name="button_text" />
+			<key name="placeholder" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/coupon" translate="1">
+			<key name="text" />
+			<key name="button_text" />
+			<key name="placeholder" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/card" translate="1">
+			<key name="title" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/checkbox" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/address" translate="1">
+			<key name="label" />
+			<key name="billing_label" />
+			<key name="billing_toggle_label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/submit" translate="1">
+			<key name="text" />
+			<key name="secure_notice_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/totals" translate="1">
+			<key name="order_summary_text" />
+			<key name="invoice_summary_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/express-payment" translate="1">
+			<key name="divider_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/divider" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/collapsible-row" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/shipping-choices" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/price-choice" translate="1">
+			<key name="label" />
+			<key name="description" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/price-selector" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/variant-price-selector" translate="1">
+			<key name="label" />
+			<key name="selectorTitle" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/customer-dashboard-button" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/logout-button" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+
+		<!-- Legacy form-input blocks. Saved attribute literals (label, placeholder, help,
+		secure_notice, etc.)-->
+		<gutenberg-block type="surecart/email" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/name" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/first-name" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/last-name" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/phone" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/input" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/textarea" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/password" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+			<key name="confirmation_label" />
+			<key name="confirmation_placeholder" />
+			<key name="confirmation_help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/radio" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/radio-group" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/switch" translate="1">
+			<key name="label" />
+			<key name="description" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/payment" translate="1">
+			<key name="label" />
+			<key name="secure_notice" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/tax-id-input" translate="1">
+			<key name="other_label" />
+			<key name="ca_gst_label" />
+			<key name="au_abn_label" />
+			<key name="gb_vat_label" />
+			<key name="eu_vat_label" />
+			<key name="help_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/total" translate="1">
+			<key name="text" />
+			<key name="subscription_text" />
+			<key name="first_payment_total_text" />
+			<key name="free_trial_text" />
+			<key name="due_amount_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/subtotal" translate="1">
+			<key name="text" />
+			<key name="total_payments_text" />
+			<key name="first_payment_subtotal_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/tax-line-item" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/line-item-shipping" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/trial-line-item" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/bump-line-item" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-bump-line-item" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-subtotal" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/order-bumps" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/donation" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/donation-amount" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-donation-amount" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-donation-amounts" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-donation-custom-amount" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-donation-price" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-donation-prices" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/session-detail" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/name-your-price" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/invoice-due-date" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/invoice-memo" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/invoice-number" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/invoice-receipt-download" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-header" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+
+		<!-- Next-gen blocks (packages/blocks-next/src/blocks/). -->
+		<gutenberg-block type="surecart/slide-out-cart" translate="1">
+			<key name="title" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-bump-line-item" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-close-button" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-coupon" translate="1">
+			<key name="text" />
+			<key name="button_text" />
+			<key name="placeholder" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-header" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-items-submit" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/cart-line-item-remove" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-message" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-submit" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/slide-out-cart-subtotal" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-buy-button" translate="1">
+			<key name="text" />
+			<key name="out_of_stock_text" />
+			<key name="unavailable_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-line-item-note" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+			<key name="help_text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-filter" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-filter-checkboxes-label" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-filter-tags-clear-all" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-filter-tags-label" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-filter-tags-template" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-sidebar" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-sidebar-toggle" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-sort" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-list-sort-radio-group-label" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-pagination-next" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-pagination-previous" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-price-chooser" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-quantity" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-quick-view-button" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-add-button" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-form-content" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-form-rating" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-form-submit-button" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-form-title" translate="1">
+			<key name="label" />
+			<key name="placeholder" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-filter-checkboxes-label" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-filter-tags-clear-all" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-filter-tags-label" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-filter-tags-template" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-sidebar" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-list-sidebar-toggle" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-pagination-next" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-pagination-previous" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-review-verified-badge" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-sale-badge" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-selected-price-ad-hoc-amount" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="surecart/product-variant-pill" translate="1">
+			<key name="highlight_text" />
+		</gutenberg-block>
+	</gutenberg-blocks>
+</wpml-config>

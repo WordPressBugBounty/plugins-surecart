@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-dashboard-logo",
+  "title": "Customer Dashboard Logo",
+  "description": "Your store logo from SureCart settings, linked to your home page. Shows the site name when no logo is set.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "logo",
+    "brand"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "width": {
+      "type": "string",
+      "default": "180px"
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "text": true
+    },
+    "typography": {
+      "fontSize": true,
+      "__experimentalFontWeight": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner"
+  ]
+}

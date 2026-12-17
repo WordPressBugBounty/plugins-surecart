@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-subscription-switch",
+  "title": "Customer Plan Switcher",
+  "description": "Lets the customer pick another price or product of their plan's product group to switch to.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "subscription",
+    "upgrade",
+    "downgrade",
+    "plan"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "filterAbove": {
+      "type": "number",
+      "default": 4,
+      "description": "Show product filters once there are more prices than this."
+    }
+  },
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "reusable": false,
+    "multiple": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner",
+    "surecart-customer-dashboard-plan-change",
+    "surecart-choice",
+    "surecart-radio-checkbox",
+    "surecart-tag",
+    "surecart-alert",
+    "wp-block-button",
+    "surecart-wp-button"
+  ],
+  "viewScript": [
+    "wp-url",
+    "wp-api-fetch"
+  ],
+  "viewScriptModule": "@surecart/customer-dashboard"
+}

@@ -921,10 +921,15 @@ class ProductPostTypeService {
 	}
 
 	/**
-	 * Handle the variation option value query.
+	 * Narrow an sc_product query by variant option values.
 	 *
-	 * @param string   $where The WHERE clause of the query.
-	 * @param WP_Query $query The WP_Query instance (passed by reference).
+	 * Accepts a `variant_options` query var shaped like a tax_query:
+	 * `[ 'relation' => 'AND', [ 'name' => 'Color', 'values' => [ 'Red' ], 'operator' => 'IN' ] ]`.
+	 * Shopper input reaches this through the product list URL, so every
+	 * value is prepared and the operator and relation are whitelisted.
+	 *
+	 * @param string    $where The WHERE clause of the query.
+	 * @param \WP_Query $query The WP_Query instance.
 	 *
 	 * @return string
 	 */
@@ -938,30 +943,65 @@ class ProductPostTypeService {
 
 		// not our query.
 		$variant_query = $query->get( 'variant_options' );
-		if ( empty( $variant_query ) ) {
+		if ( empty( $variant_query ) || ! is_array( $variant_query ) ) {
 			return $where;
 		}
 
-		// the relation.
-		$relation = $variant_query['relation'] ?? 'AND';
+		$relation = 'OR' === strtoupper( (string) ( $variant_query['relation'] ?? 'AND' ) ) ? 'OR' : 'AND';
+		$table    = $wpdb->prefix . 'surecart_variant_option_values';
+		$clauses  = [];
 
-		// add each query.
-		foreach ( $variant_query as $query ) {
-			// not a valid query.
-			if ( ! is_array( $query ) ) {
+		foreach ( $variant_query as $clause ) {
+			if ( ! is_array( $clause ) ) {
 				continue;
 			}
-			// get our table.
-			$option_value_table = $wpdb->prefix . 'surecart_variant_option_values';
-			// get values.
-			$values = "'" . implode( "','", $query['values'] ) . "'";
-			// get operator.
-			$operator = $query['operator'] ?? 'IN';
-			// add the where clause.
-			$where .= " $relation {$wpdb->posts}.ID IN (SELECT post_id FROM {$option_value_table} WHERE value $operator ($values) AND name = '{$query['name']}')";
+
+			$names = $this->scalarStrings( $clause['name'] ?? [] );
+			if ( empty( $names ) ) {
+				continue;
+			}
+
+			$operator = 'NOT IN' === strtoupper( (string) ( $clause['operator'] ?? 'IN' ) ) ? 'NOT IN' : 'IN';
+			$values   = $this->scalarStrings( $clause['values'] ?? [] );
+
+			// Same as WP_Tax_Query: IN nothing matches nothing, NOT IN nothing excludes nothing.
+			if ( empty( $values ) ) {
+				if ( 'IN' === $operator ) {
+					$clauses[] = '0 = 1';
+				}
+				continue;
+			}
+
+			$name_placeholders  = implode( ', ', array_fill( 0, count( $names ), '%s' ) );
+			$value_placeholders = implode( ', ', array_fill( 0, count( $values ), '%s' ) );
+
+			// Scoped by account like the names and counts, so all three agree after a store reconnect.
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table, operator and placeholders are built above, names and values are prepared.
+			$clauses[] = $wpdb->prepare( "{$wpdb->posts}.ID IN (SELECT post_id FROM {$table} WHERE account_id = %s AND name IN ({$name_placeholders}) AND value {$operator} ({$value_placeholders}))", array_merge( [ (string) ( \SureCart::account()->id ?? '' ) ], $names, $values ) );
 		}
 
-		return $where;
+		if ( empty( $clauses ) ) {
+			return $where;
+		}
+
+		// Grouped so an OR relation can never widen the rest of the WHERE (status, account scope).
+		return $where . ' AND (' . implode( " {$relation} ", $clauses ) . ')';
+	}
+
+	/**
+	 * Reduce a scalar or list to its non-empty string values.
+	 *
+	 * @param mixed $value A string or a list of strings.
+	 *
+	 * @return string[]
+	 */
+	protected function scalarStrings( $value ) {
+		return array_values(
+			array_filter(
+				array_map( 'strval', array_filter( (array) $value, 'is_scalar' ) ),
+				'strlen'
+			)
+		);
 	}
 
 	/**

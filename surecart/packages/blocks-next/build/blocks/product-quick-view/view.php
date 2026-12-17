@@ -66,7 +66,7 @@ use SureCart\Models\Blocks\ProductPageBlock;
 					// Wrap the render inner blocks in a `li` element with the appropriate post classes.
 					$post_classes = implode( ' ', get_post_class( 'wp-block-post' ) );
 
-					$controller = new ProductPageBlock();
+					$controller = new ProductPageBlock( $block->parsed_block['innerBlocks'] ?? array() );
 					$state      = $controller->state();
 					$context    = $controller->context();
 

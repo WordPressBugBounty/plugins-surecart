@@ -388,6 +388,19 @@ add_action(
 			$static_assets['version']
 		);
 
+		$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/price-range/index.asset.php' );
+		wp_register_script_module(
+			'@surecart/price-range',
+			trailingslashit( plugin_dir_url( __FILE__ ) ) . 'build/scripts/price-range/index.js',
+			array(
+				array(
+					'id'     => '@wordpress/interactivity',
+					'import' => 'dynamic',
+				),
+			),
+			$static_assets['version']
+		);
+
 		// instead, use a static loader that injects the script at runtime.
 		$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/google/index.asset.php' );
 		wp_register_script_module(
@@ -829,6 +842,20 @@ add_action(
 			$static_assets['version']
 		);
 
+		// AI Content Builder document store: the fixed directive vocabulary a document reaches.
+		$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/ai-content-builder/index.asset.php' );
+		wp_register_script_module(
+			'@surecart/ai-content-builder',
+			trailingslashit( plugin_dir_url( __FILE__ ) ) . 'build/scripts/ai-content-builder/index.js',
+			array(
+				array(
+					'id'     => '@wordpress/interactivity',
+					'import' => 'dynamic',
+				),
+			),
+			$static_assets['version']
+		);
+
 		// Saved items (wishlist / save for later).
 		$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/saved-items/index.asset.php' );
 		wp_register_script_module(
@@ -854,6 +881,44 @@ add_action(
 			),
 			$static_assets['version']
 		);
+
+		// Block customer dashboard. Feature modules import `refresh` from the base module.
+		$dashboard_modules = [
+			'@surecart/customer-dashboard'                => 'customer-dashboard',
+			'@surecart/customer-dashboard-subscription'   => 'customer-dashboard/subscription',
+			'@surecart/customer-dashboard-plan-change'    => 'customer-dashboard/plan-change',
+			'@surecart/customer-dashboard-payment-method' => 'customer-dashboard/payment-method',
+			'@surecart/customer-dashboard-login'          => 'customer-dashboard/login',
+		];
+		foreach ( $dashboard_modules as $module_id => $module_path ) {
+			$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/' . $module_path . '/index.asset.php' );
+			$dependencies  = [
+				[
+					'id'     => '@wordpress/interactivity',
+					'import' => 'dynamic',
+				],
+				[
+					'id'     => '@wordpress/interactivity-router',
+					'import' => 'dynamic',
+				],
+				[
+					'id'     => '@surecart/api-fetch',
+					'import' => 'dynamic',
+				],
+			];
+			if ( '@surecart/customer-dashboard' !== $module_id ) {
+				$dependencies[] = [
+					'id'     => '@surecart/customer-dashboard',
+					'import' => 'dynamic',
+				];
+			}
+			wp_register_script_module(
+				$module_id,
+				trailingslashit( plugin_dir_url( __FILE__ ) ) . 'build/scripts/' . $module_path . '/index.js',
+				$dependencies,
+				$static_assets['version']
+			);
+		}
 
 		// Order Bumps.
 		$static_assets = sc_get_asset_file( trailingslashit( plugin_dir_path( __FILE__ ) ) . 'build/scripts/order-bumps/index.asset.php' );

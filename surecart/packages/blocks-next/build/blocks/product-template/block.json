@@ -14,7 +14,8 @@
     "attributes": {}
   },
   "ancestor": [
-    "surecart/product-list"
+    "surecart/product-list",
+    "surecart/product-list-related"
   ],
   "usesContext": [
     "query",

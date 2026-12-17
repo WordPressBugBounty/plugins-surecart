@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-dashboard-nav-link",
+  "title": "Customer Dashboard Link",
+  "description": "One link in the customer dashboard navigation: a dashboard screen, log out, back home, a custom link or a separator.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard-navigation",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "menu",
+    "link"
+  ],
+  "textdomain": "surecart",
+  "parent": [
+    "surecart/customer-dashboard-navigation"
+  ],
+  "usesContext": [
+    "surecart/customer-nav/showIcons"
+  ],
+  "attributes": {
+    "item": {
+      "type": "string",
+      "default": "dashboard"
+    },
+    "label": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "description": "Only for item=\"custom\": where the link goes."
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "typography": {
+      "fontSize": true,
+      "__experimentalFontWeight": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner"
+  ]
+}

@@ -43,6 +43,8 @@ class BlockServiceProvider implements ServiceProviderInterface {
 		$container['blocks.review_form']     = fn () => new ProductReviewFormService();
 		$container['blocks.patterns']        = fn () => new BlockPatternsService( $app );
 		$container['blocks.mode_switcher']   = fn () => new FormModeSwitcherService( $app );
+		$container['blocks.variant_options'] = fn () => new VariantOptionFilterService();
+		$container['blocks.price_filter']    = fn () => new PriceFilterService();
 		$container['blocks.validations']     = fn () => new BlockValidationService(
 			apply_filters(
 				'surecart_block_validators',
@@ -55,6 +57,8 @@ class BlockServiceProvider implements ServiceProviderInterface {
 		$app->alias( 'block', 'block' );
 		$app->alias( 'addressBlock', 'blocks.address' );
 		$app->alias( 'paymentBlock', 'blocks.payment' );
+		$app->alias( 'variantOptionFilters', 'blocks.variant_options' );
+		$app->alias( 'priceFilter', 'blocks.price_filter' );
 
 		// Register blocks. include_once: the file declares top-level functions.
 		include_once plugin_dir_path( SURECART_PLUGIN_FILE ) . 'packages/blocks-next/index.php';
@@ -124,6 +128,12 @@ class BlockServiceProvider implements ServiceProviderInterface {
 				array(
 					'slug'  => 'surecart-customer-dashboard',
 					'title' => esc_html__( 'Customer Dashboard', 'surecart' ),
+				),
+				// The inserter lists blocks the selected block allows above the rest, each panel under
+				// its own headings; nav links get their own name so the two panels don't both say "Customer Dashboard".
+				array(
+					'slug'  => 'surecart-customer-dashboard-navigation',
+					'title' => esc_html__( 'Dashboard Navigation', 'surecart' ),
 				),
 				array(
 					'slug'  => 'surecart-cart',

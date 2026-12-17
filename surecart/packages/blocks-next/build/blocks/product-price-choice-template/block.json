@@ -18,6 +18,11 @@
   "attributes": {
     "highlight_border": {
       "type": "string"
+    },
+    "for": {
+      "type": "string",
+      "default": "",
+      "description": "Limit this row to some of the product's prices: `recurring`, `one-time`, or a price id. Omit it and the row renders for every price. Give the chooser one row per kind when a subscription needs different content from a one-off — a price no row names renders nothing."
     }
   },
   "supports": {

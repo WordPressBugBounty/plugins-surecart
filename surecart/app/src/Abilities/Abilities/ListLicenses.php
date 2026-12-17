@@ -45,7 +45,7 @@ class ListLicenses extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function get_instructions(): string {
-		return 'Use this to browse or filter licenses. To search, use the "query" parameter (not "search"). Filter by customer, product, or purchase. Set revoked=true to include revoked licenses. For full details on a single license, use get-license instead. Only known parameters are accepted: query, customer, product, purchase, revoked, page, per_page.';
+		return 'Use this to browse or filter licenses. To search, use the "query" parameter (not "search"). Filter by customer_id, product_id or purchase_id. Set revoked=true to include revoked licenses. For full details on a single license, use get-license instead. Only known parameters are accepted: query, customer_id, product_id, purchase_id, revoked, page, per_page.';
 	}
 
 	/**
@@ -124,7 +124,7 @@ class ListLicenses extends AbstractAbility {
 	 * {@inheritDoc}
 	 */
 	public function execute( array $input ) {
-		$page     = absint( $input['page'] ?? 1 );
+		$page     = max( 1, absint( $input['page'] ?? 1 ) );
 		$per_page = max( 1, min( absint( $input['per_page'] ?? 10 ), 100 ) );
 
 		$args = array();

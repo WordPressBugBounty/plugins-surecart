@@ -390,7 +390,7 @@ class TemplateUtilityService {
 			'sticky-purchase'         => __( 'Sticky Purchase', 'surecart' ),
 			'saved-items-dialog'      => __( 'Save to List Dialog', 'surecart' ),
 			'saved-items'             => __( 'Saved Items', 'surecart' ),
-		);
+		) + \SureCart\CustomerDashboard\Router::titles();
 
 		if ( isset( $translations[ $template_slug ] ) ) {
 			return $translations[ $template_slug ];

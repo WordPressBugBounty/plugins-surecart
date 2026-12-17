@@ -17,8 +17,29 @@
     "taxonomy": {
       "type": "string",
       "default": "sc_collection"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "taxonomy",
+        "variant_option"
+      ]
+    },
+    "variantOption": {
+      "type": "string"
+    },
+    "showCount": {
+      "type": "boolean",
+      "default": true
     }
   },
+  "usesContext": [
+    "query",
+    "surecart/product-list/limit",
+    "surecart/product-list/type",
+    "surecart/product-list/ids",
+    "surecart/product-list/collection_id"
+  ],
   "supports": {
     "interactivity": true,
     "spacing": {

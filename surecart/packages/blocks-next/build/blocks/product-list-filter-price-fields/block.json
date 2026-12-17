@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/product-list-filter-price-fields",
+  "title": "Price From and To",
+  "description": "From and To fields for an exact price range. Shoppers apply them with Enter, the Apply button, or a pause when there is no button.",
+  "version": "1.0.0",
+  "category": "surecart-product-list",
+  "keywords": [
+    "price",
+    "from",
+    "to",
+    "range"
+  ],
+  "parent": [
+    "surecart/product-list-filter-price"
+  ],
+  "attributes": {
+    "minLabel": {
+      "type": "string"
+    },
+    "maxLabel": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "query",
+    "surecart/product-list/limit",
+    "surecart/product-list/type",
+    "surecart/product-list/ids",
+    "surecart/product-list/collection_id"
+  ],
+  "supports": {
+    "interactivity": true,
+    "html": false,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "textdomain": "surecart",
+  "editorScript": "file:./index.js"
+}

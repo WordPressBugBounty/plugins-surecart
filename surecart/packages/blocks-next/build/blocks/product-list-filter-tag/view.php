@@ -5,7 +5,7 @@
 			'style' => 'cursor: pointer; text-decoration: none;',
 		]
 	); ?>
-	id="sc-product-list-filter-tag-<?php echo (int) $filter_tag->id; ?>"
+	id="<?php echo esc_attr( wp_unique_id( 'sc-product-list-filter-tag-' ) ); ?>"
 	href="<?php echo esc_url( $filter_tag->href ); ?>"
 	rel="nofollow"
 	data-wp-on--click="surecart/product-list::actions.navigate"

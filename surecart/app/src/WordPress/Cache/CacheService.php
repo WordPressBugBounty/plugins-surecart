@@ -356,7 +356,7 @@ abstract class CacheService {
 			return false;
 		}
 
-		return has_block( 'surecart/checkout-form', $post ) || has_block( 'surecart/form', $post );
+		return \SureCart::post()->hasBlock( 'surecart/checkout-form', $post ) || \SureCart::post()->hasBlock( 'surecart/form', $post );
 	}
 
 	/**
@@ -375,7 +375,7 @@ abstract class CacheService {
 			return false;
 		}
 
-		return has_block( 'surecart/dashboard-area', $post ) || has_block( 'surecart/customer-dashboard', $post );
+		return \SureCart::post()->hasBlock( 'surecart/dashboard-area', $post ) || \SureCart::post()->hasBlock( 'surecart/customer-dashboard', $post );
 	}
 
 	/**

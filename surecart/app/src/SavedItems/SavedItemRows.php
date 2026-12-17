@@ -119,7 +119,11 @@ class SavedItemRows {
 	 * @return \SureCart\Models\Product[] Keyed by product id.
 	 */
 	protected function catalogProducts( $ids ) {
-		$ids  = array_values( array_unique( array_filter( $ids ) ) );
+		$ids = array_values( array_unique( array_filter( $ids ) ) );
+		if ( empty( $ids ) ) {
+			return [];
+		}
+
 		$sync = \SureCart::sync()->product()->post();
 		$sync->primeByModelIds( $ids );
 

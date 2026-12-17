@@ -126,19 +126,17 @@ class GetStoreDashboard extends AbstractAbility {
 
 		$test_mode = ! empty( $input['test_mode'] );
 
+		// Sent both ways, as the admin dashboard does, rather than leaning on the API's default.
 		$args = array(
-			'start_at' => $dates['start_at'],
-			'end_at'   => $dates['end_at'],
-			'interval' => $dates['interval'],
+			'start_at'  => $dates['start_at'],
+			'end_at'    => $dates['end_at'],
+			'interval'  => $dates['interval'],
+			'live_mode' => ! $test_mode,
 		);
-
-		if ( $test_mode ) {
-			$args['live_mode'] = false;
-		}
 
 		$result = array(
 			'period' => $period,
-			'store'  => $this->model_to_array( $account ),
+			'store'  => $this->project( $account, GetStoreInfo::STORE_FIELDS ),
 		);
 
 		// Get order statistics.

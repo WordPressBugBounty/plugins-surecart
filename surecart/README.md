@@ -59,6 +59,35 @@ them to a subfolder called @surecart.
 yarn plugin:release
 ```
 
+### AI code review (BMAD, optional)
+A report-only review for large or risky PRs (checkout, payments, subscriptions, webhooks, permissions).
+It does not replace human review. BMAD's own code is git-ignored, so each developer installs it once.
+It needs Node.js 22+ and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```
+npx skills@1.9.1 experimental_install --frozen-lockfile -a claude-code -y
+```
+
+This installs the version in `skills-lock.json` and fails if a skill doesn't match its recorded hash. If it
+fails, don't use the skills. Then open a new Claude Code session (skills and agents load when a session
+starts) and run `/bmad setup` once.
+
+Run each review in its own new session, so earlier chat doesn't influence it:
+
+```
+/bmad-code-review thorough Review <PR URL or branch>. Requirements: <paste the Linear ticket>
+```
+
+Our reviewers (SureCart rules, WordPress security) are in `_bmad/custom/bmad-code-review.toml`. All reviewers
+run as `.claude/agents/bmad-reviewer.md`, which can only read and search files. Reproduce serious findings
+with a failing test before fixing them.
+
+To upgrade, run this with the new tag, then `/bmad setup`, and commit `skills-lock.json`:
+
+```
+npx skills@1.9.1 add 'bmad-code-org/BMAD-METHOD#<tag>' --skill bmad --skill bmod-core-tools --skill bmod-method --skill bmad-code-review -a claude-code --copy -y
+```
+
 ### Translations
 Before tagging a release, fill any new strings on translate.surecart.com so the release ships
 complete language packs. Setup is in [.dev/ai-translate/README.md](.dev/ai-translate/README.md).

@@ -7,7 +7,6 @@
 		]
 	);
 	?>
-	<?php echo wp_kses_data( wp_interactivity_data_wp_context( [ 'collections' => $product_terms ] ) ); ?>
 >
 <?php
 foreach ( $product_terms as $filter_tag ) :

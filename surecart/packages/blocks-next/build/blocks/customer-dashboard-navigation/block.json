@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "surecart/customer-dashboard-navigation",
+  "title": "Customer Dashboard Navigation",
+  "description": "The customer dashboard menu. Add, remove, reorder and rename its links; tabs that integrations add show after them.",
+  "version": "1.0.0",
+  "category": "surecart-customer-dashboard",
+  "keywords": [
+    "customer",
+    "dashboard",
+    "menu",
+    "tabs"
+  ],
+  "textdomain": "surecart",
+  "attributes": {
+    "showIcons": {
+      "type": "boolean",
+      "default": true
+    },
+    "showIntegrations": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "providesContext": {
+    "surecart/customer-nav/showIcons": "showIcons"
+  },
+  "allowedBlocks": [
+    "surecart/customer-dashboard-nav-link"
+  ],
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontWeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "render": "file:./view.php",
+  "editorScript": "file:./index.js",
+  "style": [
+    "surecart-theme-base",
+    "surecart-customer-dashboard",
+    "surecart-button",
+    "surecart-button-reset",
+    "surecart-spinner"
+  ]
+}

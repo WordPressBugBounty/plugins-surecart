@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "surecart/product-media",
   "title": "Product Media",
-  "description": "A container to display the product media",
+  "description": "The product's images and video, as a slider with thumbnails or as a gallery.",
   "category": "surecart-product-page",
   "keywords": [
     "image",
