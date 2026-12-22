@@ -19,11 +19,16 @@ class ProductPriceMetaMigrationService extends VersionMigration {
 	protected $migration_key = 'surecart_product_price_meta_migration';
 
 	/**
-	 * Only until it has run once.
+	 * Only until it has run once, and never on admin-ajax.
 	 *
 	 * @return bool
 	 */
 	public function shouldMigrate(): bool {
+		// admin_init also fires on the sync's own admin-ajax loopbacks, which would restart the sync.
+		if ( wp_doing_ajax() ) {
+			return false;
+		}
+
 		return '0.0.0' === $this->getLastMigrationVersion();
 	}
 

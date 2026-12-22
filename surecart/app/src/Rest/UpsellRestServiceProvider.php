@@ -159,6 +159,23 @@ class UpsellRestServiceProvider extends RestServiceProvider implements RestServi
 	}
 
 	/**
+	 * Get the collection params.
+	 *
+	 * @return array
+	 */
+	public function get_collection_params() {
+		return [
+			'upsell_funnel_ids' => [
+				'description' => esc_html__( 'Only return upsells for these upsell funnels.', 'surecart' ),
+				'type'        => 'array',
+				'items'       => [
+					'type' => 'string',
+				],
+			],
+		];
+	}
+
+	/**
 	 * Anyone can get a specific price.
 	 *
 	 * @param \WP_REST_Request $request Full details about the request.
@@ -185,7 +202,7 @@ class UpsellRestServiceProvider extends RestServiceProvider implements RestServi
 			return $check;
 		}
 
-		if ( empty( $request['upsell_funnel_ids'] ) || count( $request['upsell_funnel_ids'] ) > 1 ) {
+		if ( null === $this->getSingleIdParam( $request, 'upsell_funnel_ids' ) ) {
 			return current_user_can( 'edit_sc_prices' );
 		}
 		return true;

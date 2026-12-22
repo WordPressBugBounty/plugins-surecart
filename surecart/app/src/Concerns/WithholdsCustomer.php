@@ -231,13 +231,13 @@ trait WithholdsCustomer {
 	}
 
 	/**
-	 * Get the id from a customer relation, which is a bare id until expanded.
+	 * Get the id from a relation, such as a customer, which is a bare id until expanded.
 	 *
 	 * @param mixed $customer Customer id, or the expanded customer.
 	 *
 	 * @return string|null
 	 */
-	private function customerRelationId( $customer ) {
+	protected function customerRelationId( $customer ) {
 		if ( $customer instanceof \stdClass ) {
 			$customer = (array) $customer;
 		}

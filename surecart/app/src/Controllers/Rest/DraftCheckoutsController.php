@@ -57,7 +57,8 @@ class DraftCheckoutsController extends RestController {
 	 */
 	public function finalize( \WP_REST_Request $request ) {
 		$checkout = new $this->class( [ 'id' => $request['id'] ] );
-		$finalized =  $checkout->where( $request->get_query_params() )->finalize( $request->get_body_params() );
+		// tells the platform the merchant placed this order, so it may go unpaid; guests can never send it (CheckoutsController).
+		$finalized =  $checkout->where( array_merge( $request->get_query_params(), [ 'via_admin' => true ] ) )->finalize( $request->get_body_params() );
 
 		// handle error.
 		if ( is_wp_error($finalized)) {

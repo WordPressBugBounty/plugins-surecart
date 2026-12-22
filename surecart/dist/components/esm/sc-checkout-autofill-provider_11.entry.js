@@ -1243,6 +1243,9 @@ const ScSessionProvider = class {
         const coordinates = state$1.geoCoordinates;
         if (!coordinates || !((_a = state$1.checkout) === null || _a === void 0 ? void 0 : _a.id))
             return;
+        // only a draft is re-priced, and guests get no coordinates back on any other status.
+        if (state$1.checkout.status !== 'draft')
+            return;
         if (state$1.checkout.latitude === coordinates.latitude && state$1.checkout.longitude === coordinates.longitude)
             return;
         if (formLoading() || formBusy())
@@ -1672,7 +1675,7 @@ const ScSessionProvider = class {
         }
     }
     render() {
-        return (h("sc-line-items-provider", { key: '5fb9dd49f2f049640f2b6c72ea1bed57301f887e', order: state$1 === null || state$1 === void 0 ? void 0 : state$1.checkout, onScUpdateLineItems: e => this.loadUpdate({ line_items: e.detail }) }, h("slot", { key: 'a3d1eb026d0b84ebe504e50a147e93ef83b6d656' })));
+        return (h("sc-line-items-provider", { key: 'd5d6fe1f2c15dc5e4fcda685ccec951cad3a0d22', order: state$1 === null || state$1 === void 0 ? void 0 : state$1.checkout, onScUpdateLineItems: e => this.loadUpdate({ line_items: e.detail }) }, h("slot", { key: '7812b96257fc58d16cd67562810e22127152e0d4' })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

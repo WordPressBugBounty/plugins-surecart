@@ -6,6 +6,7 @@ use SureCart\Rest\RestServiceInterface;
 use SureCart\Controllers\Rest\CheckoutsController;
 use SureCart\Form\FormValidationService;
 use SureCart\Models\User;
+use SureCart\Support\GuestCheckout;
 use SureCart\Support\PublicCatalogData;
 
 /**
@@ -69,6 +70,21 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => $this->callback( $this->controller, 'finalize' ),
 					'permission_callback' => array( $this, 'finalize_permissions_check' ),
+					// validated and cast in place before the controller, so it forwards the same value it checks.
+					'args'                => array(
+						'manual_payment'           => array(
+							'type' => 'boolean',
+						),
+						'manual_payment_method_id' => array(
+							'type'   => 'string',
+							'format' => 'uuid',
+						),
+						// the platform maps this to manual_payment_method_id.
+						'manual_payment_method'    => array(
+							'type'   => 'string',
+							'format' => 'uuid',
+						),
+					),
 				),
 				// Register our schema callback.
 				'schema' => array( $this, 'get_item_schema' ),
@@ -320,7 +336,54 @@ class CheckoutRestServiceProvider extends RestServiceProvider implements RestSer
 			}
 		}
 
-		return $this->withLiveModeToken( rest_filter_response_by_context( PublicCatalogData::response( $data ), $schema, 'view' ), $source );
+		return $this->withLiveModeToken( rest_filter_response_by_context( GuestCheckout::response( PublicCatalogData::response( $data ) ), $schema, 'view' ), $source );
+	}
+
+	/**
+	 * Limit what a caller who does not manage customers can expand, on every checkout route.
+	 *
+	 * @param string $class Class name.
+	 * @param string $method Class method.
+	 * @return callback
+	 */
+	public function callback( $class, $method ) {
+		$callback = parent::callback( $class, $method );
+
+		return function ( $request ) use ( $callback ) {
+			$this->limitGuestExpands( $request );
+			return $callback( $request );
+		};
+	}
+
+	/**
+	 * Keep only the expands the storefront uses, and add `order`, which dates the guest window.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return void
+	 */
+	protected function limitGuestExpands( \WP_REST_Request $request ): void {
+		if ( current_user_can( 'edit_sc_checkouts' ) || current_user_can( 'edit_sc_customers' ) ) {
+			return;
+		}
+
+		// a signed-in customer's own checkouts expand as they ask; another's is still reduced
+		// past the window, since without `order` it is undated.
+		if ( is_user_logged_in() && User::current()->isCustomer() ) {
+			return;
+		}
+
+		// only the query is forwarded to the platform.
+		$query  = $request->get_query_params();
+		// the upsell routes ask for `checkout.current_upsell`.
+		$expand = GuestCheckout::filterExpands( $query['expand'] ?? array(), 'checkout.' );
+
+		// clears every param group, including JSON.
+		unset( $request['expand'] );
+
+		$query           = $request->get_query_params();
+		$query['expand'] = array_values( array_unique( array_merge( $expand, array( 'order' ) ) ) );
+		$request->set_query_params( $query );
 	}
 
 	/**

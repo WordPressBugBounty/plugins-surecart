@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SureCart 5.0.1\n"
+"Project-Id-Version: SureCart 5.0.2\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T18:14:12+00:00\n"
+"POT-Creation-Date: 2026-12-22T18:34:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 
@@ -2112,7 +2112,7 @@ msgid "issue_date must be in YYYY-MM-DD format."
 msgstr ""
 
 #: src/Abilities/Abilities/UpdatePrice.php:23
-#: products/modules/Prices/Price/index.js:311
+#: products/modules/Prices/Price/index.js:315
 msgid "Update Price"
 msgstr ""
 
@@ -3744,7 +3744,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/Product.php:121
 #: src/Integrations/Bricks/Elements/ProductCard.php:229
 #: src/Integrations/Elementor/Widgets/PriceChooser.php:88
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:247
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:249
 #: web/buy-template.php:42
 #: products/components/price/parts/PaymentType.js:144
 #: products/modules/Prices/index.js:59
@@ -6837,7 +6837,17 @@ msgstr ""
 msgid "The username <strong>%s</strong> is not registered on this site. If you are unsure of your username, try your email address instead."
 msgstr ""
 
-#: src/Controllers/Rest/CheckoutsController.php:435
+#: src/Controllers/Rest/CheckoutsController.php:100
+msgid "Invalid checkout."
+msgstr ""
+
+#: src/Controllers/Rest/CheckoutsController.php:213
+#: src/Support/Blocks/CheckoutStateSeedService.php:167
+#: src/scripts/checkout-form/validation.js:195
+msgid "Please choose a payment method."
+msgstr ""
+
+#: src/Controllers/Rest/CheckoutsController.php:610
 msgid "Spam check failed. Please try again."
 msgstr ""
 
@@ -6884,6 +6894,10 @@ msgstr ""
 
 #: src/Controllers/Rest/OnboardingController.php:205
 msgid "Theme installation failed."
+msgstr ""
+
+#: src/Controllers/Rest/PaymentIntentsController.php:59
+msgid "You are not a customer of this store."
 msgstr ""
 
 #: src/Controllers/Rest/PluginInstallerController.php:29
@@ -8629,8 +8643,8 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/BuyButton.php:273
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:28
 #: src/Integrations/Elementor/Widgets/AddToCartButton.php:64
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:274
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:294
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:276
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:296
 #: Blocks/AddToCartButton/Block.php:181
 #: Blocks/Product/BuyButton/Block.php:111
 #: Blocks/AddToCartButton/edit.js:170
@@ -9627,7 +9641,7 @@ msgstr ""
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:124
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:709
 #: src/Integrations/Elementor/Widgets/ProductReviewList.php:845
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:389
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:391
 #: src/blocks/product-review-add-button/controller.php:20
 #: src/blocks/product-review-add-button/view.php:26
 #: src/blocks/product-review-add-button/edit.js:53
@@ -10130,7 +10144,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/SelectedPriceAdHocAmount.php:73
 #: src/Integrations/Elementor/Widgets/SelectedPriceAdHocAmount.php:85
 #: src/Integrations/Elementor/Widgets/SelectedPriceAdHocAmount.php:86
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:309
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:311
 #: auto-fees/modules/AndGroup.js:221
 #: src/blocks/product-selected-price-ad-hoc-amount/view.php:13
 #: src/blocks/product-selected-price-ad-hoc-amount/edit.js:57
@@ -12024,7 +12038,7 @@ msgstr ""
 #: src/Rest/CancellationActRestServiceProvider.php:54
 #: src/Rest/CancellationReasonRestServiceProvider.php:46
 #: src/Rest/ChargesRestServiceProvider.php:74
-#: src/Rest/CheckoutRestServiceProvider.php:177
+#: src/Rest/CheckoutRestServiceProvider.php:193
 #: src/Rest/ClicksRestServiceProvider.php:52
 #: src/Rest/CouponRestServiceProvider.php:53
 #: src/Rest/CustomerNotificationProtocolRestServiceProvider.php:81
@@ -12042,13 +12056,13 @@ msgstr ""
 #: src/Rest/IntegrationsCatalogRestServiceProvider.php:76
 #: src/Rest/IntegrationsRestServiceProvider.php:82
 #: src/Rest/LicenseRestServiceProvider.php:54
-#: src/Rest/LineItemsRestServiceProvider.php:122
+#: src/Rest/LineItemsRestServiceProvider.php:124
 #: src/Rest/ManualPaymentMethodsRestServiceProvider.php:47
 #: src/Rest/MediaRestServiceProvider.php:53
 #: src/Rest/OrderProtocolRestServiceProvider.php:81
 #: src/Rest/OrderRestServiceProvider.php:82
 #: src/Rest/ParcelTemplateRestServiceProvider.php:53
-#: src/Rest/PaymentIntentsRestServiceProvider.php:83
+#: src/Rest/PaymentIntentsRestServiceProvider.php:87
 #: src/Rest/PaymentMethodsRestServiceProvider.php:76
 #: src/Rest/PayoutGroupsRestServiceProvider.php:52
 #: src/Rest/PayoutsRestServiceProvider.php:88
@@ -12184,7 +12198,7 @@ msgstr ""
 #: src/Rest/IntegrationsCatalogRestServiceProvider.php:99
 #: src/Rest/IntegrationsRestServiceProvider.php:122
 #: src/Rest/LicenseRestServiceProvider.php:73
-#: src/Rest/LineItemsRestServiceProvider.php:153
+#: src/Rest/LineItemsRestServiceProvider.php:155
 #: src/Rest/MediaRestServiceProvider.php:72
 #: src/Rest/PriceRestServiceProvider.php:129
 #: src/Rest/ProductCollectionsRestServiceProvider.php:126
@@ -12206,7 +12220,7 @@ msgstr ""
 #: src/Rest/IntegrationsCatalogRestServiceProvider.php:103
 #: src/Rest/IntegrationsRestServiceProvider.php:126
 #: src/Rest/LicenseRestServiceProvider.php:77
-#: src/Rest/LineItemsRestServiceProvider.php:157
+#: src/Rest/LineItemsRestServiceProvider.php:159
 #: src/Rest/MediaRestServiceProvider.php:76
 #: src/Rest/PriceRestServiceProvider.php:133
 #: src/Rest/ProductCollectionsRestServiceProvider.php:130
@@ -12510,49 +12524,49 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:183
+#: src/Rest/CheckoutRestServiceProvider.php:199
 #: src/Rest/DraftCheckoutRestServiceProvider.php:94
 msgid "The currency for the session."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:187
+#: src/Rest/CheckoutRestServiceProvider.php:203
 #: src/Rest/DraftCheckoutRestServiceProvider.php:98
 msgid "Metadata for the order."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:192
+#: src/Rest/CheckoutRestServiceProvider.php:208
 #: src/Rest/DraftCheckoutRestServiceProvider.php:102
 msgid "The customer id for the order."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:197
+#: src/Rest/CheckoutRestServiceProvider.php:213
 #: src/Rest/DraftCheckoutRestServiceProvider.php:107
 msgid "The customer for the session."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:202
+#: src/Rest/CheckoutRestServiceProvider.php:218
 #: src/Rest/DraftCheckoutRestServiceProvider.php:112
 msgid "The line items for the session."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:206
+#: src/Rest/CheckoutRestServiceProvider.php:222
 #: src/Rest/DraftCheckoutRestServiceProvider.php:116
 msgid "The discount for the session."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:253
+#: src/Rest/CheckoutRestServiceProvider.php:269
 msgid "Form ID is required."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:260
+#: src/Rest/CheckoutRestServiceProvider.php:276
 msgid "Form ID is invalid."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:279
+#: src/Rest/CheckoutRestServiceProvider.php:295
 msgid "Test order successful, but not processed."
 msgstr ""
 
-#: src/Rest/CheckoutRestServiceProvider.php:280
+#: src/Rest/CheckoutRestServiceProvider.php:296
 msgid "This is a test checkout. No orders were processed. Please contact the store administrator for more information."
 msgstr ""
 
@@ -12632,6 +12646,10 @@ msgstr ""
 msgid "You are not allowed to duplicate this form."
 msgstr ""
 
+#: src/Rest/FulfillmentRestServiceProvider.php:80
+msgid "Only return fulfillments for these orders."
+msgstr ""
+
 #: src/Rest/IncomingWebhooksRestServiceProvider.php:101
 #: src/Rest/IntegrationsRestServiceProvider.php:88
 msgid "The SureCart model name."
@@ -12647,12 +12665,16 @@ msgstr ""
 msgid "The model to get integration providers for."
 msgstr ""
 
-#: src/Rest/LineItemsRestServiceProvider.php:128
+#: src/Rest/LineItemsRestServiceProvider.php:130
 msgid "The checkout for the line item."
 msgstr ""
 
-#: src/Rest/LineItemsRestServiceProvider.php:133
+#: src/Rest/LineItemsRestServiceProvider.php:135
 msgid "The customer associated with the checkout."
+msgstr ""
+
+#: src/Rest/LineItemsRestServiceProvider.php:163
+msgid "Only return line items for these checkouts."
 msgstr ""
 
 #: src/Rest/LoginRestServiceProvider.php:83
@@ -12681,6 +12703,10 @@ msgstr ""
 
 #: src/Rest/OrderProtocolRestServiceProvider.php:110
 msgid "The type of number to use for orders – one of sequential or token."
+msgstr ""
+
+#: src/Rest/PaymentIntentsRestServiceProvider.php:172
+msgid "We could not confirm your payment. Please refresh the page and try again."
 msgstr ""
 
 #: src/Rest/PluginInstallerRestServiceProvider.php:36
@@ -12836,7 +12862,7 @@ msgstr ""
 msgid "Only return objects that belong to the given product collections."
 msgstr ""
 
-#: src/Rest/RestServiceProvider.php:403
+#: src/Rest/RestServiceProvider.php:428
 msgid "Sorry, you are not allowed to edit this resource."
 msgstr ""
 
@@ -13178,6 +13204,10 @@ msgstr ""
 msgid "The product group ids that filter this upsell."
 msgstr ""
 
+#: src/Rest/UpsellRestServiceProvider.php:169
+msgid "Only return upsells for these upsell funnels."
+msgstr ""
+
 #: src/Rest/VariantOptionValuesRestServiceProvider.php:52
 msgid "The variant option name, e.g. Color."
 msgstr ""
@@ -13476,11 +13506,6 @@ msgstr ""
 msgid "Name is required."
 msgstr ""
 
-#: src/Support/Blocks/CheckoutStateSeedService.php:167
-#: src/scripts/checkout-form/validation.js:195
-msgid "Please choose a payment method."
-msgstr ""
-
 #: src/Support/Blocks/CheckoutStateSeedService.php:168
 #: src/scripts/checkout-form/validation.js:233
 msgid "Please choose a shipping method."
@@ -13506,7 +13531,7 @@ msgstr ""
 #: src/scripts/checkout-form/index.js:691
 #: src/scripts/checkout-form/index.js:938
 #: src/scripts/checkout-form/payments.js:141
-#: src/scripts/checkout-form/payments.js:1149
+#: src/scripts/checkout-form/payments.js:1151
 msgid "Please fix the errors below."
 msgstr ""
 
@@ -13777,7 +13802,7 @@ msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:232
 #: src/scripts/checkout-form/index.js:1195
-#: sc-session-provider2.js:454
+#: sc-session-provider2.js:457
 msgid "Some products in your order were outdated and have been updated. Please review your order summary before proceeding to payment."
 msgstr ""
 
@@ -13803,24 +13828,24 @@ msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:237
 #: src/scripts/checkout-form/init.js:152
-#: sc-session-provider2.js:332
+#: sc-session-provider2.js:335
 msgid "Payment unsuccessful."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:238
 #: src/scripts/checkout-form/init.js:118
-#: sc-session-provider2.js:228
+#: sc-session-provider2.js:231
 msgid "Payment unsuccessful. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:239
 #: src/scripts/checkout-form/init.js:162
-#: sc-session-provider2.js:342
+#: sc-session-provider2.js:345
 msgid "Payment canceled. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:240
-#: src/scripts/checkout-form/payments.js:767
+#: src/scripts/checkout-form/payments.js:769
 #: sc-checkout-razorpay-payment-provider2.js:147
 #: sc-razorpay-add-method.js:66
 msgid "Payment failed. Please try again."
@@ -13839,55 +13864,55 @@ msgid "The payment did not process. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:242
-#: src/scripts/checkout-form/payments.js:282
+#: src/scripts/checkout-form/payments.js:284
 msgid "Payment processing failed. Please attempt the transaction once more."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:244
 #: src/scripts/checkout-form/payments.js:186
-#: paypal-buttons.js:165
+#: paypal-buttons.js:167
 msgid "Something went wrong. Please contact us for payment."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:245
-#: src/scripts/checkout-form/payments.js:410
+#: src/scripts/checkout-form/payments.js:412
 msgid "Stripe is not ready. Please reload and try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:246
-#: src/scripts/checkout-form/payments.js:468
-#: sc-stripe-payment-element.js:356
+#: src/scripts/checkout-form/payments.js:470
+#: sc-stripe-payment-element.js:360
 msgid "Payment not completed. Please try again."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:247
-#: src/scripts/checkout-form/payments.js:574
+#: src/scripts/checkout-form/payments.js:576
 #: sc-checkout-paystack-payment-provider2.js:43
 msgid "Payment gateway configuration incomplete. Please ensure Paystack is properly configured for transactions."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:248
-#: src/scripts/checkout-form/payments.js:598
+#: src/scripts/checkout-form/payments.js:600
 msgid "Paystack is not ready. Please reload and try again."
 msgstr ""
 
 #. translators: %s: Paystack transaction status.
 #: src/Support/Blocks/CheckoutStateSeedService.php:250
 #: src/blocks/customer-payment-method-add/controller.php:143
-#: src/scripts/checkout-form/payments.js:621
+#: src/scripts/checkout-form/payments.js:623
 #: sc-checkout-paystack-payment-provider2.js:52
 #: sc-paystack-add-method.js:38
 msgid "Paystack transaction could not be finished. Status: %s"
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:251
-#: src/scripts/checkout-form/payments.js:678
+#: src/scripts/checkout-form/payments.js:680
 #: sc-checkout-razorpay-payment-provider2.js:100
 msgid "Payment gateway configuration incomplete. Please ensure Razorpay is properly configured for transactions."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:252
-#: src/scripts/checkout-form/payments.js:694
+#: src/scripts/checkout-form/payments.js:696
 msgid "Razorpay is not ready. Please reload and try again."
 msgstr ""
 
@@ -13899,7 +13924,7 @@ msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:254
 #: src/blocks/customer-payment-method-add/controller.php:144
-#: src/scripts/checkout-form/payments.js:730
+#: src/scripts/checkout-form/payments.js:732
 #: sc-checkout-razorpay-payment-provider2.js:130
 #: sc-razorpay-add-method.js:53
 msgid "Payment verification failed. Please contact support."
@@ -17437,7 +17462,7 @@ msgstr ""
 msgid "Please visit the frontend of your page builder to view the %s shortcode contents."
 msgstr ""
 
-#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:478
+#: src/WordPress/Shortcodes/ShortcodesServiceProvider.php:480
 msgid "This form is not available or has been deleted."
 msgstr ""
 
@@ -17721,7 +17746,7 @@ msgstr[1] ""
 #: products/modules/Inventory/StockAdjustmentModal.js:134
 #: products/modules/Media/EditMedia.js:398
 #: products/modules/Prices/NewPrice/index.js:214
-#: products/modules/Prices/Price/index.js:320
+#: products/modules/Prices/Price/index.js:324
 #: products/modules/Upgrades.js:130
 #: products/modules/Variations/EditVariant.js:235
 #: products/modules/Variations/NewVariant.js:199
@@ -27432,16 +27457,20 @@ msgstr ""
 msgid "Add Another Price"
 msgstr ""
 
-#: products/modules/Prices/index.js:87
+#: products/modules/Prices/index.js:88
 msgid "Set up pricing for your product."
 msgstr ""
 
-#: products/modules/Prices/index.js:96
+#: products/modules/Prices/index.js:97
 #: products/modules/Prices/NewPrice/index.js:109
 msgid "Add A Price"
 msgstr ""
 
-#: products/modules/Prices/List.js:68
+#: products/modules/Prices/List.js:24
+msgid "Price order saved, but the list could not be refreshed. Please reload the page."
+msgstr ""
+
+#: products/modules/Prices/List.js:73
 msgid "Prices updated."
 msgstr ""
 
@@ -27450,7 +27479,7 @@ msgid "Price added."
 msgstr ""
 
 #: products/modules/Prices/NewPrice/index.js:232
-#: products/modules/Prices/Price/index.js:343
+#: products/modules/Prices/Price/index.js:347
 msgid "Tax is included"
 msgstr ""
 
@@ -27514,39 +27543,39 @@ msgstr ""
 msgid "Copy Links"
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:81
+#: products/modules/Prices/Price/index.js:83
 msgid "Price updated."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:96
+#: products/modules/Prices/Price/index.js:98
 msgid "Un-Archive this price? This will make the product purchaseable again."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:100
+#: products/modules/Prices/Price/index.js:102
 msgid "Archive this price? This product will not be purchaseable and all unsaved changes will be lost."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:120
+#: products/modules/Prices/Price/index.js:122
 msgid "Price unarchived."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:121
+#: products/modules/Prices/Price/index.js:123
 msgid "Price archived."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:137
+#: products/modules/Prices/Price/index.js:139
 msgid "Permanently delete this price? You cannot undo this action."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:153
+#: products/modules/Prices/Price/index.js:155
 msgid "Price deleted."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:169
+#: products/modules/Prices/Price/index.js:173
 msgid "Price duplicated."
 msgstr ""
 
-#: products/modules/Prices/Price/index.js:214
+#: products/modules/Prices/Price/index.js:218
 msgid "Edit Price"
 msgstr ""
 
@@ -45615,8 +45644,8 @@ msgstr ""
 msgid "Cart Closed"
 msgstr ""
 
-#: paypal-buttons.js:124
-#: paypal-buttons.js:130
+#: paypal-buttons.js:126
+#: paypal-buttons.js:132
 msgid "Payment processing failed. Kindly attempt the transaction once more."
 msgstr ""
 
@@ -46336,7 +46365,7 @@ msgstr ""
 msgid "Nothing Found"
 msgstr ""
 
-#: sc-session-provider2.js:233
+#: sc-session-provider2.js:236
 msgid "Could not find checkout. Please contact us before attempting to purchase again."
 msgstr ""
 
@@ -46347,7 +46376,7 @@ msgstr ""
 
 #: sc-stripe-add-method.js:42
 #: sc-stripe-element.js:47
-#: sc-stripe-payment-element.js:82
+#: sc-stripe-payment-element.js:86
 #: sc-stripe-payment-request2.js:58
 msgid "Stripe could not be loaded"
 msgstr ""

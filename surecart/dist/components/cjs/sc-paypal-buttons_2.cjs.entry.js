@@ -113,7 +113,7 @@ const ScPaypalButtons = class {
              * We can capture it.
              */
             onApprove: async () => {
-                var _a, _b, _c, _d;
+                var _a, _b, _c, _d, _e;
                 try {
                     this.order = (await index$1.fetchCheckout({ id: (_a = this.order) === null || _a === void 0 ? void 0 : _a.id }));
                 }
@@ -127,6 +127,8 @@ const ScPaypalButtons = class {
                     const intent = (await index$2.apiFetch({
                         method: 'PATCH',
                         path: `surecart/v1/payment_intents/${((_c = (_b = this.order) === null || _b === void 0 ? void 0 : _b.payment_intent) === null || _c === void 0 ? void 0 : _c.id) || ((_d = this.order) === null || _d === void 0 ? void 0 : _d.payment_intent)}/capture`,
+                        // a guest buyer proves the intent is on the checkout they are paying.
+                        data: { checkout_id: (_e = this.order) === null || _e === void 0 ? void 0 : _e.id },
                     }));
                     if (['succeeded', 'processing'].includes(intent === null || intent === void 0 ? void 0 : intent.status)) {
                         this.scSetState.emit('PAID');
@@ -206,7 +208,7 @@ const ScPaypalButtons = class {
         }
     }
     render() {
-        return (index.h("div", { key: 'b3157e1b376976219e2aaf806ddae33b4773de97', part: `base ${this.busy || (!this.loaded && 'base--busy')}`, class: { 'paypal-buttons': true, 'paypal-buttons--busy': this.busy || !this.loaded } }, (!this.loaded || this.busy) && index.h("sc-skeleton", { key: '6718cdeb1aa36f1db25db8f4c15875ed27f1e02e', style: { 'height': '55px', '--border-radius': '4px', 'cursor': 'wait' } }), index.h("div", { key: '1140d5203820e1581d473fb3c6f8bc076ea1f577', class: "sc-paypal-button-container", hidden: !this.loaded || this.busy }, index.h("div", { key: '383046c87558c40bfb517ddcd1b0d2942f40512d', part: "paypal-card-button", hidden: !this.buttons.includes('card'), class: "sc-paypal-card-button", ref: el => (this.cardContainer = el) }), index.h("div", { key: '61aec56d76b14b60093dc5213431f6fe320c7ba6', part: "paypal-button", hidden: !this.buttons.includes('paypal'), class: "sc-paypal-button", ref: el => (this.paypalContainer = el) }))));
+        return (index.h("div", { key: 'ac2b63da2d9916ba32a5b5175b18f9267917acc8', part: `base ${this.busy || (!this.loaded && 'base--busy')}`, class: { 'paypal-buttons': true, 'paypal-buttons--busy': this.busy || !this.loaded } }, (!this.loaded || this.busy) && index.h("sc-skeleton", { key: 'd550c517d25ae8b3ce9d74eb3860405880899987', style: { 'height': '55px', '--border-radius': '4px', 'cursor': 'wait' } }), index.h("div", { key: '99304c8786433aa09f9c2d17cceffa5960c318c5', class: "sc-paypal-button-container", hidden: !this.loaded || this.busy }, index.h("div", { key: '2b6c9a643b6f1f1dcb6841833791bbfb4e04d445', part: "paypal-card-button", hidden: !this.buttons.includes('card'), class: "sc-paypal-card-button", ref: el => (this.cardContainer = el) }), index.h("div", { key: '9d829592bad3d4cd98cb6b227d0a9f4a6dd0b328', part: "paypal-button", hidden: !this.buttons.includes('paypal'), class: "sc-paypal-button", ref: el => (this.paypalContainer = el) }))));
     }
     get el() { return index.getElement(this); }
     static get watchers() { return {

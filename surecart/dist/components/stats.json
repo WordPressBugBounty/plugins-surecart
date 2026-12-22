@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T18:09:25",
+  "timestamp": "2026-12-22T18:28:25",
   "compiler": {
     "name": "node",
     "version": "16.20.2"
@@ -3465,6 +3465,8 @@
           "./dist/surecart/p-0247f47c.entry.js.map",
           "./dist/surecart/p-02c21e8f.entry.js",
           "./dist/surecart/p-02c21e8f.entry.js.map",
+          "./dist/surecart/p-0329d780.entry.js",
+          "./dist/surecart/p-0329d780.entry.js.map",
           "./dist/surecart/p-0a67e26f.entry.js",
           "./dist/surecart/p-0a67e26f.entry.js.map",
           "./dist/surecart/p-0b0c03f7.js",
@@ -3607,8 +3609,6 @@
           "./dist/surecart/p-5b05ff51.entry.js.map",
           "./dist/surecart/p-5b116878.entry.js",
           "./dist/surecart/p-5b116878.entry.js.map",
-          "./dist/surecart/p-5bb87de9.entry.js",
-          "./dist/surecart/p-5bb87de9.entry.js.map",
           "./dist/surecart/p-5cb07195.entry.js",
           "./dist/surecart/p-5cb07195.entry.js.map",
           "./dist/surecart/p-5f112737.entry.js",
@@ -3713,6 +3713,8 @@
           "./dist/surecart/p-93324667.js.map",
           "./dist/surecart/p-935ca59e.entry.js",
           "./dist/surecart/p-935ca59e.entry.js.map",
+          "./dist/surecart/p-955da74d.entry.js",
+          "./dist/surecart/p-955da74d.entry.js.map",
           "./dist/surecart/p-95f6e8dd.entry.js",
           "./dist/surecart/p-95f6e8dd.entry.js.map",
           "./dist/surecart/p-95f9394c.entry.js",
@@ -3873,8 +3875,6 @@
           "./dist/surecart/p-e19a297d.entry.js.map",
           "./dist/surecart/p-e2e1fe1f.js",
           "./dist/surecart/p-e2e1fe1f.js.map",
-          "./dist/surecart/p-e30354b2.entry.js",
-          "./dist/surecart/p-e30354b2.entry.js.map",
           "./dist/surecart/p-e37124a8.entry.js",
           "./dist/surecart/p-e37124a8.entry.js.map",
           "./dist/surecart/p-e37a99d2.entry.js",
@@ -3883,8 +3883,6 @@
           "./dist/surecart/p-e3aa6d67.entry.js.map",
           "./dist/surecart/p-e7722034.entry.js",
           "./dist/surecart/p-e7722034.entry.js.map",
-          "./dist/surecart/p-e7c73719.entry.js",
-          "./dist/surecart/p-e7c73719.entry.js.map",
           "./dist/surecart/p-e8232114.js",
           "./dist/surecart/p-e8232114.js.map",
           "./dist/surecart/p-e8cd31cf.js",
@@ -3911,6 +3909,8 @@
           "./dist/surecart/p-f5865adc.js.map",
           "./dist/surecart/p-f6797b96.entry.js",
           "./dist/surecart/p-f6797b96.entry.js.map",
+          "./dist/surecart/p-f69497f0.entry.js",
+          "./dist/surecart/p-f69497f0.entry.js.map",
           "./dist/surecart/p-f6abdd88.js",
           "./dist/surecart/p-f6abdd88.js.map",
           "./dist/surecart/p-f7a5d951.entry.js",
@@ -3931,6 +3931,8 @@
           "./www/build/p-0247f47c.entry.js.map",
           "./www/build/p-02c21e8f.entry.js",
           "./www/build/p-02c21e8f.entry.js.map",
+          "./www/build/p-0329d780.entry.js",
+          "./www/build/p-0329d780.entry.js.map",
           "./www/build/p-0a67e26f.entry.js",
           "./www/build/p-0a67e26f.entry.js.map",
           "./www/build/p-0b0c03f7.js",
@@ -4073,8 +4075,6 @@
           "./www/build/p-5b05ff51.entry.js.map",
           "./www/build/p-5b116878.entry.js",
           "./www/build/p-5b116878.entry.js.map",
-          "./www/build/p-5bb87de9.entry.js",
-          "./www/build/p-5bb87de9.entry.js.map",
           "./www/build/p-5cb07195.entry.js",
           "./www/build/p-5cb07195.entry.js.map",
           "./www/build/p-5f112737.entry.js",
@@ -4179,6 +4179,8 @@
           "./www/build/p-93324667.js.map",
           "./www/build/p-935ca59e.entry.js",
           "./www/build/p-935ca59e.entry.js.map",
+          "./www/build/p-955da74d.entry.js",
+          "./www/build/p-955da74d.entry.js.map",
           "./www/build/p-95f6e8dd.entry.js",
           "./www/build/p-95f6e8dd.entry.js.map",
           "./www/build/p-95f9394c.entry.js",
@@ -4339,8 +4341,6 @@
           "./www/build/p-e19a297d.entry.js.map",
           "./www/build/p-e2e1fe1f.js",
           "./www/build/p-e2e1fe1f.js.map",
-          "./www/build/p-e30354b2.entry.js",
-          "./www/build/p-e30354b2.entry.js.map",
           "./www/build/p-e37124a8.entry.js",
           "./www/build/p-e37124a8.entry.js.map",
           "./www/build/p-e37a99d2.entry.js",
@@ -4349,8 +4349,6 @@
           "./www/build/p-e3aa6d67.entry.js.map",
           "./www/build/p-e7722034.entry.js",
           "./www/build/p-e7722034.entry.js.map",
-          "./www/build/p-e7c73719.entry.js",
-          "./www/build/p-e7c73719.entry.js.map",
           "./www/build/p-e8232114.js",
           "./www/build/p-e8232114.js.map",
           "./www/build/p-e8cd31cf.js",
@@ -4377,6 +4375,8 @@
           "./www/build/p-f5865adc.js.map",
           "./www/build/p-f6797b96.entry.js",
           "./www/build/p-f6797b96.entry.js.map",
+          "./www/build/p-f69497f0.entry.js",
+          "./www/build/p-f69497f0.entry.js.map",
           "./www/build/p-f6abdd88.js",
           "./www/build/p-f6abdd88.js.map",
           "./www/build/p-f7a5d951.entry.js",
@@ -6102,8 +6102,8 @@
         "components": [
           "sc-stripe-payment-element"
         ],
-        "bundleId": "p-e7c73719",
-        "fileName": "p-e7c73719.entry.js",
+        "bundleId": "p-955da74d",
+        "fileName": "p-955da74d.entry.js",
         "imports": [
           "p-9add63ef.js",
           "p-9ef0f73f.js",
@@ -6127,7 +6127,7 @@
           "p-e8cd31cf.js",
           "p-e2e1fe1f.js"
         ],
-        "originalByteSize": 23220
+        "originalByteSize": 23501
       },
       {
         "key": "sc-subscription.entry",
@@ -6618,8 +6618,8 @@
           "sc-order-confirm-provider",
           "sc-session-provider"
         ],
-        "bundleId": "p-e30354b2",
-        "fileName": "p-e30354b2.entry.js",
+        "bundleId": "p-0329d780",
+        "fileName": "p-0329d780.entry.js",
         "imports": [
           "p-9add63ef.js",
           "p-b6a933a1.js",
@@ -6651,7 +6651,7 @@
           "p-297962fd.js",
           "p-e2e1fe1f.js"
         ],
-        "originalByteSize": 88934
+        "originalByteSize": 89097
       },
       {
         "key": "sc-checkout-mollie-payment.sc-checkout-paystack-payment-provider.sc-checkout-razorpay-payment-provider.entry",
@@ -6766,8 +6766,8 @@
           "sc-paypal-buttons",
           "sc-secure-notice"
         ],
-        "bundleId": "p-5bb87de9",
-        "fileName": "p-5bb87de9.entry.js",
+        "bundleId": "p-f69497f0",
+        "fileName": "p-f69497f0.entry.js",
         "imports": [
           "p-9add63ef.js",
           "p-a0974978.js",
@@ -6787,7 +6787,7 @@
           "p-9cd438cc.js",
           "p-297962fd.js"
         ],
-        "originalByteSize": 12452
+        "originalByteSize": 12660
       },
       {
         "key": "sc-popover.entry",
@@ -9374,7 +9374,7 @@
           "store-ea636731.js",
           "address-b8e2e4c8.js"
         ],
-        "originalByteSize": 23349
+        "originalByteSize": 23630
       },
       {
         "key": "sc-subscription.entry",
@@ -9898,7 +9898,7 @@
           "price-39d60d32.js",
           "address-b8e2e4c8.js"
         ],
-        "originalByteSize": 89112
+        "originalByteSize": 89275
       },
       {
         "key": "sc-checkout-mollie-payment.sc-checkout-paystack-payment-provider.sc-checkout-razorpay-payment-provider.entry",
@@ -10034,7 +10034,7 @@
           "store-fd165874.js",
           "price-39d60d32.js"
         ],
-        "originalByteSize": 12556
+        "originalByteSize": 12764
       },
       {
         "key": "sc-popover.entry",
@@ -12623,7 +12623,7 @@
           "store-5cd165ea.js",
           "address-7404695f.js"
         ],
-        "originalByteSize": 24222
+        "originalByteSize": 24503
       },
       {
         "key": "sc-subscription.entry",
@@ -13147,7 +13147,7 @@
           "price-9dddd853.js",
           "address-7404695f.js"
         ],
-        "originalByteSize": 91286
+        "originalByteSize": 91457
       },
       {
         "key": "sc-checkout-mollie-payment.sc-checkout-paystack-payment-provider.sc-checkout-razorpay-payment-provider.entry",
@@ -13283,7 +13283,7 @@
           "store-29627d6b.js",
           "price-9dddd853.js"
         ],
-        "originalByteSize": 12739
+        "originalByteSize": 12947
       },
       {
         "key": "sc-popover.entry",

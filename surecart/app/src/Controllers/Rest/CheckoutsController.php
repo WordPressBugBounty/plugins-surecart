@@ -7,6 +7,8 @@ use SureCart\Models\Checkout;
 use SureCart\Models\Form;
 use SureCart\Models\PaymentMethod;
 use SureCart\Models\User;
+use SureCart\Support\GuestCheckout;
+use SureCart\WordPress\Users\CheckoutBuyerCookie;
 use SureCart\WordPress\Users\CustomerLinkService;
 use SureCart\WordPress\RecaptchaValidationService;
 
@@ -24,6 +26,13 @@ class CheckoutsController extends RestController {
 	protected $class = Checkout::class;
 
 	/**
+	 * How long confirm remembers that it already ran for a checkout.
+	 *
+	 * @var int
+	 */
+	const CONFIRMED_TTL = MONTH_IN_SECONDS;
+
+	/**
 	 * Middleware before we make the request.
 	 *
 	 * @param \SureCart\Models\Model $class Model class instance.
@@ -32,6 +41,11 @@ class CheckoutsController extends RestController {
 	 * @return \SureCart\Models\Model|\WP_Error
 	 */
 	protected function middleware( $class, \WP_REST_Request $request ) {
+		$invalid = $this->rejectInvalidId( $request );
+		if ( is_wp_error( $invalid ) ) {
+			return $invalid;
+		}
+
 		// Set the return url.
 		$request->set_param( 'external_url', esc_url_raw( get_home_url( null, 'surecart/redirect' ) ) );
 
@@ -46,6 +60,7 @@ class CheckoutsController extends RestController {
 		// like success_url, must run before the open_invoice return since `type` is request-controlled.
 		$this->stripCustomer( $request );
 		$this->stripUnownedPaymentMethod( $request );
+		$this->stripAdminMarker( $request );
 
 		// if this is an open invoice, we don't set the user.
 		if ( 'open_invoice' === $request->get_param( 'type' ) ) {
@@ -68,6 +83,39 @@ class CheckoutsController extends RestController {
 
 		// return the class.
 		return apply_filters( 'surecart/request/model', $class, $request );
+	}
+
+	/**
+	 * Refuse a route ID that could address another platform path, before any lookup.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function rejectInvalidId( \WP_REST_Request $request ) {
+		if ( ! isset( $request['id'] ) || ( new CheckoutBuyerCookie() )->isValidId( $request['id'] ) ) {
+			return true;
+		}
+
+		return new \WP_Error( 'invalid_checkout_id', esc_html__( 'Invalid checkout.', 'surecart' ), [ 'status' => 400 ] );
+	}
+
+	/**
+	 * Create a checkout, and give a guest's browser the proof that it is the buyer's.
+	 *
+	 * @param \WP_REST_Request $request Rest Request.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function create( \WP_REST_Request $request ) {
+		$created = parent::create( $request );
+
+		// confirm signs in the new account, with its chosen password, only for the browser holding this; a signed-in buyer already has one.
+		if ( ! is_wp_error( $created ) && ! is_user_logged_in() && ! empty( $created->id ) ) {
+			( new CheckoutBuyerCookie() )->issue( $created->id );
+		}
+
+		return $created;
 	}
 
 	/**
@@ -118,6 +166,52 @@ class CheckoutsController extends RestController {
 			function ( $id ) {
 				return $this->ownsPaymentMethod( $id );
 			}
+		);
+	}
+
+	/**
+	 * Stop anyone on this route from claiming the merchant placed the order.
+	 *
+	 * Only DraftCheckoutsController::finalize() sends `via_admin`; with it the platform
+	 * lets an order go unpaid. Unconditional: the merchant's admin never uses this route.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return void
+	 */
+	private function stripAdminMarker( \WP_REST_Request $request ): void {
+		$this->stripParams( $request, [ 'via_admin' ], '__return_false' );
+	}
+
+	/**
+	 * Refuse a manual payment that names no manual payment method.
+	 *
+	 * Without one the platform places an unpaid order, which only the merchant may do.
+	 * The route's args have already made `manual_payment` a real boolean and refused any
+	 * method id that is not a uuid, so this forwards exactly what it checks. Only the query
+	 * counts: the body is wrapped under `checkout`, and the platform's finalize reads these
+	 * from the top level alone.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function requireManualPaymentMethod( \WP_REST_Request $request ) {
+		$query = $request->get_query_params();
+
+		if ( empty( $query['manual_payment'] ) ) {
+			return true;
+		}
+
+		// the platform maps `manual_payment_method` to the id too.
+		if ( ! empty( $query['manual_payment_method_id'] ) || ! empty( $query['manual_payment_method'] ) ) {
+			return true;
+		}
+
+		return new \WP_Error(
+			'manual_payment_method_required',
+			__( 'Please choose a payment method.', 'surecart' ),
+			[ 'status' => 400 ]
 		);
 	}
 
@@ -211,7 +305,8 @@ class CheckoutsController extends RestController {
 	public function edit( \WP_REST_Request $request ) {
 		// if we have a password, hash it and set it in a transient.
 		// we need to do this because some processors will redirect and we will lose this form data.
-		if ( ! empty( $request->get_param( 'password' ) ) ) {
+		// only the buyer's browser may choose it, or anyone with the ID could set the new account's password.
+		if ( ! empty( $request->get_param( 'password' ) ) && ( new CheckoutBuyerCookie() )->isPresent( $request['id'] ) ) {
 			set_transient( 'sc_checkout_password_hash_' . $request['id'], wp_hash_password( $request->get_param( 'password' ) ), DAY_IN_SECONDS );
 		}
 
@@ -319,8 +414,18 @@ class CheckoutsController extends RestController {
 	 */
 	public function finalize( \WP_REST_Request $request ) {
 		// finalize skips middleware but still forwards query params.
+		$invalid = $this->rejectInvalidId( $request );
+		if ( is_wp_error( $invalid ) ) {
+			return $invalid;
+		}
 		$this->stripCustomer( $request );
 		$this->stripUnownedPaymentMethod( $request );
+		$this->stripAdminMarker( $request );
+
+		$named = $this->requireManualPaymentMethod( $request );
+		if ( is_wp_error( $named ) ) {
+			return $named;
+		}
 
 		$args = $request->get_params();
 
@@ -340,6 +445,16 @@ class CheckoutsController extends RestController {
 		// bail if error.
 		if ( is_wp_error( $finalized ) ) {
 			return $finalized;
+		}
+
+		// renew the buyer's proof so it outlasts an off-site payment; only the browser that created the checkout has one.
+		$cookie = new CheckoutBuyerCookie();
+		if ( $cookie->isPresent( $request['id'] ) ) {
+			$cookie->issue( $request['id'] );
+		} else {
+			// someone else is paying for it: the creator's proof and chosen password must not reach the payer's account.
+			$cookie->void( $request['id'] );
+			delete_transient( 'sc_checkout_password_hash_' . $request['id'] );
 		}
 
 		// return the order.
@@ -380,6 +495,12 @@ class CheckoutsController extends RestController {
 			return $checkout;
 		}
 
+		// no side effects, but no error either: the legacy form's confirming state only accepts
+		// CONFIRMED, so it moves on to the thank-you page. The response is already reduced.
+		if ( $this->isLateGuestReconfirm( $checkout ) ) {
+			return $checkout;
+		}
+
 		// Create a user account for the customer.
 		$linked = $this->linkCustomerId( $checkout );
 		if ( is_wp_error( $linked ) ) {
@@ -387,11 +508,13 @@ class CheckoutsController extends RestController {
 		}
 
 		// purchase created.
+		$broadcast = false;
 		if ( ! empty( $checkout->purchases->data ) ) {
 			foreach ( $checkout->purchases->data as $purchase ) {
 				if ( empty( $purchase->revoked ) ) {
 					// broadcast the webhook.
 					do_action( 'surecart/purchase_created', $purchase );
+					$broadcast = true;
 				}
 			}
 		}
@@ -399,8 +522,49 @@ class CheckoutsController extends RestController {
 		// the order is confirmed.
 		do_action( 'surecart/checkout_confirmed', $checkout, $request );
 
+		// not while still settling with nothing granted: the confirm after it settles must run.
+		if ( $broadcast ) {
+			set_transient( 'sc_checkout_confirmed_' . $checkout->id, 1, self::CONFIRMED_TTL );
+		}
+
 		// return the order.
 		return $checkout;
+	}
+
+	/**
+	 * Is a guest confirming again, after the window, a checkout that was already confirmed?
+	 *
+	 * Confirm fires `surecart/purchase_created`, and with only the ID anyone could repeat it.
+	 * Confirm leaves a marker; an order older than the marker lives falls back to the customer's
+	 * WordPress user, which a confirmed order's customer normally has.
+	 *
+	 * @param \SureCart\Models\Checkout $checkout Checkout, with `order` and `customer` expanded.
+	 *
+	 * @return bool
+	 */
+	protected function isLateGuestReconfirm( $checkout ): bool {
+		$customer_id = $this->customerRelationId( $checkout->customer ?? $checkout->customer_id ?? null );
+
+		if ( $this->canManageCustomers() || $this->ownsCustomer( $customer_id ) ) {
+			return false;
+		}
+
+		// only on a date that proves the window has passed: a wrong refusal here loses the buyer's purchases.
+		$start = GuestCheckout::windowStart( $checkout );
+		if ( ! GuestCheckout::isFinished( $checkout ) || empty( $start ) || time() <= $start + GuestCheckout::WINDOW ) {
+			return false;
+		}
+
+		if ( get_transient( 'sc_checkout_confirmed_' . $checkout->id ) ) {
+			return true;
+		}
+
+		// young enough that the marker would still be here: this is its first confirm.
+		if ( time() <= $start + self::CONFIRMED_TTL ) {
+			return false;
+		}
+
+		return ! empty( $customer_id ) && (bool) User::findByCustomerId( $customer_id );
 	}
 
 	/**
@@ -410,13 +574,24 @@ class CheckoutsController extends RestController {
 	 * @return \WP_User|\WP_Error
 	 */
 	public function linkCustomerId( $checkout ) {
-		// get transient.
+		$cookie = new CheckoutBuyerCookie();
+
+		// anyone with the ID can call confirm; only the browser that created the checkout is signed in or sets the password.
+		if ( ! $cookie->isPresent( $checkout->id ) ) {
+			return ( new CustomerLinkService( $checkout ) )->link();
+		}
+
 		$password_hash = get_transient( 'sc_checkout_password_hash_' . $checkout->id );
-		// delete transient.
-		delete_transient( 'sc_checkout_password_hash_' . $checkout->id );
-		// link customer.
-		$service = new CustomerLinkService( $checkout, $password_hash );
-		return $service->link();
+		$service       = new CustomerLinkService( $checkout, $password_hash, true );
+		$linked        = $service->link();
+
+		// kept when nothing was linked, so confirm can retry while the order is still settling.
+		if ( $linked && ! is_wp_error( $linked ) ) {
+			delete_transient( 'sc_checkout_password_hash_' . $checkout->id );
+			$cookie->clear( $checkout->id );
+		}
+
+		return $linked;
 	}
 
 	/**

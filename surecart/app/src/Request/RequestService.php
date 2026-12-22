@@ -313,7 +313,7 @@ class RequestService {
 
 		// add query args.
 		if ( ! empty( $args['query'] ) ) {
-			$url = add_query_arg( $this->parseArgs( $args['query'] ), $url );
+			$url = add_query_arg( $this->parseQuery( $args['query'] ), $url );
 			$url = preg_replace( '/%5B[0-9]+%5D/', '%5B%5D', $url );
 			unset( $args['query'] );
 		}
@@ -487,5 +487,45 @@ class RequestService {
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Encode every key and nested value of the query.
+	 *
+	 * add_query_arg() sends them as given, so a raw `&` in a forwarded key or nested
+	 * value would add top-level params past the controllers' strips.
+	 *
+	 * @param array $query Query args.
+	 *
+	 * @return array
+	 */
+	protected function parseQuery( $query ) {
+		$query = $this->parseArgs( $query );
+
+		return is_array( $query ) ? $this->encodeQuery( $query, false ) : $query;
+	}
+
+	/**
+	 * Encode query keys, and values below the top level (parseArgs() encodes those).
+	 *
+	 * @param array $query         Query args.
+	 * @param bool  $encode_values Whether to encode string values at this level.
+	 *
+	 * @return array
+	 */
+	private function encodeQuery( array $query, bool $encode_values ): array {
+		$encoded = [];
+
+		foreach ( $query as $key => $value ) {
+			if ( is_array( $value ) || is_object( $value ) ) {
+				$value = $this->encodeQuery( (array) $value, true );
+			} elseif ( $encode_values && is_string( $value ) ) {
+				$value = urlencode( $value );
+			}
+
+			$encoded[ urlencode( (string) $key ) ] = $value;
+		}
+
+		return $encoded;
 	}
 }

@@ -45,15 +45,17 @@ class ShortcodesServiceProvider implements ServiceProviderInterface {
 
 		add_action( 'init', [ $this, 'registerShortcodes' ] );
 		add_filter( 'render_block_core/paragraph', [ $this, 'unwrapFormShortcode' ] );
+		add_filter( 'render_block_core/shortcode', [ $this, 'unwrapFormShortcode' ] );
 	}
 
 	/**
-	 * Remove the paragraph around a checkout form shortcode that stands alone in a Paragraph block.
+	 * Remove the paragraph around a checkout form shortcode that stands alone in a Paragraph or Shortcode block.
 	 *
 	 * Browsers end a `<p>` at the first `<div>`, which leaves the checkout fields outside their form.
-	 * Core only unwraps a `<p>` with no attributes, and since WordPress 7.0 it adds a class to all of them.
+	 * Core only unwraps a `<p>` with no attributes. Since WordPress 7.0 it adds a class to every Paragraph
+	 * block, and other plugins add attributes to the `<p>` core puts around a Shortcode block.
 	 *
-	 * @param string $block_content The rendered paragraph.
+	 * @param string $block_content The rendered block.
 	 *
 	 * @return string
 	 */

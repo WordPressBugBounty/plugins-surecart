@@ -4,6 +4,8 @@ namespace SureCart\Rest;
 
 use SureCart\Rest\RestServiceInterface;
 use SureCart\Controllers\Rest\LineItemsController;
+use SureCart\Models\User;
+use SureCart\Support\GuestCheckout;
 use SureCart\Support\PublicCatalogData;
 
 /**
@@ -149,13 +151,20 @@ class LineItemsRestServiceProvider extends RestServiceProvider implements RestSe
 	 */
 	public function get_collection_params() {
 		return [
-			'page'     => [
+			'page'         => [
 				'description' => esc_html__( 'The page of items you want returned.', 'surecart' ),
 				'type'        => 'integer',
 			],
-			'per_page' => [
+			'per_page'     => [
 				'description' => esc_html__( 'A limit on the number of items to be returned, between 1 and 100.', 'surecart' ),
 				'type'        => 'integer',
+			],
+			'checkout_ids' => [
+				'description' => esc_html__( 'Only return line items for these checkouts.', 'surecart' ),
+				'type'        => 'array',
+				'items'       => [
+					'type' => 'string',
+				],
 			],
 		];
 	}
@@ -184,7 +193,7 @@ class LineItemsRestServiceProvider extends RestServiceProvider implements RestSe
 		}
 
 		// if not listing based on a single checkout, the person must be able to list prices.
-		if ( empty( $request['checkout_ids'] ) || count( $request['checkout_ids'] ) > 1 ) {
+		if ( null === $this->getSingleIdParam( $request, 'checkout_ids' ) ) {
 			return current_user_can( 'read_sc_prices' );
 		}
 
@@ -237,8 +246,74 @@ class LineItemsRestServiceProvider extends RestServiceProvider implements RestSe
 			return parent::filter_response_by_context( $data, $context );
 		}
 
-		$data = is_a( $data, 'WP_REST_Response' ) ? $data->get_data() : $data;
+		$data = PublicCatalogData::response( is_a( $data, 'WP_REST_Response' ) ? $data->get_data() : $data );
 
-		return parent::filter_response_by_context( PublicCatalogData::response( $data ), 'view' );
+		// the nested checkout is the same one the checkout routes reduce for a guest.
+		if ( is_array( $data ) && ! empty( $data['checkout'] ) && ! is_string( $data['checkout'] ) && ! $this->canManageCustomers() ) {
+			// plain data only: the reduction reads and unsets array keys.
+			$checkout = json_decode( wp_json_encode( $data['checkout'] ), true );
+			if ( ! is_array( $checkout ) ) {
+				$data['checkout'] = null;
+			} elseif ( ! $this->ownsCustomer( $checkout['customer'] ?? $checkout['customer_id'] ?? null ) ) {
+				$data['checkout'] = GuestCheckout::response( $checkout );
+			}
+		}
+
+		return parent::filter_response_by_context( $data, 'view' );
+	}
+
+	/**
+	 * Limit what a guest can expand on the nested checkout, on every line item route.
+	 *
+	 * @param string $class Class name.
+	 * @param string $method Class method.
+	 * @return callback
+	 */
+	public function callback( $class, $method ) {
+		$callback = parent::callback( $class, $method );
+
+		return function ( $request ) use ( $callback ) {
+			$this->limitGuestCheckoutExpands( $request );
+			return $callback( $request );
+		};
+	}
+
+	/**
+	 * Keep only the `checkout.*` expands the storefront uses, and add `checkout.order`,
+	 * which dates the guest window: without it a processing checkout is reduced at once.
+	 *
+	 * Signed-in customers are left alone, as on the checkout routes.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return void
+	 */
+	protected function limitGuestCheckoutExpands( \WP_REST_Request $request ): void {
+		if ( $this->canManageCustomers() || ( is_user_logged_in() && User::current()->isCustomer() ) ) {
+			return;
+		}
+
+		// only the query is forwarded to the platform.
+		$query = $request->get_query_params();
+		if ( empty( $query['expand'] ) || ! is_array( $query['expand'] ) ) {
+			return;
+		}
+
+		$expand = array_values(
+			array_filter(
+				$query['expand'],
+				function ( $path ) {
+					return ! is_string( $path ) || 0 !== strpos( $path, 'checkout.' ) || ! empty( GuestCheckout::filterExpands( array( $path ), 'checkout.' ) );
+				}
+			)
+		);
+
+		// the platform refuses more than 35 expands. Only the cart sends lists that long, for drafts, which are never reduced.
+		if ( in_array( 'checkout', $expand, true ) && ! in_array( 'checkout.order', $expand, true ) && count( $expand ) < 30 ) {
+			$expand[] = 'checkout.order';
+		}
+
+		$query['expand'] = $expand;
+		$request->set_query_params( $query );
 	}
 }

@@ -51,6 +51,11 @@ class StoreSyncService {
 	 * @return boolean
 	 */
 	public function maybeStartSync() {
+		// admin_init also fires on the sync's own admin-ajax loopbacks, which would restart the sync.
+		if ( wp_doing_ajax() ) {
+			return false;
+		}
+
 		$current_account_id = $this->currentAccountId();
 		$stored_account_id  = $this->getStoredAccount();
 

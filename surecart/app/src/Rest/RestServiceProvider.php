@@ -380,6 +380,31 @@ abstract class RestServiceProvider extends \WP_REST_Controller implements RestSe
 	}
 
 	/**
+	 * The one ID a request filters a list by, or null if the param is any other shape.
+	 *
+	 * Guest list access hinges on this, so don't rely on the platform to
+	 * narrow a malformed filter (such as `ids[x]=1`).
+	 *
+	 * @param \WP_REST_Request $request Full details about the request.
+	 * @param string           $key     Param holding the list of IDs.
+	 *
+	 * @return string|null
+	 */
+	protected function getSingleIdParam( $request, $key ) {
+		$ids = $request[ $key ];
+
+		if ( ! is_array( $ids ) || [ 0 ] !== array_keys( $ids ) ) {
+			return null;
+		}
+
+		if ( ! is_string( $ids[0] ) || '' === $ids[0] ) {
+			return null;
+		}
+
+		return $ids[0];
+	}
+
+	/**
 	 * Reject edit-context reads from callers without the capability.
 	 *
 	 * @param \WP_REST_Request $request    Full details about the request.

@@ -161,6 +161,18 @@ abstract class VersionMigration {
 	 * @return string
 	 */
 	public function getLastMigrationVersion() {
-		return get_option( $this->migration_key, '0.0.0' );
+		global $wpdb;
+
+		$version = get_option( $this->migration_key, false );
+
+		if ( false !== $version ) {
+			return $version;
+		}
+
+		// A persistent object cache can hide a saved flag behind a stale
+		// notoptions entry, so confirm a miss against the database.
+		$version = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM $wpdb->options WHERE option_name = %s LIMIT 1", $this->migration_key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		return null === $version ? '0.0.0' : maybe_unserialize( $version );
 	}
 }

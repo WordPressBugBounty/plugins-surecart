@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 5.0.1
+Stable tag: 5.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -459,6 +459,15 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 5.0.2 - December 22nd, 2026 =
+- Fix: Dragging a price to reorder it saved the wrong order when the product had archived prices.
+- Fix: Typing in the product list search could send many requests at once and slow down the store.
+- Fix: Stripe.js loaded on the checkout page even when Stripe was not enabled.
+- Fix: On sites with a persistent object cache, the product sync could keep restarting after updating to 5.0 and slow down the site.
+- Fix: The checkout Purchase button did nothing when the form shortcode was in a Shortcode block and another plugin added attributes to its paragraph.
+- Fix: Strengthened security of account creation for guest checkouts.
+- Fix: Strengthened security of guest access to checkouts, line items and payment intents.
 
 = 5.0.1 - December 17th, 2026 =
 - Fix: Links on the classic customer dashboard, such as orders, plans, invoices, downloads, licenses and payment methods, showed a critical error after updating to 5.0.0.

@@ -78,8 +78,12 @@ const ScStripePaymentElement = class {
         if (typeof ((_a = state === null || state === void 0 ? void 0 : state.checkout) === null || _a === void 0 ? void 0 : _a.live_mode) === 'undefined' || ((_b = state$1 === null || state$1 === void 0 ? void 0 : state$1.instances) === null || _b === void 0 ? void 0 : _b.stripe) || this.isInitializingStripe) {
             return;
         }
-        this.isInitializingStripe = true;
+        // Don't download Stripe.js when no Stripe processor is available. The checkout listener in syncCheckoutMode() retries on change.
         const { processor_data } = getProcessorByType('stripe') || {};
+        if (!(processor_data === null || processor_data === void 0 ? void 0 : processor_data.publishable_key)) {
+            return;
+        }
+        this.isInitializingStripe = true;
         try {
             state$1.instances.stripe = await pure.loadStripe(processor_data === null || processor_data === void 0 ? void 0 : processor_data.publishable_key, { stripeAccount: processor_data === null || processor_data === void 0 ? void 0 : processor_data.account_id });
             this.error = '';
@@ -378,11 +382,11 @@ const ScStripePaymentElement = class {
         }
     }
     render() {
-        return (h("div", { key: '409e9a9b77c83903e70d84af154d9caa003a857e', class: "sc-stripe-payment-element", "data-testid": "stripe-payment-element" }, !!this.error && (h("sc-text", { key: 'b24d91a6d09dcde5b4d65556140514481f2563c1', style: {
+        return (h("div", { key: '9a309f4f3947f514f9f15598c8bdd13aba7c16d9', class: "sc-stripe-payment-element", "data-testid": "stripe-payment-element" }, !!this.error && (h("sc-text", { key: '9af8c51887f5d61813bc00b9a6a06bc59d972600', style: {
                 'color': 'var(--sc-color-danger-500)',
                 '--font-size': 'var(--sc-font-size-small)',
                 'marginBottom': '0.5em',
-            } }, this.error)), h("div", { key: 'fe4f734e69c0e354f1681cb7c75b8e78243e9c62', class: "loader", hidden: this.loaded }, h("div", { key: 'd113ffe42ed54403d5ccac81dc3c8ca9967c86cf', class: "loader__row" }, h("div", { key: 'f99325511fc52488389fada1f78f401576589e33', style: { width: '50%' } }, h("sc-skeleton", { key: '23d44b965677f81e327c1a319f4530456460b277', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '44eb726133fb15bf7f02929d66902474bde07a60' })), h("div", { key: '4795845262af13bcfbf162bd48aa7abf73940124', style: { flex: '1' } }, h("sc-skeleton", { key: 'de4447c0e5499097df6a301f0ea702dc9b147ca9', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '99b34290483f16c7d9da0043846c15270fe5da38' })), h("div", { key: '79e3af124076248e607c831ecaa65e894b4d243e', style: { flex: '1' } }, h("sc-skeleton", { key: '5e49adddfea80e20ecbdbb24559502420c73a06b', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: 'be1a946c5e4ddec3d54644a8a5aaa69c286cdc41' }))), h("div", { key: '2847ca4a7fb17f010da5fa10525a509ad52f9211', class: "loader__details" }, h("sc-skeleton", { key: '5392f1079be1ddb4924cefd4b3635ade525e45ff', style: { height: '1rem' } }), h("sc-skeleton", { key: 'fe98e084e47617aabe7df9c08b896d17ef89c539', style: { height: '1rem', width: '30%' } }))), h("div", { key: 'c88a2d02ba2fa76ab56f96cd97912b4ac17f2fb0', hidden: !this.loaded, class: "sc-payment-element-container", ref: el => (this.container = el) })));
+            } }, this.error)), h("div", { key: '06c90cc6d37afa2a7d2891b4f27f0e4c9886a135', class: "loader", hidden: this.loaded }, h("div", { key: 'a5dde54ec76a83a11fbdf9dcf3e097b995889e48', class: "loader__row" }, h("div", { key: 'a5b0e2d6725397e8ca0cda8613b52be3cfd9d7f2', style: { width: '50%' } }, h("sc-skeleton", { key: '561364407897eb5669d83f8f091069d019b3ba21', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '1cbac42cd97811ec42c8c5bf9dcd75cbc87c2f61' })), h("div", { key: '11d4bfb1599cf71f255438ad86b9c81dad6ecb9f', style: { flex: '1' } }, h("sc-skeleton", { key: 'ddaa6b8263487125fa23b86b076b10f9992dae51', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '2d767d18e749b031a9b24b46e7ab3baf4eb9cc6e' })), h("div", { key: '765eb28887de0e0a8a53af39fa838d85976829e0', style: { flex: '1' } }, h("sc-skeleton", { key: 'df1094dc6333d21e35b5d07f93f002da317a8c3b', style: { width: '50%', marginBottom: '0.5em' } }), h("sc-skeleton", { key: '43e1128fbea4c6df6995fb1028f7807af878d701' }))), h("div", { key: 'cc604b5b08b264c55b575114aacbef7a5edd9613', class: "loader__details" }, h("sc-skeleton", { key: '882c666799fcc5b496c1659fe2de2c6b4126ec5f', style: { height: '1rem' } }), h("sc-skeleton", { key: '7e77ebcd45f05fbfb3d63e4648f6198e99685fb6', style: { height: '1rem', width: '30%' } }))), h("div", { key: 'aacc1ddb8869edf2c5be7881a5d4bed637584e8a', hidden: !this.loaded, class: "sc-payment-element-container", ref: el => (this.container = el) })));
     }
     get el() { return getElement(this); }
     static get watchers() { return {

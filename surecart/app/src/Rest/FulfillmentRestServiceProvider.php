@@ -68,13 +68,20 @@ class FulfillmentRestServiceProvider extends RestServiceProvider implements Rest
 	 */
 	public function get_collection_params() {
 		return [
-			'page'     => [
+			'page'      => [
 				'description' => esc_html__( 'The page of items you want returned.', 'surecart' ),
 				'type'        => 'integer',
 			],
-			'per_page' => [
+			'per_page'  => [
 				'description' => esc_html__( 'A limit on the number of items to be returned, between 1 and 100.', 'surecart' ),
 				'type'        => 'integer',
+			],
+			'order_ids' => [
+				'description' => esc_html__( 'Only return fulfillments for these orders.', 'surecart' ),
+				'type'        => 'array',
+				'items'       => [
+					'type' => 'string',
+				],
 			],
 		];
 	}
@@ -96,13 +103,12 @@ class FulfillmentRestServiceProvider extends RestServiceProvider implements Rest
 	 * @return true|\WP_Error True if the request has access to create items, WP_Error object otherwise.
 	 */
 	public function get_items_permissions_check( $request ) {
-		// if they are not requesting a specific order id, or they are requesting multiple order ids.
-		if ( empty( $request['order_ids'] ) || count( $request['order_ids'] ) > 1 ) {
+		$order_id = $this->getSingleIdParam( $request, 'order_ids' );
+
+		// if they are not requesting a single order, they must be able to list orders.
+		if ( null === $order_id ) {
 			return current_user_can( 'read_sc_orders' );
 		}
-
-		// get the order id.
-		$order_id = $request['order_ids'][0] ?? null;
 
 		// can the user read the order?
 		return current_user_can( 'read_sc_order', $order_id );

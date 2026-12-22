@@ -25,14 +25,23 @@ class CustomerLinkService {
 	protected $checkout;
 
 	/**
+	 * Whether the caller proved it is the paying browser, so a new user may be signed in and given its chosen password.
+	 *
+	 * @var bool
+	 */
+	protected $may_create_user = false;
+
+	/**
 	 * Get things going.
 	 *
-	 * @param \SureCart\Models\Checkout $checkout Model for the link.
-	 * @param string                    $password_hash The password.
+	 * @param \SureCart\Models\Checkout $checkout        Model for the link.
+	 * @param string                    $password_hash   The password.
+	 * @param bool                      $may_create_user Whether a new user may be signed in and given its password.
 	 */
-	public function __construct( \SureCart\Models\Checkout $checkout, $password_hash = '' ) {
-		$this->checkout      = $checkout;
-		$this->password_hash = $password_hash;
+	public function __construct( \SureCart\Models\Checkout $checkout, $password_hash = '', $may_create_user = false ) {
+		$this->checkout        = $checkout;
+		$this->password_hash   = $password_hash;
+		$this->may_create_user = (bool) $may_create_user;
 	}
 
 	/**
@@ -186,52 +195,90 @@ class CustomerLinkService {
 	 * @return bool
 	 */
 	protected function customerHasNoOtherOrders( $customer ): bool {
+		return false === $this->hasOtherOrders( $customer );
+	}
+
+	/**
+	 * Does the customer have orders from checkouts other than this one?
+	 *
+	 * @param \SureCart\Models\Customer $customer The checkout's customer.
+	 *
+	 * @return bool|null Null when the orders can't be counted or matched to this checkout.
+	 */
+	protected function hasOtherOrders( $customer ) {
 		if ( empty( $customer->id ) || empty( $this->checkout->id ) ) {
-			return false;
+			return null;
 		}
 
 		// two is enough to tell a first order from a returning customer.
 		$orders = Order::where( [ 'customer_ids' => [ $customer->id ] ] )->paginate( [ 'per_page' => 2 ] );
 		if ( is_wp_error( $orders ) ) {
-			return false;
+			return null;
 		}
 
 		$count = $orders->pagination->count ?? null;
-		if ( ! is_numeric( $count ) || (int) $count > 1 ) {
-			return false;
+		if ( ! is_numeric( $count ) ) {
+			return null;
+		}
+		if ( (int) $count > 1 ) {
+			return true;
 		}
 
 		// every counted order must be listed, and be this checkout's.
 		$listed = (array) ( $orders->data ?? [] );
 		if ( count( $listed ) !== (int) $count ) {
-			return false;
+			return null;
 		}
 		foreach ( $listed as $order ) {
-			if ( ( $order->checkout_id ?? null ) !== $this->checkout->id ) {
-				return false;
+			$checkout_id = $order->checkout_id ?? null;
+			if ( empty( $checkout_id ) ) {
+				return null;
+			}
+			if ( $checkout_id !== $this->checkout->id ) {
+				return true;
 			}
 		}
 
-		return true;
+		return false;
 	}
 
 	/**
 	 * Create the user and link it.
+	 *
+	 * Every order's customer gets an account, so integrations have a user to grant access to.
+	 * Only the browser that created the checkout, on the customer's first order, is signed in
+	 * and gets its chosen password; anyone else leaves an account its owner reaches by email.
 	 *
 	 * @return \SureCart\Models\User|\WP_Error|false
 	 */
 	protected function linkNewUser() {
 		global $wpdb;
 
-		if ( email_exists( $this->checkout->customer->email ?? $this->checkout->email ?? null ) ) {
+		// the checkout's own email is the caller's to set, so the account takes the customer record's.
+		$customer = $this->getCustomer();
+		if ( empty( $customer ) ) {
+			error_log( 'SureCart: Could not look up the customer for checkout ' . $this->checkout->id . ' - not creating a user.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			return false;
 		}
+
+		if ( email_exists( $customer->email ) ) {
+			return false;
+		}
+
+		// the platform hands an existing customer to any checkout using its email, so only a first order proves the buyer.
+		$other_orders = $this->may_create_user ? $this->hasOtherOrders( $customer ) : true;
+		if ( null === $other_orders ) {
+			// the buyer keeps their proof and password, and confirm retries.
+			error_log( 'SureCart: Could not look up the orders for checkout ' . $this->checkout->id . ' - not creating a user yet.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			return false;
+		}
+		$trusted = false === $other_orders;
 
 		// if no user, create one with a password if provided.
 		$created = User::create(
 			array(
 				'user_name'  => $this->checkout->customer->name ?? $this->checkout->name ?? null,
-				'user_email' => $this->checkout->customer->email ?? $this->checkout->email ?? null,
+				'user_email' => $customer->email,
 				'first_name' => $this->checkout->customer->first_name ?? null,
 				'last_name'  => $this->checkout->customer->last_name ?? null,
 				'phone'      => $this->checkout->customer->phone ?? null,
@@ -244,7 +291,7 @@ class CustomerLinkService {
 		}
 
 		// update the user's password hash if set.
-		if ( $this->password_hash ) {
+		if ( $trusted && $this->password_hash ) {
 			$wpdb->update(
 				$wpdb->users,
 				array(
@@ -258,7 +305,7 @@ class CustomerLinkService {
 		}
 
 		// login the user.
-		if ( apply_filters( 'surecart/checkout/auto-login-new-user', true ) ) {
+		if ( $trusted && apply_filters( 'surecart/checkout/auto-login-new-user', true ) ) {
 			$created->login();
 		}
 
