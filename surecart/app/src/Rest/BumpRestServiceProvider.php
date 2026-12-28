@@ -150,17 +150,21 @@ class BumpRestServiceProvider extends RestServiceProvider implements RestService
 					'type'        => 'string',
 					'context'     => [ 'view', 'edit', 'embed' ],
 				],
+				'cta'                      => [
+					'description' => esc_html__( 'Custom call to action shown to the customer.', 'surecart' ),
+					'type'        => [ 'string', 'null' ],
+					'context'     => [ 'edit' ],
+				],
+				'description'              => [
+					'description'       => esc_html__( 'Offer description.', 'surecart' ),
+					'type'              => [ 'string', 'null' ],
+					'context'           => [ 'edit' ],
+					'sanitize_callback' => 'wp_kses_post',
+				],
 				'metadata'                 => [
 					'description' => esc_html__( 'Set of key-value pairs for custom data.', 'surecart' ),
 					'type'        => 'object',
 					'context'     => [ 'edit' ],
-					'properties'  => [
-						'description' => [
-							'description'       => esc_html__( 'Offer description.', 'surecart' ),
-							'type'              => 'string',
-							'sanitize_callback' => 'wp_kses_post',
-						],
-					],
 				],
 			],
 		];
@@ -212,6 +216,8 @@ class BumpRestServiceProvider extends RestServiceProvider implements RestService
 	 * @return true|\WP_Error True if the request has access to create items, WP_Error object otherwise.
 	 */
 	public function create_item_permissions_check( $request ) {
+		// the editor replaces its record with this response, so it needs the edit-only fields.
+		$request['context'] = 'edit';
 		return current_user_can( 'publish_sc_prices' );
 	}
 
@@ -222,6 +228,7 @@ class BumpRestServiceProvider extends RestServiceProvider implements RestService
 	 * @return true|\WP_Error True if the request has access to create items, WP_Error object otherwise.
 	 */
 	public function update_item_permissions_check( $request ) {
+		$request['context'] = 'edit';
 		return current_user_can( 'edit_sc_prices' );
 	}
 

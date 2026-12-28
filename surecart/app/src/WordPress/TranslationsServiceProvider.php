@@ -187,6 +187,7 @@ class TranslationsServiceProvider implements ServiceProviderInterface {
 		if ( ! $json ) {
 			return;
 		}
+		$json = $this->storefrontCatalog( $json );
 
 		// The same call WP_Scripts::print_translations() makes.
 		wp_add_inline_script(
@@ -196,6 +197,45 @@ class TranslationsServiceProvider implements ServiceProviderInterface {
 				$json
 			)
 		);
+	}
+
+	/**
+	 * Cut the ~1 MB whole-domain catalog down to the strings the script modules translate.
+	 * The key list comes from the blocks-next build; without it the catalog is returned whole.
+	 *
+	 * @param string $json JSON catalog.
+	 *
+	 * @return string
+	 */
+	public function storefrontCatalog( $json ) {
+		$file = SURECART_PLUGIN_DIR . '/packages/blocks-next/build/storefront-strings.json';
+		$keys = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+
+		/**
+		 * Filters the catalog keys (msgid, or context + "\u0004" + msgid) printed for script modules.
+		 * Return an empty array to print the whole catalog.
+		 *
+		 * @param string[] $keys Catalog keys.
+		 */
+		$keys = apply_filters( 'surecart/translations/storefront_strings', is_array( $keys ) ? $keys : [] );
+		if ( empty( $keys ) || ! is_array( $keys ) ) {
+			return $json;
+		}
+
+		$catalog  = json_decode( $json, true );
+		$domain   = isset( $catalog['locale_data']['surecart'] ) ? 'surecart' : 'messages';
+		$messages = $catalog['locale_data'][ $domain ] ?? null;
+		if ( ! is_array( $messages ) ) {
+			return $json;
+		}
+
+		// The "" entry carries the plural forms.
+		$catalog['locale_data'][ $domain ] = array_intersect_key( $messages, array_flip( array_merge( [ '' ], $keys ) ) );
+
+		// Slashes stay escaped so a "</script>" inside a string can't close the inline tag.
+		$subset = wp_json_encode( $catalog, JSON_UNESCAPED_UNICODE );
+
+		return $subset ? $subset : $json;
 	}
 
 	/**

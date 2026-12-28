@@ -110,7 +110,7 @@ class Customer extends Model {
 	 *
 	 * @param string $media_id The media id.
 	 *
-	 * @return \SureCart\Models\Media|false;
+	 * @return \SureCart\Models\Media|\WP_Error|false
 	 */
 	protected function exposeMedia( $media_id ) {
 		if ( empty( $this->attributes['id'] ) || empty( $media_id ) ) {
@@ -122,7 +122,7 @@ class Customer extends Model {
 		}
 
 		$media = \SureCart::request(
-			$this->endpoint . '/' . $this->attributes['id'] . '/expose/' . $media_id,
+			$this->endpoint . '/' . rawurlencode( (string) $this->attributes['id'] ) . '/expose/' . rawurlencode( (string) $media_id ),
 			[
 				'method' => 'GET',
 				'query'  => $this->query,
@@ -131,6 +131,11 @@ class Customer extends Model {
 
 		if ( $this->isError( $media ) ) {
 			return $media;
+		}
+
+		// only hand back a media object, never whatever another endpoint returned.
+		if ( 'media' !== ( $media->object ?? null ) ) {
+			return new \WP_Error( 'invalid_media', __( 'Invalid media.', 'surecart' ), [ 'status' => 400 ] );
 		}
 
 		$this->fireModelEvent( 'exposed_media' );

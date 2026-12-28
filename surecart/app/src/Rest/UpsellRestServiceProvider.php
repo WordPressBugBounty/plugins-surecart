@@ -147,6 +147,11 @@ class UpsellRestServiceProvider extends RestServiceProvider implements RestServi
 					'type'        => 'string',
 					'context'     => [ 'edit' ],
 				],
+				'title'                       => [
+					'description' => esc_html__( 'The title shown on the upsell page.', 'surecart' ),
+					'type'        => [ 'string', 'null' ],
+					'context'     => [ 'edit' ],
+				],
 				'metadata'                    => [
 					'description' => esc_html__( 'Set of key-value pairs for custom data.', 'surecart' ),
 					'type'        => 'object',

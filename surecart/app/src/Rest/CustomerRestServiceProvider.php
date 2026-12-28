@@ -161,9 +161,10 @@ class CustomerRestServiceProvider extends RestServiceProvider implements RestSer
 			]
 		);
 
+		// ids only: the permission check covers "id", and both go into the API path.
 		register_rest_route(
 			"$this->name/v$this->version",
-			$this->endpoint . '/(?P<id>\S+)/expose/(?P<media_id>\S+)',
+			$this->endpoint . '/(?P<id>[A-Za-z0-9_-]{1,64})/expose/(?P<media_id>[A-Za-z0-9_-]{1,64})',
 			[
 				[
 					'methods'             => \WP_REST_Server::READABLE,

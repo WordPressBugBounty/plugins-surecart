@@ -60,7 +60,7 @@ class Processor extends Model {
 				'method' => 'GET',
 				'query'  => $this->getQuery(),
 			],
-			$this->endpoint . '/' . $this->attributes['id'] . '/payment_method_types/',
+			$this->endpoint . '/' . rawurlencode( (string) $this->attributes['id'] ) . '/payment_method_types/',
 		);
 
 		return $types;

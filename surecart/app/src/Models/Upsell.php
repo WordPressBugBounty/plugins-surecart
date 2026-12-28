@@ -99,7 +99,7 @@ class Upsell extends Model implements PageModel {
 	 * @return string
 	 */
 	public function getPageTitleAttribute(): string {
-		return $this->metadata->cta ?? $this->name ?? '';
+		return $this->title ?? $this->name ?? '';
 	}
 
 	/**

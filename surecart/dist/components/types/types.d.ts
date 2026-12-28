@@ -199,6 +199,8 @@ export interface Bump {
     archived: boolean;
     archived_at: number;
     auto_apply: boolean;
+    cta: string | null;
+    description: string | null;
     filter_match_type: 'all' | 'any' | 'none';
     filters: any;
     metadata: any;
@@ -235,6 +237,7 @@ export interface Upsell {
     id: string;
     object: 'upsell';
     amount_off: number;
+    title: string | null;
     metadata: any;
     fee_description: string;
     duplicate_purchase_behavior: 'allow' | 'block' | 'block_within_checkout';

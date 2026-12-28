@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 5.0.2
+Stable tag: 5.0.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -459,6 +459,13 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 5.0.3 - December 28th, 2026 =
+- Fix: The order bump description did not show on Instant Checkout.
+- Fix: On sites in a language other than English, storefront pages loaded every SureCart translation, including admin ones, which made the pages larger and slower.
+- Fix: The shipping status dropdown on a fulfillment listed statuses that only apply to shipping labels, and "Shipped" was cut off at the bottom of the list.
+- Fix: Strengthened security of guest updates to finished checkouts.
+- Fix: Strengthened security of customer media links and the classic customer dashboard (props to Yukou Tashiro from Patchstack).
 
 = 5.0.2 - December 22nd, 2026 =
 - Fix: Dragging a price to reorder it saved the wrong order when the product had archived prices.

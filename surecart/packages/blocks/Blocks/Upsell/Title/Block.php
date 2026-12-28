@@ -26,7 +26,7 @@ class Block extends BaseBlock {
 			'h' . (int) ( $attributes['level'] ?? 1 ),
 			esc_attr( $this->getClasses( $attributes ) . ' surecart-block upsell-title' ),
 			esc_attr( $this->getStyles( $attributes ) ),
-			wp_kses_post( $upsell->metadata->title ?? __( "Wait! Here's an exclusive offer for you.", 'surecart' ) )
+			wp_kses_post( $upsell->title ?? __( "Wait! Here's an exclusive offer for you.", 'surecart' ) )
 		);
 	}
 }

@@ -394,10 +394,16 @@ class SubscriptionController extends BaseController {
 	/**
 	 * Confirm the ad_hoc amount.
 	 *
-	 * @return void
+	 * @return string
 	 */
 	public function confirm_amount() {
 		$price = Price::find( $this->getParam( 'price_id' ) );
+
+		// a refused or missing price must not render.
+		if ( is_wp_error( $price ) || empty( $price->id ) ) {
+			return $this->notFound();
+		}
+
 		ob_start();
 		?>
 
@@ -453,13 +459,19 @@ class SubscriptionController extends BaseController {
 	/**
 	 * Confirm the product variation.
 	 *
-	 * @return void
+	 * @return string
 	 */
 	public function confirm_variation() {
-		$price = Price::find( $this->getParam( 'price_id' ) );
-		$id    = $this->getId();
+		$id = $this->getId();
 
 		if ( ! $id ) {
+			return $this->notFound();
+		}
+
+		$price = Price::find( $this->getParam( 'price_id' ) );
+
+		// without a product, Product::find() below would fetch the whole products collection.
+		if ( is_wp_error( $price ) || empty( $price->product ) ) {
 			return $this->notFound();
 		}
 

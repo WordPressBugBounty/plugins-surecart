@@ -91,6 +91,6 @@ class Bump extends Model {
 	 * @return string
 	 */
 	public function getRenderedDescriptionAttribute() {
-		return ! empty( $this->metadata->description ) ? wp_kses_post( wpautop( $this->metadata->description ) ) : '';
+		return ! empty( $this->description ) ? wp_kses_post( wpautop( $this->description ) ) : '';
 	}
 }

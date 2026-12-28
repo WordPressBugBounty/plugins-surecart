@@ -318,6 +318,12 @@ class RequestService {
 			unset( $args['query'] );
 		}
 
+		// esc_url_raw() strips chars like "^" and "\", so ".^." only becomes ".." here. Check what is actually sent.
+		$url = esc_url_raw( $url );
+		if ( ! $this->isAllowedUrl( $url ) ) {
+			return new \WP_Error( 'invalid_endpoint', __( 'Invalid endpoint.', 'surecart' ), [ 'status' => 400 ] );
+		}
+
 		// json encode body.
 		if ( ! empty( $args['body'] ) ) {
 			if ( 'application/json' === $args['headers']['Content-Type'] ) {
@@ -379,7 +385,48 @@ class RequestService {
 	}
 
 	/**
+	 * Is this escaped url safe to send to the API?
+	 *
+	 * It must stay under the API base url, and its path, once percent-decoded,
+	 * must hold only plain path characters and no dot segments (WP Requests resolves them).
+	 *
+	 * @param string $url The escaped url.
+	 *
+	 * @return bool
+	 */
+	protected function isAllowedUrl( string $url ): bool {
+		$base = esc_url_raw( trailingslashit( $this->getBaseUrl() ) );
+		if ( '' === $url || '' === $base || 0 !== strpos( $url, $base ) ) {
+			return false;
+		}
+
+		$path = wp_parse_url( $url, PHP_URL_PATH );
+		if ( ! is_string( $path ) || '' === $path ) {
+			return false;
+		}
+
+		// decode until stable so double-encoded dots can't slip through.
+		for ( $i = 0; $i < 5; $i++ ) {
+			$decoded = rawurldecode( $path );
+			if ( $decoded === $path ) {
+				break;
+			}
+			$path = $decoded;
+		}
+
+		// still encoded after that many passes: not a real id.
+		if ( rawurldecode( $path ) !== $path ) {
+			return false;
+		}
+
+		// only plain path characters (no "^", backslash, "?", "#", spaces or control chars), and no dot segments.
+		return preg_match( '~^[A-Za-z0-9._\~!$&\'()*+,;=:@/\x80-\xff-]*$~', $path ) && ! preg_match( '~(^|/)\.{1,2}(/|$)~', $path );
+	}
+
+	/**
 	 * Make the remote request.
+	 *
+	 * The url is already escaped and checked by makeUncachedRequest(); esc_url_raw() leaves it unchanged.
 	 *
 	 * @param string $url The url to request.
 	 * @param array  $args The args to pass to the request.

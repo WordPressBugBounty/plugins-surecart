@@ -206,7 +206,7 @@ class AutoFeesListTable extends ListTable {
 		ob_start();
 		?>
 		<a href="<?php echo esc_url_raw( \SureCart::getUrl()->edit( 'auto-fee', $auto_fees->id ) ); ?>">
-			<?php echo esc_html( $auto_fees->metadata->internal_name ?? '' ); ?>
+			<?php echo esc_html( $auto_fees->internal_name ?? '' ); ?>
 		</a>
 		<?php echo wp_kses_post( $this->getRowActions( $auto_fees ) ); ?>
 

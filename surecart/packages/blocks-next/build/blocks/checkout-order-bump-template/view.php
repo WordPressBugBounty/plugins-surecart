@@ -86,7 +86,7 @@ $card_classic_attrs = get_block_wrapper_attributes(
 				<?php echo $amount_row; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup built above. ?>
 			</div>
 		</div>
-		<div class="sc-order-bump__footer" data-wp-bind--hidden="!context.bump.metadata.description" hidden>
+		<div class="sc-order-bump__footer" data-wp-bind--hidden="!context.bump.description" hidden>
 			<hr class="sc-order-bump__divider" />
 			<div class="sc-order-bump__product">
 				<?php echo $parts['image'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- routed leaf markup. ?>
@@ -94,12 +94,12 @@ $card_classic_attrs = get_block_wrapper_attributes(
 					<?php // Only when the CTA takes the title slot above. ?>
 					<div
 						class="sc-order-bump__product-title"
-						data-wp-bind--hidden="!context.bump.metadata.cta"
+						data-wp-bind--hidden="!context.bump.cta"
 						data-wp-text="state.bumpTitle"
 						hidden
 					></div>
 					<div class="sc-order-bump__product-description">
-						<span data-wp-bind--innerHTML="context.bump.rendered_description"></span>
+						<span data-wp-watch="callbacks.renderBumpDescription"></span>
 					</div>
 				</div>
 			</div>

@@ -3,8 +3,8 @@ $wrapper_attrs = get_block_wrapper_attributes( array( 'class' => 'sc-order-bump_
 ?>
 <div
 	<?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>
-	data-wp-bind--hidden="!context.bump.metadata.description"
+	data-wp-bind--hidden="!context.bump.description"
 	hidden
 >
-	<span data-wp-bind--innerHTML="context.bump.rendered_description"></span>
+	<span data-wp-watch="callbacks.renderBumpDescription"></span>
 </div>

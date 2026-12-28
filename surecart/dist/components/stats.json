@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T18:28:25",
+  "timestamp": "2026-12-28T18:53:34",
   "compiler": {
     "name": "node",
     "version": "16.20.2"
@@ -3681,14 +3681,14 @@
           "./dist/surecart/p-7b750012.entry.js.map",
           "./dist/surecart/p-7c39f03e.js",
           "./dist/surecart/p-7c39f03e.js.map",
-          "./dist/surecart/p-7c3b240a.entry.js",
-          "./dist/surecart/p-7c3b240a.entry.js.map",
           "./dist/surecart/p-7ece28f6.js",
           "./dist/surecart/p-7ece28f6.js.map",
           "./dist/surecart/p-7f01a36e.js",
           "./dist/surecart/p-7f01a36e.js.map",
           "./dist/surecart/p-804f63f2.entry.js",
           "./dist/surecart/p-804f63f2.entry.js.map",
+          "./dist/surecart/p-807660fa.entry.js",
+          "./dist/surecart/p-807660fa.entry.js.map",
           "./dist/surecart/p-80fce28d.entry.js",
           "./dist/surecart/p-80fce28d.entry.js.map",
           "./dist/surecart/p-830ab1a3.js",
@@ -4147,14 +4147,14 @@
           "./www/build/p-7b750012.entry.js.map",
           "./www/build/p-7c39f03e.js",
           "./www/build/p-7c39f03e.js.map",
-          "./www/build/p-7c3b240a.entry.js",
-          "./www/build/p-7c3b240a.entry.js.map",
           "./www/build/p-7ece28f6.js",
           "./www/build/p-7ece28f6.js.map",
           "./www/build/p-7f01a36e.js",
           "./www/build/p-7f01a36e.js.map",
           "./www/build/p-804f63f2.entry.js",
           "./www/build/p-804f63f2.entry.js.map",
+          "./www/build/p-807660fa.entry.js",
+          "./www/build/p-807660fa.entry.js.map",
           "./www/build/p-80fce28d.entry.js",
           "./www/build/p-80fce28d.entry.js.map",
           "./www/build/p-830ab1a3.js",
@@ -7040,8 +7040,8 @@
           "sc-radio-group",
           "sc-shipping-choices"
         ],
-        "bundleId": "p-7c3b240a",
-        "fileName": "p-7c3b240a.entry.js",
+        "bundleId": "p-807660fa",
+        "fileName": "p-807660fa.entry.js",
         "imports": [
           "p-9add63ef.js",
           "p-e2e1fe1f.js",
@@ -7071,7 +7071,7 @@
           "p-171dcb9e.js",
           "p-e8cd31cf.js"
         ],
-        "originalByteSize": 76534
+        "originalByteSize": 76054
       },
       {
         "key": "sc-payment-method-choice.sc-payment-selected.entry",
@@ -10318,7 +10318,7 @@
           "util-0b1dee9b.js",
           "store-ea636731.js"
         ],
-        "originalByteSize": 76700
+        "originalByteSize": 76220
       },
       {
         "key": "sc-payment-method-choice.sc-payment-selected.entry",
@@ -13567,7 +13567,7 @@
           "util-65825c33.js",
           "store-5cd165ea.js"
         ],
-        "originalByteSize": 78692
+        "originalByteSize": 78212
       },
       {
         "key": "sc-payment-method-choice.sc-payment-selected.entry",

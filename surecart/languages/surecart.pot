@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SureCart 5.0.2\n"
+"Project-Id-Version: SureCart 5.0.3\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T18:34:35+00:00\n"
+"POT-Creation-Date: 2026-12-28T18:56:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 
@@ -2545,7 +2545,7 @@ msgid "This site is already connected to a different store."
 msgstr ""
 
 #: src/Account/AccountService.php:137
-#: src/Request/RequestService.php:366
+#: src/Request/RequestService.php:372
 msgid "Invalid API token."
 msgstr ""
 
@@ -4235,7 +4235,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/Product.php:128
 #: src/Support/Errors/Translations/attributes.php:14
 #: affiliation-payouts/list/fields/index.js:98
-#: auto-fees/modules/Details.js:170
+#: auto-fees/modules/Details.js:175
 #: checkouts/modules/Price.js:252
 #: components/data-tables/charges-data-table/ChargeDetails.js:73
 #: coupons/modules/Types.js:32
@@ -4529,7 +4529,7 @@ msgstr ""
 #: upsell-funnels/components/SelectTemplate/index.js:117
 #: upsell-funnels/components/SelectTemplatePart/index.js:117
 #: upsell-funnels/list/actions/index.js:38
-#: upsell-funnels/modules/Upsell/EditUpsell.js:98
+#: upsell-funnels/modules/Upsell/EditUpsell.js:105
 #: Blocks/CheckoutForm/components/ProductChoice.js:141
 msgid "Edit"
 msgstr ""
@@ -4676,9 +4676,9 @@ msgstr ""
 #: web/buy-template.php:66
 #: affiliation-requests/list/fields/index.js:32
 #: affiliations/list/fields/index.js:39
-#: auto-fees/CreateAutoFee.js:234
+#: auto-fees/CreateAutoFee.js:232
 #: auto-fees/list/fields/index.js:57
-#: auto-fees/modules/Details.js:85
+#: auto-fees/modules/Details.js:90
 #: bumps/list/fields/index.js:69
 #: bumps/modules/Name.js:7
 #: coupons/list/fields/index.js:45
@@ -4954,9 +4954,9 @@ msgid "Search Dynamic Prices"
 msgstr ""
 
 #: src/Controllers/Admin/AutoFees/AutoFeesListTable.php:109
-#: auto-fees/CreateAutoFee.js:247
+#: auto-fees/CreateAutoFee.js:245
 #: auto-fees/list/fields/index.js:79
-#: auto-fees/modules/Details.js:95
+#: auto-fees/modules/Details.js:100
 #: Blocks/Dashboard/WordPressAccount/edit.js:54
 #: src/blocks/customer-account-form/controller.php:12
 #: src/blocks/customer-account-form/edit.js:18
@@ -5044,7 +5044,7 @@ msgstr ""
 #: abandoned-checkouts/modules/Coupon.js:28
 #: affiliations/modules/Promotions.js:61
 #: auto-fees/list/fields/index.js:129
-#: auto-fees/modules/Details.js:115
+#: auto-fees/modules/Details.js:120
 #: auto-fees/modules/Rules.js:182
 #: bumps/modules/Discount.js:34
 #: coupons/list/fields/index.js:111
@@ -5054,7 +5054,7 @@ msgstr ""
 #: products/modules/Prices/Price/Header.js:57
 #: settings/subscription-preservation/Reason.js:69
 #: subscriptions/show/modules/CurrentPlan.js:186
-#: upsell-funnels/modules/Upsell/EditUpsell.js:154
+#: upsell-funnels/modules/Upsell/EditUpsell.js:156
 #: Blocks/SessionDetail/edit.js:57
 #: src/blocks/cart-coupon/view.php:27
 #: src/blocks/checkout-coupon/view.php:30
@@ -5072,7 +5072,7 @@ msgstr ""
 #: src/Controllers/Admin/AutoFees/AutoFeesListTable.php:242
 #: customer-dashboard/checkout-summary.php:28
 #: auto-fees/list/fields/index.js:130
-#: auto-fees/modules/Details.js:119
+#: auto-fees/modules/Details.js:124
 #: auto-fees/modules/Rules.js:183
 #: checkouts/modules/Price.js:220
 #: invoices/modules/Price.js:222
@@ -5431,11 +5431,11 @@ msgstr ""
 #: Blocks/Dashboard/CustomerSubscriptions/Block.php:79
 #: Controllers/SubscriptionController.php:198
 #: Controllers/SubscriptionController.php:327
-#: Controllers/SubscriptionController.php:424
-#: Controllers/SubscriptionController.php:510
-#: Controllers/SubscriptionController.php:569
-#: Controllers/SubscriptionController.php:632
-#: Controllers/SubscriptionController.php:704
+#: Controllers/SubscriptionController.php:430
+#: Controllers/SubscriptionController.php:522
+#: Controllers/SubscriptionController.php:581
+#: Controllers/SubscriptionController.php:644
+#: Controllers/SubscriptionController.php:716
 #: sc-upcoming-invoice.js:188
 msgid "Plan"
 msgstr ""
@@ -5813,11 +5813,11 @@ msgstr ""
 #: Controllers/SubscriptionController.php:127
 #: Controllers/SubscriptionController.php:179
 #: Controllers/SubscriptionController.php:294
-#: Controllers/SubscriptionController.php:407
-#: Controllers/SubscriptionController.php:493
-#: Controllers/SubscriptionController.php:552
-#: Controllers/SubscriptionController.php:629
-#: Controllers/SubscriptionController.php:701
+#: Controllers/SubscriptionController.php:413
+#: Controllers/SubscriptionController.php:505
+#: Controllers/SubscriptionController.php:564
+#: Controllers/SubscriptionController.php:641
+#: Controllers/SubscriptionController.php:713
 #: Controllers/UserController.php:70
 #: Blocks/Dashboard/CustomerDashboard/edit.js:22
 #: Blocks/Dashboard/CustomerDashboard/edit.js:171
@@ -6847,7 +6847,11 @@ msgstr ""
 msgid "Please choose a payment method."
 msgstr ""
 
-#: src/Controllers/Rest/CheckoutsController.php:610
+#: src/Controllers/Rest/CheckoutsController.php:367
+msgid "This checkout can no longer be changed."
+msgstr ""
+
+#: src/Controllers/Rest/CheckoutsController.php:654
 msgid "Spam check failed. Please try again."
 msgstr ""
 
@@ -7215,7 +7219,7 @@ msgstr ""
 #: components/data-tables/charges-data-table/ChargeDetails.js:82
 #: store/add-entities.js:262
 #: subscriptions/edit/modules/PaymentMethod/index.js:50
-#: Controllers/SubscriptionController.php:710
+#: Controllers/SubscriptionController.php:722
 #: sc-order.js:209
 msgid "Payment Method"
 msgstr ""
@@ -8429,7 +8433,7 @@ msgstr ""
 #: upsell-funnels/components/SelectTemplate/create-modal.js:97
 #: upsell-funnels/components/SelectTemplatePart/create-modal.js:103
 #: upsell-funnels/CreateFunnel.js:87
-#: upsell-funnels/modules/Upsell/EditUpsell.js:99
+#: upsell-funnels/modules/Upsell/EditUpsell.js:106
 #: Blocks/CheckoutForm/components/PriceSelector.js:82
 #: Blocks/Form/components/Setup.js:52
 #: src/blocks/saved-items-new-list/controller.php:3
@@ -8440,7 +8444,7 @@ msgstr ""
 
 #: src/Integrations/Bricks/BricksDynamicDataService.php:58
 #: src/Integrations/Elementor/DynamicTags/Price.php:30
-#: upsell-funnels/modules/Upsell/EditUpsell.js:149
+#: upsell-funnels/modules/Upsell/EditUpsell.js:151
 #: sc-product-selected-price.js:72
 msgid "Product price"
 msgstr ""
@@ -8995,7 +8999,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/PriceChoiceTemplate.php:104
 #: src/Integrations/Bricks/Elements/PriceChooser.php:128
 #: src/Integrations/Bricks/Elements/Product.php:227
-#: auto-fees/modules/Details.js:83
+#: auto-fees/modules/Details.js:88
 #: product-collections/modules/Details.js:13
 #: product-groups/modules/Details.js:14
 #: products/modules/Details.js:10
@@ -9041,7 +9045,7 @@ msgstr ""
 #: Blocks/LogoutButton/edit.js:33
 #: Blocks/Name/edit.js:40
 #: Blocks/NameYourPrice/edit.js:52
-#: Blocks/OrderBumps/edit.js:66
+#: Blocks/OrderBumps/edit.js:61
 #: Blocks/Password/components/Inspector.js:27
 #: Blocks/Password/edit.js:68
 #: Blocks/Payment/components/Inspector.js:24
@@ -9377,7 +9381,7 @@ msgstr ""
 #: src/Integrations/Bricks/Elements/ProductQuickAddButton.php:71
 #: src/Integrations/Elementor/Widgets/ProductQuickAddButton.php:93
 #: settings/mcp/connect/clients.js:338
-#: upsell-funnels/modules/Upsell/EditUpsell.js:169
+#: upsell-funnels/modules/Upsell/EditUpsell.js:171
 #: src/blocks/product-quick-view-button/design.js:16
 #: src/blocks/product-review-add-button/design.js:24
 msgid "Design"
@@ -10231,7 +10235,7 @@ msgid "You can create multiple single product templates, and assign each to diff
 msgstr ""
 
 #: src/Integrations/Elementor/DynamicTags/Price.php:60
-#: auto-fees/modules/Details.js:105
+#: auto-fees/modules/Details.js:110
 #: auto-fees/utils/constants.js:38
 msgid "Price Type"
 msgstr ""
@@ -11501,7 +11505,11 @@ msgid_plural "%d Days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Models/Customer.php:171
+#: src/Models/Customer.php:138
+msgid "Invalid media."
+msgstr ""
+
+#: src/Models/Customer.php:176
 msgid "No customer ID or email provided."
 msgstr ""
 
@@ -12019,6 +12027,7 @@ msgid "SureCart Customer"
 msgstr ""
 
 #: src/Request/RequestService.php:216
+#: src/Request/RequestService.php:324
 msgid "Invalid endpoint."
 msgstr ""
 
@@ -12484,7 +12493,7 @@ msgstr ""
 #: src/Rest/BumpRestServiceProvider.php:134
 #: bumps/CreateBump.js:67
 #: bumps/modules/Name.js:11
-#: upsell-funnels/modules/Upsell/EditUpsell.js:175
+#: upsell-funnels/modules/Upsell/EditUpsell.js:177
 msgid "This is shown to the customer on invoices and line items."
 msgstr ""
 
@@ -12502,16 +12511,20 @@ msgid "The UUID of the price."
 msgstr ""
 
 #: src/Rest/BumpRestServiceProvider.php:154
-#: src/Rest/PriceRestServiceProvider.php:73
-#: src/Rest/ProductCollectionsRestServiceProvider.php:59
-#: src/Rest/ProductGroupsRestServiceProvider.php:64
-#: src/Rest/UpsellRestServiceProvider.php:151
-#: src/Rest/VariantsRestServiceProvider.php:86
-msgid "Set of key-value pairs for custom data."
+msgid "Custom call to action shown to the customer."
 msgstr ""
 
 #: src/Rest/BumpRestServiceProvider.php:159
 msgid "Offer description."
+msgstr ""
+
+#: src/Rest/BumpRestServiceProvider.php:165
+#: src/Rest/PriceRestServiceProvider.php:73
+#: src/Rest/ProductCollectionsRestServiceProvider.php:59
+#: src/Rest/ProductGroupsRestServiceProvider.php:64
+#: src/Rest/UpsellRestServiceProvider.php:156
+#: src/Rest/VariantsRestServiceProvider.php:86
+msgid "Set of key-value pairs for custom data."
 msgstr ""
 
 #: src/Rest/CheckEmailRestServiceProvider.php:66
@@ -12626,7 +12639,7 @@ msgstr ""
 msgid "Dry run the sync."
 msgstr ""
 
-#: src/Rest/CustomerRestServiceProvider.php:189
+#: src/Rest/CustomerRestServiceProvider.php:190
 msgid "You must be logged in to access your customer record."
 msgstr ""
 
@@ -13204,7 +13217,11 @@ msgstr ""
 msgid "The product group ids that filter this upsell."
 msgstr ""
 
-#: src/Rest/UpsellRestServiceProvider.php:169
+#: src/Rest/UpsellRestServiceProvider.php:151
+msgid "The title shown on the upsell page."
+msgstr ""
+
+#: src/Rest/UpsellRestServiceProvider.php:174
 msgid "Only return upsells for these upsell funnels."
 msgstr ""
 
@@ -13434,7 +13451,7 @@ msgid "Your payment was successful. A receipt is on its way to your inbox."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:148
-#: auto-fees/CreateAutoFee.js:227
+#: auto-fees/CreateAutoFee.js:225
 #: onboarding/complete-site/CompleteSiteBrowser.js:175
 #: onboarding/steps/Details.js:118
 #: onboarding/steps/StoreDetails.js:120
@@ -13801,7 +13818,7 @@ msgid "An error occurred."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:232
-#: src/scripts/checkout-form/index.js:1195
+#: src/scripts/checkout-form/index.js:1205
 #: sc-session-provider2.js:457
 msgid "Some products in your order were outdated and have been updated. Please review your order summary before proceeding to payment."
 msgstr ""
@@ -17675,7 +17692,7 @@ msgstr[1] ""
 #: affiliation-referrals/CreateAffiliationReferral.js:83
 #: affiliation-requests/CreateAffiliationRequest.js:83
 #: affiliations/modules/EditAffiliate.js:164
-#: auto-fees/CreateAutoFee.js:219
+#: auto-fees/CreateAutoFee.js:217
 #: bumps/CreateBump.js:111
 #: bumps/modules/NewCondition.js:169
 #: bundles/CreateBundle.js:102
@@ -17795,8 +17812,8 @@ msgstr[1] ""
 #: upsell-funnels/components/SelectTemplatePart/create-modal.js:94
 #: upsell-funnels/CreateFunnel.js:98
 #: upsell-funnels/modules/NewCondition.js:171
-#: upsell-funnels/modules/Upsell/EditUpsell.js:207
-#: Controllers/SubscriptionController.php:635
+#: upsell-funnels/modules/Upsell/EditUpsell.js:209
+#: Controllers/SubscriptionController.php:647
 #: Blocks/BuyButton/Placeholder.js:57
 #: Blocks/CheckoutForm/components/Empty.js:112
 #: Blocks/CheckoutForm/components/Empty.js:153
@@ -18751,8 +18768,8 @@ msgstr ""
 #: web/buy-template.php:71
 #: settings/learn/components/LearnSection.js:164
 #: Blocks/OrderBumps/Block.php:23
-#: Blocks/OrderBumps/edit.js:68
-#: Blocks/OrderBumps/edit.js:99
+#: Blocks/OrderBumps/edit.js:63
+#: Blocks/OrderBumps/edit.js:94
 #: src/blocks/checkout-order-bumps/view.php:7
 #: src/blocks/checkout-order-bumps/edit.js:49
 #: src/blocks/checkout-order-bumps/edit.js:101
@@ -19229,7 +19246,7 @@ msgstr ""
 #: licenses/modules/Activations/index.js:65
 #: onboarding/complete-site/ImportProgress.js:115
 #: orders/modules/Fulfillment/components/AddTracking.js:55
-#: orders/modules/Fulfillment/components/StatusDropdown.js:64
+#: orders/modules/Fulfillment/components/StatusDropdown.js:65
 #: orders/modules/Fulfillment/Fulfilled.js:70
 #: orders/modules/Fulfillment/Fulfilled.js:102
 #: orders/Order.js:278
@@ -20252,40 +20269,40 @@ msgstr ""
 msgid "Automatically discount or add fees at checkout based on rules you define."
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:181
+#: auto-fees/CreateAutoFee.js:179
 msgid "Could not create dynamic price. Please try again."
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:203
+#: auto-fees/CreateAutoFee.js:201
 msgid "Create new dynamic price"
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:235
-#: auto-fees/modules/Details.js:86
+#: auto-fees/CreateAutoFee.js:233
+#: auto-fees/modules/Details.js:91
 msgid "This is the internal name for your dynamic price. This is not visible to the customer."
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:248
+#: auto-fees/CreateAutoFee.js:246
 msgid "A friendly name for your dynamic price. This will be displayed to the customer. This should be unique."
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:270
+#: auto-fees/CreateAutoFee.js:268
 msgid "Recipe"
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:367
+#: auto-fees/CreateAutoFee.js:365
 msgid "Applies to"
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:377
+#: auto-fees/CreateAutoFee.js:375
 msgid "Choose where the dynamic price applies to"
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:456
+#: auto-fees/CreateAutoFee.js:454
 msgid "When to apply"
 msgstr ""
 
-#: auto-fees/CreateAutoFee.js:466
+#: auto-fees/CreateAutoFee.js:464
 msgid "Choose when the dynamic price should be applied"
 msgstr ""
 
@@ -20435,33 +20452,33 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: auto-fees/modules/Details.js:96
+#: auto-fees/modules/Details.js:101
 msgid "A friendly name for your dynamic price. This will be displayed to the customer."
 msgstr ""
 
-#: auto-fees/modules/Details.js:106
+#: auto-fees/modules/Details.js:111
 msgid "Select whether you want to give a discount or charge a fee."
 msgstr ""
 
-#: auto-fees/modules/Details.js:132
+#: auto-fees/modules/Details.js:137
 msgid "Apply As"
 msgstr ""
 
-#: auto-fees/modules/Details.js:133
+#: auto-fees/modules/Details.js:138
 msgid "Choose between a percentage or a fixed amount."
 msgstr ""
 
-#: auto-fees/modules/Details.js:142
+#: auto-fees/modules/Details.js:147
 #: bumps/modules/Discount.js:49
 #: components/affiliates/commission/CommissionStructure.js:47
 msgid "Percentage"
 msgstr ""
 
-#: auto-fees/modules/Details.js:146
+#: auto-fees/modules/Details.js:151
 msgid "Fixed Amount"
 msgstr ""
 
-#: auto-fees/modules/Details.js:159
+#: auto-fees/modules/Details.js:164
 msgid "Percent"
 msgstr ""
 
@@ -20976,8 +20993,8 @@ msgstr ""
 #: bumps/CreateBump.js:66
 #: bumps/modules/Name.js:9
 #: Blocks/OrderBumps/edit.js:17
-#: Blocks/OrderBumps/edit.js:36
-#: Blocks/OrderBumps/edit.js:40
+#: Blocks/OrderBumps/edit.js:31
+#: Blocks/OrderBumps/edit.js:35
 #: src/blocks/cart-order-bump-title/edit.js:9
 msgid "Bump Name"
 msgstr ""
@@ -22133,7 +22150,7 @@ msgstr ""
 #: reviews/modules/Details.js:37
 #: settings/subscription-preservation/PreservationSettings.js:221
 #: settings/subscription-preservation/PreservationSettings.js:268
-#: upsell-funnels/modules/Upsell/EditUpsell.js:126
+#: upsell-funnels/modules/Upsell/EditUpsell.js:133
 #: Blocks/Card/edit.js:34
 #: Blocks/Dashboard/CustomerBillingDetails/edit.js:24
 #: Blocks/Dashboard/CustomerBillingDetails/edit.js:37
@@ -22283,7 +22300,7 @@ msgstr ""
 
 #: components/unsaved-changes-warning/index.js:40
 #: templates/UpdateModel/UnsavedChangesWarning.js:38
-#: upsell-funnels/modules/Upsell/EditUpsell.js:72
+#: upsell-funnels/modules/Upsell/EditUpsell.js:79
 msgid "You have unsaved changes. If you proceed, they will be lost."
 msgstr ""
 
@@ -23218,8 +23235,8 @@ msgstr ""
 #: subscriptions/show/modules/modals/ForceCancelModal.js:71
 #: subscriptions/show/modules/modals/PayOffSubscriptionModal.js:52
 #: subscriptions/show/modules/modals/RetryPaymentModal.js:75
-#: Controllers/SubscriptionController.php:572
-#: Controllers/SubscriptionController.php:707
+#: Controllers/SubscriptionController.php:584
+#: Controllers/SubscriptionController.php:719
 #: src/blocks/customer-subscription-change/controller.php:183
 #: src/blocks/customer-subscription-change/edit.js:42
 #: sc-upcoming-invoice.js:236
@@ -24290,17 +24307,17 @@ msgid "Dispute"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/AddTracking.js:76
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:104
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:106
 msgid "Edit Tracking"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/AddTracking.js:77
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:99
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:101
 msgid "Add Tracking"
 msgstr ""
 
 #: orders/modules/Fulfillment/components/AddTracking.js:102
-#: orders/modules/Fulfillment/components/StatusDropdown.js:142
+#: orders/modules/Fulfillment/components/StatusDropdown.js:143
 msgid "Send notification"
 msgstr ""
 
@@ -24634,25 +24651,25 @@ msgstr ""
 msgid "Cancel Fulfillment"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:67
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:69
 msgid "Void the shipping label first to enable cancellation"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:92
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:94
 #: orders/modules/Fulfillment/Fulfilled.js:134
 msgid "Void Label"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:114
 #: orders/modules/Fulfillment/components/FulfilledCardActions.js:116
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:118
 msgid "View Shipment"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:117
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:119
 msgid "Edit Shipment"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/FulfilledCardActions.js:128
+#: orders/modules/Fulfillment/components/FulfilledCardActions.js:130
 msgid "Print Label"
 msgstr ""
 
@@ -25075,11 +25092,11 @@ msgstr ""
 msgid "Shipping date"
 msgstr ""
 
-#: orders/modules/Fulfillment/components/StatusDropdown.js:57
+#: orders/modules/Fulfillment/components/StatusDropdown.js:58
 msgid "Status updated."
 msgstr ""
 
-#: orders/modules/Fulfillment/components/StatusDropdown.js:81
+#: orders/modules/Fulfillment/components/StatusDropdown.js:82
 msgid "No Shipping Required"
 msgstr ""
 
@@ -35003,7 +35020,7 @@ msgid "Internal upsell funnel name. This is not visible to customers."
 msgstr ""
 
 #: upsell-funnels/modules/Funnel.js:40
-#: upsell-funnels/modules/Upsell/EditUpsell.js:100
+#: upsell-funnels/modules/Upsell/EditUpsell.js:107
 msgid "Offer"
 msgstr ""
 
@@ -35129,35 +35146,35 @@ msgid "Bundle Discount"
 msgstr ""
 
 #. Translators: %1s is the action (Create or Edit), %2s is the type of upsell (Offer, Initial Offer, Accept Offer, Decline Offer)
-#: upsell-funnels/modules/Upsell/EditUpsell.js:96
+#: upsell-funnels/modules/Upsell/EditUpsell.js:103
 msgid "%1s %2s"
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:128
+#: upsell-funnels/modules/Upsell/EditUpsell.js:135
 msgid "This is shown on the upsell page."
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:132
+#: upsell-funnels/modules/Upsell/EditUpsell.js:139
 msgid "i.e. An exclusive offer, just for you."
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:158
+#: upsell-funnels/modules/Upsell/EditUpsell.js:160
 msgid "Behavior"
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:174
+#: upsell-funnels/modules/Upsell/EditUpsell.js:176
 msgid "Statement label"
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:179
+#: upsell-funnels/modules/Upsell/EditUpsell.js:181
 msgid "I.E. Bundle Discount"
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:197
+#: upsell-funnels/modules/Upsell/EditUpsell.js:199
 msgid "Update Offer"
 msgstr ""
 
-#: upsell-funnels/modules/Upsell/EditUpsell.js:198
+#: upsell-funnels/modules/Upsell/EditUpsell.js:200
 msgid "Create Offer"
 msgstr ""
 
@@ -35410,7 +35427,7 @@ msgid "Donation Amount"
 msgstr ""
 
 #: Blocks/NameYourPrice/Block.php:23
-#: Controllers/SubscriptionController.php:438
+#: Controllers/SubscriptionController.php:444
 #: Blocks/NameYourPrice/edit.js:54
 #: Blocks/NameYourPrice/edit.js:100
 #: src/blocks/customer-subscription-change/view.php:41
@@ -35616,21 +35633,21 @@ msgstr ""
 msgid "By updating or canceling your plan, you agree to the <a href=\"%1$1s\" target=\"_blank\">%2$2s</a>"
 msgstr ""
 
-#: Controllers/SubscriptionController.php:427
+#: Controllers/SubscriptionController.php:433
 msgid "Enter Amount"
 msgstr ""
 
-#: Controllers/SubscriptionController.php:513
+#: Controllers/SubscriptionController.php:525
 msgid "Choose Variation"
 msgstr ""
 
-#: Controllers/SubscriptionController.php:524
+#: Controllers/SubscriptionController.php:536
 #: src/blocks/customer-subscription-change/view.php:22
 #: src/blocks/customer-subscription-change/view.php:25
 msgid "Choose a Variation"
 msgstr ""
 
-#: Controllers/SubscriptionController.php:588
+#: Controllers/SubscriptionController.php:600
 #: src/blocks/customer-subscription-change/view.php:71
 #: src/blocks/customer-subscription-change/edit.js:17
 #: sc-upcoming-invoice.js:236
@@ -35698,7 +35715,7 @@ msgstr ""
 #: Blocks/Name/components/Inspector.js:14
 #: Blocks/Name/edit.js:27
 #: Blocks/NameYourPrice/edit.js:39
-#: Blocks/OrderBumps/edit.js:61
+#: Blocks/OrderBumps/edit.js:56
 #: Blocks/OrderConfirmationCustomer/edit.js:22
 #: Blocks/Password/components/Inspector.js:13
 #: Blocks/Password/edit.js:55
@@ -36685,24 +36702,24 @@ msgstr ""
 msgid "Show Currency Code"
 msgstr ""
 
+#: Blocks/OrderBumps/edit.js:22
 #: Blocks/OrderBumps/edit.js:23
-#: Blocks/OrderBumps/edit.js:28
 #: src/blocks/cart-order-bump-description/edit.js:12
 msgid "Order bump description will appear here..."
 msgstr ""
 
-#: Blocks/OrderBumps/edit.js:75
+#: Blocks/OrderBumps/edit.js:70
 #: Blocks/PriceChoice/edit.js:101
 msgid "Show control"
 msgstr ""
 
-#: Blocks/OrderBumps/edit.js:85
+#: Blocks/OrderBumps/edit.js:80
 #: src/blocks/cart-order-bumps/edit.js:30
 #: src/blocks/checkout-order-bumps/edit.js:75
 msgid "Hide added items"
 msgstr ""
 
-#: Blocks/OrderBumps/edit.js:86
+#: Blocks/OrderBumps/edit.js:81
 #: src/blocks/cart-order-bumps/edit.js:31
 #: src/blocks/checkout-order-bumps/edit.js:76
 msgid "When enabled, items already added to cart will be hidden from the recommendations."

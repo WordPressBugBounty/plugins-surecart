@@ -170,7 +170,7 @@ class LineItem extends Model {
 		}
 
 		$swapped = \SureCart::request(
-			$this->endpoint . '/' . $this->id . '/swap',
+			$this->endpoint . '/' . rawurlencode( (string) $this->id ) . '/swap',
 			[
 				'method' => 'PATCH',
 				'query'  => $this->query,
@@ -209,7 +209,7 @@ class LineItem extends Model {
 		}
 
 		$unswapped = \SureCart::request(
-			$this->endpoint . '/' . $this->id . '/unswap',
+			$this->endpoint . '/' . rawurlencode( (string) $this->id ) . '/unswap',
 			[
 				'method' => 'PATCH',
 				'query'  => $this->query,

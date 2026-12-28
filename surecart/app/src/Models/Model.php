@@ -659,7 +659,8 @@ abstract class Model implements ArrayAccess, JsonSerializable, Arrayable, Object
 	protected function prepareRequest( $args, $endpoint = '' ) {
 		// Create the endpoint.
 		if ( ! $endpoint ) {
-			$endpoint = ! empty( $args['id'] ) ? $this->endpoint . '/' . $args['id'] : $this->endpoint;
+			// encode so an id can't add path segments.
+			$endpoint = ! empty( $args['id'] ) ? $this->endpoint . '/' . rawurlencode( (string) $args['id'] ) : $this->endpoint;
 		}
 
 		unset( $args['id'] );

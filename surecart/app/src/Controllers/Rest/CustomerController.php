@@ -92,7 +92,7 @@ class CustomerController extends RestController {
 	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
-	 * @return \SureCart\Models\Media|false
+	 * @return \SureCart\Models\Media|\WP_Error|false
 	 */
 	public function exposeMedia( \WP_REST_Request $request ) {
 		$customer = $this->middleware( new $this->class( $request['id'] ), $request );
@@ -100,7 +100,15 @@ class CustomerController extends RestController {
 			return $customer;
 		}
 
-		return $customer->where( $request->get_query_params() )->exposeMedia( $request['media_id'] );
+		// expose_for is the only param the platform takes here; don't forward anything else.
+		$query = array_filter(
+			[ 'expose_for' => $request->get_query_params()['expose_for'] ?? null ],
+			function ( $value ) {
+				return null !== $value;
+			}
+		);
+
+		return $customer->where( $query )->exposeMedia( $request['media_id'] );
 	}
 
 	/**

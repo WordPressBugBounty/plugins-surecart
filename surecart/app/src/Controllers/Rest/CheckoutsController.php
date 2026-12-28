@@ -303,6 +303,11 @@ class CheckoutsController extends RestController {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function edit( \WP_REST_Request $request ) {
+		$refused = $this->refuseFinishedCheckoutEdit( $request );
+		if ( is_wp_error( $refused ) ) {
+			return $refused;
+		}
+
 		// if we have a password, hash it and set it in a transient.
 		// we need to do this because some processors will redirect and we will lose this form data.
 		// only the buyer's browser may choose it, or anyone with the ID could set the new account's password.
@@ -321,6 +326,45 @@ class CheckoutsController extends RestController {
 		}
 
 		return $response;
+	}
+
+	/**
+	 * Refuse an edit to a finished checkout from anyone but the merchant or the buyer's browser.
+	 *
+	 * The checkout ID is the only credential on this route. With it alone, anyone could change
+	 * the name and email on a paid order, or send a canceled checkout back to a draft, which a
+	 * guest reads in full. The buyer's browser skips the lookup, so the form costs no extra request.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function refuseFinishedCheckoutEdit( \WP_REST_Request $request ) {
+		if ( $this->canActForAnyCustomer() ) {
+			return true;
+		}
+
+		// before the lookup, which puts the ID in a platform path.
+		$invalid = $this->rejectInvalidId( $request );
+		if ( is_wp_error( $invalid ) ) {
+			return $invalid;
+		}
+
+		if ( ( new CheckoutBuyerCookie() )->isPresent( $request['id'] ) ) {
+			return true;
+		}
+
+		// a failed checkout only counts as finished once it has an order.
+		$checkout = Checkout::with( [ 'order' ] )->find( $request['id'] );
+		if ( is_wp_error( $checkout ) ) {
+			return $checkout;
+		}
+
+		if ( ! GuestCheckout::isFinished( $checkout ) ) {
+			return true;
+		}
+
+		return new \WP_Error( 'checkout_finished', esc_html__( 'This checkout can no longer be changed.', 'surecart' ), [ 'status' => 403 ] );
 	}
 
 	/**
