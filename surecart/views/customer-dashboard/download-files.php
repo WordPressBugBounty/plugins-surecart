@@ -18,7 +18,14 @@ if ( empty( $downloads ) || empty( $customer_id ) ) {
 		if ( empty( $media->id ) ) {
 			continue;
 		}
-		$version = $media->release_json->version ?? '';
+		$version     = $media->release_json->version ?? '';
+		$request_key = \SureCart::customerDashboard()->requestKey(
+			[
+				'path'              => add_query_arg( 'expose_for', 60, 'surecart/v1/customers/' . rawurlencode( $customer_id ) . '/expose/' . rawurlencode( $media->id ) ),
+				'method'            => 'GET',
+				'followResponseUrl' => true,
+			]
+		);
 		?>
 		<li
 			class="sc-customer-files__file"
@@ -26,13 +33,8 @@ if ( empty( $downloads ) || empty( $customer_id ) ) {
 			echo wp_kses_data(
 				wp_interactivity_data_wp_context(
 					[
-						'request'           => [
-							'path'   => add_query_arg( 'expose_for', 60, 'surecart/v1/customers/' . rawurlencode( $customer_id ) . '/expose/' . rawurlencode( $media->id ) ),
-							'method' => 'GET',
-						],
-						'followResponseUrl' => true,
-						'busy'              => false,
-						'error'             => '',
+						'busy'  => false,
+						'error' => '',
 					]
 				)
 			);
@@ -49,6 +51,7 @@ if ( empty( $downloads ) || empty( $customer_id ) ) {
 				type="button"
 				class="sc-button sc-button--standard sc-button--default sc-button--small sc-button--has-label sc-button-reset sc-customer-files__download"
 				data-wp-on--click="actions.request"
+				data-sc:key="<?php echo esc_attr( $request_key ); ?>"
 				data-wp-bind--aria-disabled="context.busy"
 				data-wp-class--sc-button--busy="context.busy"
 			><span class="sc-spinner" aria-hidden="true"></span><span class="sc-button__label"><?php esc_html_e( 'Download', 'surecart' ); ?><span class="sc-screen-reader-text"> <?php echo esc_html( $media->filename ?? ( $download->name ?? '' ) ); ?></span></span></button>

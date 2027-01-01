@@ -120,7 +120,6 @@ $context = [
 	'customerId'  => $customer_id,
 	'liveMode'    => $live_mode,
 	'currency'    => \SureCart::account()->currency,
-	'successUrl'  => $success_url,
 	'locale'      => str_replace( '_', '-', determine_locale() ),
 	'selected'    => (string) array_key_first( $options ),
 	'processorId' => $mollie->id ?? '',
@@ -132,6 +131,7 @@ $context = [
 wp_interactivity_state(
 	'surecart/customer-payment-method',
 	[
+		'successUrl'    => $success_url,
 		'isSelected'    => function () {
 			$context = wp_interactivity_get_context();
 			return ( $context['selected'] ?? '' ) === ( $context['processor'] ?? null );

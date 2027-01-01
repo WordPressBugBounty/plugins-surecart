@@ -1,11 +1,11 @@
 import { r as registerInstance, h, F as Fragment, a as getElement } from './index-25e5af33.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
 import { g as getTaxLines, f as formatTaxDisplay, a as formatTaxLineDetail } from './tax-0d5a82ff.js';
 import { p as productNameWithPrice } from './price-39d60d32.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './remove-query-args-938c53ea.js';
 import './currency-eb33deae.js';
 

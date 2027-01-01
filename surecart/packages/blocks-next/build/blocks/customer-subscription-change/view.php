@@ -130,11 +130,23 @@ $hidden_fields = static function ( array $fields ) {
 			</p>
 		</div>
 
-		<div <?php echo wp_kses_data( wp_interactivity_data_wp_context( $request ) ); ?>>
+		<div
+			<?php
+			echo wp_kses_data(
+				wp_interactivity_data_wp_context(
+					[
+						'busy'  => false,
+						'error' => '',
+					]
+				)
+			);
+			?>
+		>
 			<button
 					type="button"
 					class="sc-button sc-button--standard sc-button--primary sc-button--medium sc-button--has-label sc-button-reset"
 					data-wp-on--click="actions.request"
+					data-sc:key="<?php echo esc_attr( $request_key ); ?>"
 					data-wp-bind--aria-disabled="context.busy"
 					data-wp-class--sc-button--busy="context.busy"
 				><span class="sc-spinner" aria-hidden="true"></span><span class="sc-button__label"><?php echo wp_kses( $confirm_text, [ 'strong' => [], 'em' => [] ] ); ?></span></button>

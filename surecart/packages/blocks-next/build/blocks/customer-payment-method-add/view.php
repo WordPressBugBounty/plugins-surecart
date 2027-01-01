@@ -19,7 +19,7 @@ $sc_icon = static fn( $name ) => wp_kses( \SureCart::svg()->get( $name, [ 'class
 >
 	<?php if ( ! empty( $attributes['showTitle'] ) ) : ?>
 		<div class="sc-customer-payment-method-add__header">
-			<h2 class="sc-customer-payment-method-add__title"><?php echo wp_kses_post( $label ); ?></h2>
+			<h2 class="sc-customer-payment-method-add__title"><?php echo wp_kses( $label, [ 'strong' => [], 'em' => [] ] ); ?></h2>
 			<?php echo ! $live_mode ? Markup::badge( __( 'Test Mode', 'surecart' ), 'warning' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>
 	<?php endif; ?>

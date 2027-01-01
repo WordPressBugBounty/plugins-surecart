@@ -143,13 +143,10 @@ class PaymentMethodResource extends AbstractResource {
 				'request'        => fn( $payment_method ) => [
 					'path'   => 'surecart/v1/customers/' . $payment_method->customer->id,
 					'method' => 'PATCH',
-					'data'   => [
-						'default_payment_method'         => $payment_method->id,
-						'cascade_default_payment_method' => false,
-					],
+					'data'   => [ 'default_payment_method' => $payment_method->id ],
 				],
 				'confirm'        => __( 'A default payment method will be used as a fallback in case other payment methods get removed from a subscription.', 'surecart' ),
-				// Shown as a checkbox in the confirm dialog; sent with the request.
+				// Shown as a checkbox in the confirm dialog; sent with the request, unchecked by default.
 				'confirm_toggle' => [
 					'name'        => 'cascade_default_payment_method',
 					'label'       => __( 'Update All Subscriptions', 'surecart' ),

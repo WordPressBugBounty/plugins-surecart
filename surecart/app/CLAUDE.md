@@ -84,6 +84,8 @@ Settings and protocol providers don't derive the cap from the endpoint name. Gat
 
 **A guest-open write to a checkout must not reach a finished one.** The platform accepts an update in any status and sends a `canceled` checkout back to `draft`, which a guest reads in full. Gate it like `CheckoutsController::refuseFinishedCheckoutEdit()`: merchant or buyer cookie, else look the checkout up and refuse when `GuestCheckout::isFinished()`.
 
+**A permission check that inspects request data must read it from the same place the controller forwards**, and the controller forwards only that rebuilt payload, never the raw body or query. The platform reads more of a request than the check does (see `BatchesRestServiceProvider::operationsFrom()`).
+
 ## Error Handling
 
 ```php

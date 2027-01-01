@@ -12,6 +12,7 @@ use SureCart\Models\Processor;
 use SureCart\Models\Product;
 use SureCart\Models\ShippingZone;
 use SureCart\Support\Currency;
+use SureCart\Support\TimeDate;
 use SureCart\WordPress\Admin\AdminPageRegistry;
 use SureCart\WordPress\PostTypes\FormModeService;
 
@@ -158,6 +159,13 @@ class SetupGuideService {
 	const SEED_BACKOFF = 'surecart_setup_guide_seed_backoff';
 
 	/**
+	 * Days left to claim at which the warning turns urgent and also shows where no setup bar prints.
+	 *
+	 * @var int
+	 */
+	const DELETION_URGENT_DAYS = 30;
+
+	/**
 	 * Whether a platform query errored while computing the current status.
 	 *
 	 * @var bool
@@ -233,8 +241,7 @@ class SetupGuideService {
 			'remaining'              => $this->countRemaining( array_keys( array_filter( $steps ) ), $has_orders ),
 			'live_payments'          => $payments['live_payments'],
 			'claim_expired'          => (bool) \SureCart::account()->claim_expired,
-			// Named admin routes are not registered on the REST boot request, so routeUrl() would throw.
-			'claim_url'              => ! \SureCart::account()->claimed ? esc_url_raw( admin_url( 'admin.php?page=sc-claim-account' ) ) : '',
+			'claim_url'              => ! \SureCart::account()->claimed ? $this->claimUrl() : '',
 			'default_form_edit_url'  => ! empty( $default_form->ID ) ? get_edit_post_link( $default_form->ID, 'raw' ) : '',
 			'test_checkout_url'      => $product['test_checkout_url'],
 			'test_product_name'      => $product['test_product_name'],
@@ -385,10 +392,11 @@ class SetupGuideService {
 	/**
 	 * What the "Continue setup" bar shows on an admin page, from the cached progress only.
 	 *
-	 * An expired claim replaces the progress with a support prompt, whatever the progress is.
+	 * An expired claim replaces the progress with a support prompt, and a coming deletion replaces it with
+	 * the claim deadline, whatever the progress is.
 	 *
 	 * @param string|null $page Admin page slug. Defaults to the current request's.
-	 * @return array Empty when the bar must not render, otherwise `expired`, `done`, `total` and `hidden`.
+	 * @return array Empty when the bar must not render, otherwise `expired`, `hidden` and either `deletion` or `done` and `total`.
 	 */
 	public function bar( ?string $page = null ): array {
 		$page = $page ?? AdminPageRegistry::currentSlug();
@@ -417,6 +425,22 @@ class SetupGuideService {
 			];
 		}
 
+		// Also kept when the guide is hidden: besides two emails, it's the only warning before the store is deleted.
+		$deletion = $this->deletionWarning();
+		if ( ! empty( $deletion ) ) {
+			// The only seeder outside the guide, and this branch returns before the one below.
+			if ( ! $this->isDismissed( 'guide' ) ) {
+				$this->remaining();
+			}
+
+			return [
+				'expired'  => false,
+				'deletion' => $deletion,
+				// Once urgent it shows on the guide too, which prints no admin notices.
+				'hidden'   => $hidden && empty( $deletion['urgent'] ),
+			];
+		}
+
 		if ( $this->isDismissed( 'guide' ) ) {
 			return [];
 		}
@@ -432,6 +456,96 @@ class SetupGuideService {
 			'total'   => count( self::STEPS ),
 			'hidden'  => $hidden,
 		];
+	}
+
+	/**
+	 * The warning that an unclaimed store will be deleted, from the cached account only.
+	 *
+	 * @return array Empty when there is nothing to warn about, otherwise `title`, `text`, `url` and `urgent`.
+	 */
+	public function deletionWarning(): array {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return [];
+		}
+
+		if ( ! ApiToken::get() ) {
+			return [];
+		}
+
+		$account = \SureCart::account();
+		if ( $account->claimed ) {
+			return [];
+		}
+
+		// An expired claim has its own support prompt in the bar.
+		$ends_at = (int) $account->claim_window_ends_at;
+		if ( $ends_at < 1 || $account->claim_expired ) {
+			return [];
+		}
+
+		return [
+			'title'  => sprintf(
+				/* translators: %s: the day the unclaimed store is deleted, in the site's date format. */
+				__( 'Your SureCart store will be deleted on %s.', 'surecart' ),
+				wp_date( TimeDate::getDateFormat(), $ends_at )
+			),
+			/* translators: "it" is the SureCart store named in the sentence before. */
+			'text'   => __( 'Claim it for free to keep your products, orders and customers.', 'surecart' ),
+			'url'    => $this->claimUrl(),
+			'urgent' => $ends_at - time() <= self::DELETION_URGENT_DAYS * DAY_IN_SECONDS,
+		];
+	}
+
+	/**
+	 * Print the urgent deletion warning as an admin notice, on `admin_notices`.
+	 *
+	 * Only where no setup bar printed, so every admin page shows the warning once. Not dismissible
+	 * (no `name`): it goes away once the store is claimed.
+	 *
+	 * @return void
+	 */
+	public function showDeletionNotice(): void {
+		// in_admin_header, where the bar prints, runs before admin_notices.
+		if ( did_action( 'surecart/setup_guide/bar_rendered' ) ) {
+			return;
+		}
+
+		// Onboarding is a full-screen takeover with no header, so no bar either.
+		if ( 'sc-getting-started' === AdminPageRegistry::currentSlug() ) {
+			return;
+		}
+
+		$warning = $this->deletionWarning();
+		if ( empty( $warning['urgent'] ) ) {
+			return;
+		}
+
+		echo wp_kses_post(
+			\SureCart::notices()->render(
+				[
+					'type'  => 'warning',
+					// render() escapes the title.
+					'title' => $warning['title'],
+					'text'  => sprintf(
+						'<p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a></p>',
+						esc_html( $warning['text'] ),
+						esc_url( $warning['url'] ),
+						esc_html__( 'Claim your store', 'surecart' )
+					),
+				]
+			)
+		);
+	}
+
+	/**
+	 * Where an unclaimed store is claimed. The claim route returns to the setup guide.
+	 *
+	 * Named admin routes are not registered on the REST boot request, so routeUrl() would throw.
+	 *
+	 * @return string
+	 */
+	protected function claimUrl(): string {
+		return esc_url_raw( admin_url( 'admin.php?page=sc-claim-account' ) );
 	}
 
 	/**

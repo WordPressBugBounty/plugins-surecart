@@ -98,6 +98,7 @@ return array(
 		\SureCart\Rest\CouponRestServiceProvider::class,
 		\SureCart\Rest\PromotionRestServiceProvider::class,
 		\SureCart\Rest\UploadsRestServiceProvider::class,
+		\SureCart\Rest\DirectUploadRestServiceProvider::class,
 		\SureCart\Rest\BalanceTransactionRestServiceProvider::class,
 		\SureCart\Rest\ChargesRestServiceProvider::class,
 		\SureCart\Rest\RefundsRestServiceProvider::class,

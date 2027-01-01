@@ -28,6 +28,6 @@ class SetupGuideServiceProvider implements ServiceProviderInterface {
 	 * @return void
 	 */
 	public function bootstrap( $container ) {
-		// nothing to bootstrap.
+		add_action( 'admin_notices', [ $container['surecart.setup_guide'], 'showDeletionNotice' ] );
 	}
 }

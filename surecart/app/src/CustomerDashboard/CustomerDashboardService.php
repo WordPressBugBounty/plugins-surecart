@@ -305,6 +305,62 @@ class CustomerDashboardService {
 	}
 
 	/**
+	 * Register a request in server state and return the key that sends it.
+	 *
+	 * Post markup can write any `data-wp-*` attribute, so nothing about a request comes from
+	 * context. Print the key as `data-sc:key` on the button or form that runs the action, and as
+	 * `data-sc:fields` on the element holding its named controls. Never put it in context or state
+	 * a directive can read.
+	 *
+	 * @param array $request {
+	 *     Request.
+	 *
+	 *     @type string $path              REST path.
+	 *     @type string $method            HTTP method.
+	 *     @type array  $data              Values that win over the form's own.
+	 *     @type string $redirect          Where to go afterwards; the screen re-renders without one.
+	 *     @type bool   $followResponseUrl Whether to go to the URL the API returns.
+	 *     @type array  $omitWithout       Field groups left out while one field is empty, as [ group => field ].
+	 * }
+	 *
+	 * @return string The key.
+	 */
+	public function requestKey( array $request ): string {
+		// The store's generic error is shown when a key doesn't resolve.
+		$this->seedState();
+
+		return $this->stash( 'surecart/customer-dashboard', 'requests', $request );
+	}
+
+	/**
+	 * Register a flow's subscription id and return URLs, printed the same way as requestKey().
+	 *
+	 * @param string $namespace    Store namespace the flow's script reads.
+	 * @param array  $subscription `subscriptionId`, plus what the flow's script needs, e.g. `backUrl`.
+	 *
+	 * @return string The key.
+	 */
+	public function subscriptionKey( string $namespace, array $subscription ): string {
+		return $this->stash( $namespace, 'subscriptions', $subscription );
+	}
+
+	/**
+	 * Store an entry in a namespace's state under a random key, so markup can't guess it.
+	 *
+	 * @param string $namespace Store namespace.
+	 * @param string $slot      State key holding the entries.
+	 * @param array  $entry     Entry.
+	 *
+	 * @return string The key.
+	 */
+	protected function stash( string $namespace, string $slot, array $entry ): string {
+		$key = wp_generate_uuid4();
+		wp_interactivity_state( $namespace, [ $slot => [ $key => $entry ] ] );
+
+		return $key;
+	}
+
+	/**
 	 * The item a field or action renders: the list item in scope, else the routed record.
 	 *
 	 * @param string $resource Resource name.

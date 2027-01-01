@@ -89,11 +89,17 @@ $manual_methods = array_values( array_filter( $manual_methods, fn( $method ) => 
 $title       = ! empty( $attributes['title'] ) ? $attributes['title'] : ( $is_update ? __( 'Update Payment Method', 'surecart' ) : __( 'Select a payment method', 'surecart' ) );
 $button_text = ! empty( $attributes['buttonText'] ) ? $attributes['buttonText'] : ( $is_update ? __( 'Update Payment Method', 'surecart' ) : __( 'Update', 'surecart' ) );
 $context     = [
-	'path'         => 'surecart/v1/subscriptions/' . $subscription->id,
-	'redirect'     => $is_update ? $edit_url : $back_url,
 	'busy'         => false,
 	'error'        => '',
 	'genericError' => __( 'Something went wrong. Please try again.', 'surecart' ),
 ];
+
+$subscription_key = $dashboard->subscriptionKey(
+	'surecart/customer-dashboard-plan-change',
+	[
+		'subscriptionId' => $subscription->id,
+		'redirect'       => $back_url,
+	]
+);
 
 return 'file:./view.php';

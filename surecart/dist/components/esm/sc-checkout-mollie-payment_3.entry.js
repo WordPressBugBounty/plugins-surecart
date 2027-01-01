@@ -1,11 +1,11 @@
 import { r as registerInstance, h, F as Fragment } from './index-25e5af33.js';
 import { s as state } from './watchers-c7bbc6b2.js';
-import './watchers-73611540.js';
-import { s as state$1, c as availableMethodTypes, e as hasMultipleMethodChoices, f as getAvailableProcessor, b as availableManualPaymentMethods } from './getters-a8f4bce7.js';
+import './watchers-eb9c8e84.js';
+import { s as state$1, c as availableMethodTypes, e as hasMultipleMethodChoices, f as getAvailableProcessor, b as availableManualPaymentMethods } from './getters-14ed6841.js';
 import { e as on, s as state$2, u as updateFormState } from './mutations-54fc7af1.js';
 import { a as checkoutIsLocked } from './getters-b147a23d.js';
-import { l as lockCheckout, b as unLockCheckout } from './mutations-e8e15ebe.js';
-import './fetch-b72934ac.js';
+import { l as lockCheckout, b as unLockCheckout } from './mutations-12ceb18c.js';
+import './fetch-72db5842.js';
 import { a as MockProcessor, M as ManualPaymentMethods } from './MockProcessor-5c5e066a.js';
 import { c as createErrorNotice } from './mutations-7458343f.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
@@ -15,7 +15,7 @@ import { o as onChange } from './store-fd165874.js';
 import { c as currentFormState } from './getters-3801a0c9.js';
 import { l as loadRazorpay } from './razorpay-417957db.js';
 import './index-18f5a1bc.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './utils-2fd36c2c.js';
 import './remove-query-args-938c53ea.js';
 import './index-c5a96d53.js';
@@ -24,7 +24,7 @@ import './currency-eb33deae.js';
 import './price-39d60d32.js';
 import './store-ea636731.js';
 import './address-b8e2e4c8.js';
-import './index-51f673c2.js';
+import './index-af9cb83e.js';
 
 const listenTo = (prop, propKey, callback) => on('set', (key, newValue, oldValue) => {
     // ignore non-keys
@@ -68,7 +68,7 @@ const ScCheckoutMolliePayment = class {
         try {
             lockCheckout('methods');
             const response = (await apiFetch({
-                path: addQueryArgs(`surecart/v1/processors/${this.processorId}/payment_method_types`, {
+                path: addQueryArgs(`surecart/v1/processors/${encodeURIComponent(this.processorId)}/payment_method_types`, {
                     amount: checkout === null || checkout === void 0 ? void 0 : checkout.total_amount,
                     country: ((_a = checkout === null || checkout === void 0 ? void 0 : checkout.shipping_address) === null || _a === void 0 ? void 0 : _a.country) || 'us',
                     currency: checkout === null || checkout === void 0 ? void 0 : checkout.currency,
@@ -206,7 +206,7 @@ const ScCheckoutRazorpayPaymentProvider = class {
         try {
             lockCheckout('methods');
             const response = (await apiFetch({
-                path: addQueryArgs(`surecart/v1/processors/${this.processorId}/payment_method_types`, {
+                path: addQueryArgs(`surecart/v1/processors/${encodeURIComponent(this.processorId)}/payment_method_types`, {
                     currency: checkout.currency,
                     reusable: true,
                     per_page: 100,

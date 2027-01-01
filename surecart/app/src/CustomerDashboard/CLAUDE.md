@@ -20,6 +20,14 @@ classic Stencil dashboard. Read `architecture.md` in this folder before changing
   item is a closure in `item_label` / `confirm`.
 - **Writes go through the WP REST proxy** (`surecart/v1/...` via `@surecart/api-fetch`), so REST
   permissions decide ownership. After a write, re-render with `refresh()`; don't patch state in JS.
+- **A view never prints a request, subscription id, return URL or key in `data-wp-context`.** Register
+  it with `requestKey()` / `subscriptionKey()` and print the key as `data-sc:key` on the button or form
+  that runs the action, and as `data-sc:fields` on the element holding its named controls. Keep the
+  colon: `data-wp-bind` can't write such a name. `KeyedViewsTest` must render every view that does this.
+- **What a request sends comes from its named controls or server state, never from context**, which is
+  for looks only (busy, error, step). Name a control only if it should be sent. An input whose value is
+  sent takes no `data-wp-bind--*`: re-rendering it resets what the customer typed.
+- Block titles inside those elements use `wp_kses( $x, [ 'strong' => [], 'em' => [] ] )`.
 - **Route params are validated in `Router`**: `model()` is a `ROUTES` key, `id()` matches
   `[A-Za-z0-9_-]{1,64}`, because both end up in API paths and query keys. Read them only via `Router`.
 - **Links get an explicit base**: `url()` / `routeUrl()`, never a bare `add_query_arg()` (it reflects

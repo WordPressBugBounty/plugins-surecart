@@ -12,6 +12,10 @@ export declare const getIdFromUrl: (key: string) => string;
  * ours sends them, and an id smuggled in from the URL could use them to re-route the request or
  * switch its method. Keys are normalised roughly as PHP does (leading spaces dropped, space `.` `[`
  * become `_`) and matched by prefix, so NUL, array and mangled variants are caught too.
+ * The whole path is checked, not just the query: with Plain permalinks the path is appended to
+ * `?rest_route=`, so its first `?` becomes `&` and an `&` before it already starts a query arg.
+ * `.` and `..` segments (raw or percent-encoded) are rejected too, since the browser resolves
+ * them and `encodeURIComponent` leaves dots alone.
  * Other namespaces pass through, since this can sit on the global wp.apiFetch.
  * Only `path` is checked: nothing builds a `url` request from an id.
  */

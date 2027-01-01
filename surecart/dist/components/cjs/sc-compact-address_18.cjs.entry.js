@@ -7,13 +7,13 @@ const address = require('./address-7404695f.js');
 const formData = require('./form-data-0da9940f.js');
 const googleMaps = require('./google-maps-f2f4405c.js');
 const mutations = require('./mutations-4133422f.js');
+const index$1 = require('./index-8b296e91.js');
 const getters = require('./getters-ade46b86.js');
 const store = require('./store-29627d6b.js');
 const consumer = require('./consumer-b58230e6.js');
 const tax = require('./tax-1568db23.js');
-const mutations$1 = require('./mutations-33889b38.js');
-const index$2 = require('./index-95107149.js');
-const index$1 = require('./index-e6a17a86.js');
+const mutations$1 = require('./mutations-95c63c5d.js');
+const index$2 = require('./index-78030f40.js');
 const index$3 = require('./index-fb76df07.js');
 const price = require('./price-9dddd853.js');
 const getters$1 = require('./getters-03f118bc.js');
@@ -25,9 +25,9 @@ require('./utils-f5ea3c23.js');
 require('./remove-query-args-b57e8cd3.js');
 require('./google-8dbad1a6.js');
 require('./currency-b438c76d.js');
-require('./fetch-6fe76a07.js');
+require('./fetch-967d7632.js');
 require('./index-7ced8198.js');
-require('./util-65825c33.js');
+require('./util-562fd41f.js');
 require('./store-5cd165ea.js');
 
 const scCompactAddressCss = ":host{display:block}.sc-address{display:block;position:relative}.sc-address [hidden]{display:none}.sc-address--loading{min-height:70px}.sc-address--loading sc-skeleton{display:block;margin-bottom:1em}.sc-address__control{display:block}.sc-address__control>*{margin-bottom:-1px}.sc-address__columns{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between}.sc-address__columns>*{flex:1;width:50%;margin-left:-1px}.sc-address__columns>*:first-child{margin-left:0}";
@@ -175,9 +175,23 @@ const ScCustomerPhone = class {
         this.hasFocus = undefined;
         this.error = undefined;
     }
+    /** Saved now, not at submit: a carrier may quote no shipping rate until the checkout has a phone. */
     async handleChange() {
+        var _a;
         this.value = this.input.value;
         this.scChange.emit();
+        // Without an id this would create a checkout; the phone still goes out at submit.
+        if (!((_a = mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.id))
+            return;
+        // Each save can make the platform quote shipping again, so an unchanged phone is not sent.
+        if (this.input.value === (mutations.state.checkout.phone || ''))
+            return;
+        try {
+            mutations.state.checkout = (await index$1.createOrUpdateCheckout({ id: mutations.state.checkout.id, data: { phone: this.input.value } }));
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
     async reportValidity() {
         var _a, _b;
@@ -207,7 +221,7 @@ const ScCustomerPhone = class {
         }
     }
     render() {
-        return (index.h("sc-phone-input", { key: '89ec8776e62c3ad08e763115f06b5bbe6a87d246', name: "phone", ref: el => (this.input = el), value: this.value, label: this.label, help: this.help, autocomplete: "phone", placeholder: this.placeholder, readonly: this.readonly, required: this.required, invalid: this.invalid, autofocus: this.autofocus, hasFocus: this.hasFocus, onScChange: () => this.handleChange(), onScInput: () => this.scInput.emit(), onScFocus: () => this.scFocus.emit(), onScBlur: () => this.scBlur.emit() }));
+        return (index.h("sc-phone-input", { key: 'd3689dcaaebfd8f81a7a4022140d31f867979c1c', name: "phone", ref: el => (this.input = el), value: this.value, label: this.label, help: this.help, autocomplete: "phone", placeholder: this.placeholder, readonly: this.readonly, required: this.required, invalid: this.invalid, autofocus: this.autofocus, hasFocus: this.hasFocus, onScChange: () => this.handleChange(), onScInput: () => this.scInput.emit(), onScFocus: () => this.scFocus.emit(), onScBlur: () => this.scBlur.emit() }));
     }
 };
 ScCustomerPhone.style = ScCustomerPhoneStyle0;
@@ -435,7 +449,7 @@ const ScOrderBillingAddress = class {
     prefillAddress() {
         var _a;
         // Autofill is handled by sc-checkout-autofill-provider which patches checkoutState.checkout with any logged-in customer profile data.
-        if (index$1.isAddressEmpty(this.address)) {
+        if (index$2.isAddressEmpty(this.address)) {
             this.address = { ...this.address, ...(_a = mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.billing_address };
         }
     }
@@ -454,7 +468,7 @@ const ScOrderBillingAddress = class {
         this.address = address;
         try {
             mutations$1.lockCheckout('billing-address');
-            mutations.state.checkout = (await index$2.createOrUpdateCheckout({
+            mutations.state.checkout = (await index$1.createOrUpdateCheckout({
                 id: (_a = mutations.state === null || mutations.state === void 0 ? void 0 : mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.id,
                 data: {
                     billing_matches_shipping: (_b = mutations.state.checkout) === null || _b === void 0 ? void 0 : _b.billing_matches_shipping,
@@ -711,7 +725,7 @@ const ScOrderShippingAddress = class {
         this.address = address;
         try {
             mutations$1.lockCheckout('shipping-address');
-            mutations.state.checkout = (await index$2.createOrUpdateCheckout({
+            mutations.state.checkout = (await index$1.createOrUpdateCheckout({
                 id: (_a = mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.id,
                 data: {
                     shipping_address: this.address,
@@ -734,7 +748,7 @@ const ScOrderShippingAddress = class {
     prefillAddress() {
         var _a;
         // Autofill is handled by sc-checkout-autofill-provider which patches checkoutState.checkout with any logged-in customer profile data.
-        if (index$1.isAddressEmpty(this.address)) {
+        if (index$2.isAddressEmpty(this.address)) {
             this.address = { ...this.address, ...(_a = mutations.state.checkout) === null || _a === void 0 ? void 0 : _a.shipping_address };
         }
     }
@@ -792,7 +806,7 @@ const ScOrderTaxIdInput = class {
     async updateOrder(tax_identifier) {
         try {
             mutations.updateFormState('FETCH');
-            mutations.state.checkout = (await index$2.createOrUpdateCheckout({
+            mutations.state.checkout = (await index$1.createOrUpdateCheckout({
                 id: mutations.state.checkout.id,
                 data: { tax_identifier },
             }));
@@ -1014,7 +1028,7 @@ const ScShippingChoices = class {
             return;
         try {
             mutations$1.lockCheckout('selected_shipping_choice');
-            mutations.state.checkout = (await index$2.createOrUpdateCheckout({
+            mutations.state.checkout = (await index$1.createOrUpdateCheckout({
                 id: mutations.state.checkout.id,
                 data: {
                     selected_shipping_choice_id: selectedShippingChoiceId,

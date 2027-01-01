@@ -4,12 +4,12 @@ Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
 const watchers = require('./watchers-517825ae.js');
-require('./watchers-bb29c0de.js');
-const getters = require('./getters-b6c215d4.js');
+require('./watchers-0382b3de.js');
+const getters = require('./getters-8038ea08.js');
 const mutations = require('./mutations-4133422f.js');
 const getters$1 = require('./getters-03f118bc.js');
-const mutations$1 = require('./mutations-33889b38.js');
-require('./fetch-6fe76a07.js');
+const mutations$1 = require('./mutations-95c63c5d.js');
+require('./fetch-967d7632.js');
 const MockProcessor = require('./MockProcessor-ad11752f.js');
 const mutations$2 = require('./mutations-d5d6ddf1.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
@@ -19,7 +19,7 @@ const store = require('./store-29627d6b.js');
 const getters$2 = require('./getters-ade46b86.js');
 const razorpay = require('./razorpay-36d046f6.js');
 require('./index-c3de642f.js');
-require('./util-65825c33.js');
+require('./util-562fd41f.js');
 require('./utils-f5ea3c23.js');
 require('./remove-query-args-b57e8cd3.js');
 require('./index-fb76df07.js');
@@ -28,7 +28,7 @@ require('./currency-b438c76d.js');
 require('./price-9dddd853.js');
 require('./store-5cd165ea.js');
 require('./address-7404695f.js');
-require('./index-95107149.js');
+require('./index-8b296e91.js');
 
 const listenTo = (prop, propKey, callback) => mutations.on('set', (key, newValue, oldValue) => {
     // ignore non-keys
@@ -72,7 +72,7 @@ const ScCheckoutMolliePayment = class {
         try {
             mutations$1.lockCheckout('methods');
             const response = (await index$1.apiFetch({
-                path: addQueryArgs.addQueryArgs(`surecart/v1/processors/${this.processorId}/payment_method_types`, {
+                path: addQueryArgs.addQueryArgs(`surecart/v1/processors/${encodeURIComponent(this.processorId)}/payment_method_types`, {
                     amount: checkout === null || checkout === void 0 ? void 0 : checkout.total_amount,
                     country: ((_a = checkout === null || checkout === void 0 ? void 0 : checkout.shipping_address) === null || _a === void 0 ? void 0 : _a.country) || 'us',
                     currency: checkout === null || checkout === void 0 ? void 0 : checkout.currency,
@@ -210,7 +210,7 @@ const ScCheckoutRazorpayPaymentProvider = class {
         try {
             mutations$1.lockCheckout('methods');
             const response = (await index$1.apiFetch({
-                path: addQueryArgs.addQueryArgs(`surecart/v1/processors/${this.processorId}/payment_method_types`, {
+                path: addQueryArgs.addQueryArgs(`surecart/v1/processors/${encodeURIComponent(this.processorId)}/payment_method_types`, {
                     currency: checkout.currency,
                     reusable: true,
                     per_page: 100,

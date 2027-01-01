@@ -32,6 +32,17 @@ module: customer-dashboard
 - **Server-rendered, JS for writes.** Screens are full page loads with server-side data (no client
   fetch skeletons). The `@surecart/customer-dashboard` store only paginates through the router region,
   confirms, runs REST requests and re-renders the region from the server afterwards.
+- **Requests live in server state, keyed by an attribute on the real button.** kses keeps every
+  `data-wp-*` attribute in Contributor posts, the Interactivity API hydrates every root on the page, and
+  the HTML parser re-creates an unclosed formatting tag from the post *inside* our markup (SUR-6417).
+  So a post can run any store action there, on load, and shadow any context value. It can't put
+  a registered key on its own element: keys are random per render, and although a directive path can
+  read one through a DOM node some store keeps in state, `data-wp-bind` can't write an attribute name
+  with a colon. The same parser quirk can leave later post content inside a form, hence a marked
+  element for the controls instead of the whole form. Forms ignore a submit no button made, because
+  another block's action can be made to call `requestSubmit()`. An in-place router re-render merges the
+  new state and updates the attributes together. Redirects from state are trusted for scheme only, so
+  a `home_url()` on another origin still works.
 - **Reuses the classic contracts**: URLs and redirect middleware, navigation (`DashboardController`
   and `surecart/dashboard/navigation`), list query filters, plan hooks, and the classic subscription
   middleware for nonce/permission/payment-intent gates.

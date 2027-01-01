@@ -29,21 +29,11 @@ $address_fields = static function ( string $kind, $address, array $required = []
 	];
 };
 
-$address_keys = [ 'name', 'country', 'line_1', 'line_2', 'city', 'state', 'postal_code' ];
-$pick         = static fn( $address ) => array_map( fn( $key ) => (string) ( $address->{$key} ?? '' ), array_combine( $address_keys, $address_keys ) );
-
 $title    = ! empty( $attributes['title'] ) ? $attributes['title'] : __( 'Update Billing Details', 'surecart' );
 $shipping = $address_fields( 'shipping_address', $customer->shipping_address ?? null );
-// Required as in the classic form, but only while shown: a hidden required field can't be submitted.
-$billing = $address_fields(
-	'billing_address',
-	$customer->billing_address ?? null,
-	[
-		'required'      => empty( $customer->billing_matches_shipping ),
-		'required_bind' => '!context.data.billing_matches_shipping',
-	]
-);
-$tax_id   = [
+// Required as in the classic form. The fieldset is disabled while hidden, which skips validation.
+$billing = $address_fields( 'billing_address', $customer->billing_address ?? null, [ 'required' => true ] );
+$tax_id  = [
 	[ 'tax_identifier.number_type', __( 'Tax ID Type', 'surecart' ), $customer->tax_identifier->number_type ?? 'other', 'select', '', [
 		'other'  => __( 'Tax ID', 'surecart' ),
 		'eu_vat' => __( 'EU VAT', 'surecart' ),
@@ -59,28 +49,9 @@ $contact  = [
 	[ 'phone', __( 'Phone', 'surecart' ), $customer->phone ?? '', 'tel', 'tel' ],
 ];
 
-$data = [
-	'first_name'               => (string) ( $customer->first_name ?? '' ),
-	'last_name'                => (string) ( $customer->last_name ?? '' ),
-	'phone'                    => (string) ( $customer->phone ?? '' ),
-	'billing_matches_shipping' => ! empty( $customer->billing_matches_shipping ),
-	'shipping_address'         => $pick( $customer->shipping_address ?? null ),
-	'billing_address'          => $pick( $customer->billing_address ?? null ),
-];
-// An empty tax id is rejected by the API, so it is only sent once one exists or is typed.
-if ( ! empty( $customer->tax_identifier->number ) ) {
-	$data['tax_identifier'] = [
-		'number'      => $customer->tax_identifier->number,
-		'number_type' => $customer->tax_identifier->number_type ?? 'other',
-	];
-}
-
-$context = [
-	'request'  => [
-		'path'   => 'surecart/v1/customers/' . rawurlencode( $customer->id ) . '?expand[]=tax_identifier',
-		'method' => 'PATCH',
-	],
-	'data'     => $data,
+$request = [
+	'path'     => 'surecart/v1/customers/' . rawurlencode( $customer->id ) . '?expand[]=tax_identifier',
+	'method'   => 'PATCH',
 	'redirect' => \SureCart::customerDashboard()->url(
 		[
 			'model'  => 'customer',
@@ -88,9 +59,12 @@ $context = [
 			'id'     => $customer->id,
 		]
 	),
-	'busy'     => false,
-	'error'    => '',
 ];
+// An empty tax id is rejected by the API, so it is only sent once one exists or is typed.
+if ( empty( $customer->tax_identifier->number ) ) {
+	$request['omitWithout'] = [ 'tax_identifier' => 'number' ];
+}
+$request_key = \SureCart::customerDashboard()->requestKey( $request );
 
 $render_fields = static function ( array $fields ) {
 	foreach ( $fields as $field ) {

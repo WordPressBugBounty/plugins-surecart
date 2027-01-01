@@ -15,9 +15,10 @@
 				class="sc-customer-form sc-customer-card"
 				data-wp-interactive='{ "namespace": "surecart/customer-dashboard-plan-change" }'
 				<?php echo wp_kses_data( wp_interactivity_data_wp_context( $context ) ); ?>
+				data-sc:key="<?php echo esc_attr( $subscription_key ); ?>"
 				data-wp-on--submit="actions.savePaymentMethod"
 			>
-				<div class="sc-choices" role="radiogroup" aria-label="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>">
+				<div class="sc-choices" data-sc:fields="<?php echo esc_attr( $subscription_key ); ?>" role="radiogroup" aria-label="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>">
 					<?php foreach ( $payment_methods as $method ) : ?>
 						<label class="sc-choice">
 							<span class="sc-choice__content">

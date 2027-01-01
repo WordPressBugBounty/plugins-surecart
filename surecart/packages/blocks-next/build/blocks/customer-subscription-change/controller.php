@@ -182,22 +182,22 @@ $remove_coupon    = $dashboard->url( array_diff_key( $args, [ 'coupon' => true ]
 $plan_name        = trim( ( $price->product->name ?? '' ) . ( ! empty( $price->name ) ? ' — ' . $price->name : '' ) );
 $confirm_text     = ! empty( $attributes['confirmText'] ) ? $attributes['confirmText'] : __( 'Confirm', 'surecart' );
 $request          = [
-	'request'  => [
-		'path'   => 'surecart/v1/subscriptions/' . $subscription->id,
-		'method' => 'PATCH',
-		'data'   => array_filter(
-			[
-				'price'         => $price->id,
-				'quantity'      => $quantity,
-				'variant'       => $variant,
-				'ad_hoc_amount' => $ad_hoc,
-				'discount'      => $coupon ? [ 'promotion_code' => $coupon ] : null,
-			]
-		),
-	],
+	'path'     => 'surecart/v1/subscriptions/' . $subscription->id,
+	'method'   => 'PATCH',
+	'data'     => array_filter(
+		[
+			'price'         => $price->id,
+			'quantity'      => $quantity,
+			'variant'       => $variant,
+			'ad_hoc_amount' => $ad_hoc,
+			'discount'      => $coupon ? [ 'promotion_code' => $coupon ] : null,
+		]
+	),
 	'redirect' => $edit_url,
-	'busy'     => false,
-	'error'    => '',
 ];
+$request_key      = $dashboard->requestKey( $request );
+
+// The quantity and coupon forms reload this screen from here, not from their `action`, which markup can set.
+wp_interactivity_state( 'surecart/customer-dashboard-plan-change', [ 'formUrl' => $form_action ] );
 
 return 'file:./view.php';

@@ -37,7 +37,8 @@ class BatchOperationsController extends RestController {
 	 * outcomes of batches that ran against customers or orders. Each operation
 	 * is gated by the same capability creating it required; operations the
 	 * caller couldn't have created are dropped rather than 403ing the request,
-	 * because the platform may return operations from other batches.
+	 * because the platform may return operations from other batches. An
+	 * expanded `batch` is reduced to its id, as it embeds sibling operations.
 	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
@@ -51,6 +52,7 @@ class BatchOperationsController extends RestController {
 
 		$operations = (array) $response->get_data();
 		$visible    = array_values( array_filter( $operations, [ $this, 'currentUserCanReadOperation' ] ) );
+		$visible    = array_map( [ $this, 'collapseExpandedBatch' ], $visible );
 
 		// parent::index() already set X-WP-Total/X-WP-TotalPages from the
 		// unfiltered platform count. Shrink them by however many operations
@@ -74,6 +76,8 @@ class BatchOperationsController extends RestController {
 	/**
 	 * Find a single batch operation, applying the same per-operation gate.
 	 *
+	 * An expanded `batch` is reduced to its id, as it embeds sibling operations.
+	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
 	 * @return \SureCart\Models\BatchOperation|\WP_REST_Response|\WP_Error
@@ -92,6 +96,6 @@ class BatchOperationsController extends RestController {
 			);
 		}
 
-		return $operation;
+		return $this->collapseExpandedBatch( $operation );
 	}
 }

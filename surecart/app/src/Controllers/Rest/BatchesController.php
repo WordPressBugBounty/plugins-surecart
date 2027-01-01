@@ -4,6 +4,7 @@ namespace SureCart\Controllers\Rest;
 
 use SureCart\Concerns\ReadsBatchOperations;
 use SureCart\Models\Batch;
+use SureCart\Rest\BatchesRestServiceProvider;
 
 /**
  * Handle Batch API requests through the REST proxy.
@@ -26,13 +27,11 @@ class BatchesController extends RestController {
 	protected $resource = 'batches';
 
 	/**
-	 * Create a batch, stamping the caller as its owner.
+	 * Create a batch from the operations the permission check approved.
 	 *
-	 * Model::create() stamps `wp_created_by` by writing to `$this->metadata`,
-	 * but getMetadataAttribute() casts a fresh object out of the raw attribute
-	 * on every read, so that write is thrown away unless `metadata` was already
-	 * set — and no batch caller sends one. Put the stamp in the payload instead,
-	 * because {@see find()} is what gates on it.
+	 * The payload is built from the operations the permission check read, so
+	 * nothing else in the request reaches the platform. The platform lets query
+	 * params override the body, so only `expand` is forwarded from the query.
 	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
@@ -44,22 +43,20 @@ class BatchesController extends RestController {
 			return $model;
 		}
 
-		$params             = (array) $request->get_json_params();
-		$params['metadata'] = array_merge(
-			(array) ( $params['metadata'] ?? [] ),
-			[ 'wp_created_by' => get_current_user_id() ]
-		);
+		$query = array_intersect_key( $this->forwardableQueryParams( $request ), [ 'expand' => true ] );
 
-		return $model->where( $this->forwardableQueryParams( $request ) )->create( $params );
+		return $model->where( $query )->create(
+			[
+				'batch_operations' => BatchesRestServiceProvider::operationsFrom( $request ),
+			]
+		);
 	}
 
 	/**
 	 * List batches, redacting operations the caller may not read.
 	 *
-	 * There is no ownership filter here — the route's capability gate plus the
-	 * per-operation redaction is what keeps another user's batch from carrying
-	 * anything sensitive, and `wp_created_by` is already stripped from non-edit
-	 * responses.
+	 * Batches have no owner on the platform, so any batch user sees every
+	 * batch; the per-operation redaction is what keeps the sensitive bodies out.
 	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
@@ -77,14 +74,11 @@ class BatchesController extends RestController {
 	}
 
 	/**
-	 * Find a batch, refusing one another user created.
+	 * Find a batch, redacting operations the caller may not read.
 	 *
 	 * A batch response carries every sub-operation's body, which can include
-	 * customer PII, so the route's coarse capability gate is not enough.
-	 * Checked here rather than in the permission callback so the poll loop
-	 * costs one platform fetch, not two. Batches with no `wp_created_by` stamp
-	 * are let through — they predate {@see create()} stamping them — so the
-	 * operations are redacted either way.
+	 * customer PII. Batches have no owner on the platform to check against, so
+	 * the route's capability gate plus this redaction is what protects them.
 	 *
 	 * @param \WP_REST_Request $request Rest Request.
 	 *
@@ -94,15 +88,6 @@ class BatchesController extends RestController {
 		$batch = parent::find( $request );
 		if ( is_wp_error( $batch ) ) {
 			return $batch;
-		}
-
-		$created_by = (int) $batch->created_by;
-		if ( $created_by && get_current_user_id() !== $created_by ) {
-			return new \WP_Error(
-				'rest_forbidden',
-				__( 'You can only access batches you created.', 'surecart' ),
-				[ 'status' => 403 ]
-			);
 		}
 
 		return $this->redactBatchOperations( $batch );
@@ -146,23 +131,25 @@ class BatchesController extends RestController {
 	 * Keep only the operations the caller may read.
 	 *
 	 * A scalar entry is an id from an unexpanded list, which holds nothing to
-	 * redact, so it stays.
+	 * redact, so it stays. A kept operation's expanded `batch` is reduced to
+	 * its id, or `batch_operations.batch.batch_operations` would bring the
+	 * redacted siblings back.
 	 *
 	 * @param array $operations Batch operations.
 	 *
 	 * @return array
 	 */
 	protected function readableOperations( array $operations ): array {
-		return array_values(
-			array_filter(
-				$operations,
-				function ( $operation ) {
-					if ( ! is_array( $operation ) && ! is_object( $operation ) ) {
-						return true;
-					}
-					return $this->currentUserCanReadOperation( $operation );
+		$readable = array_filter(
+			$operations,
+			function ( $operation ) {
+				if ( ! is_array( $operation ) && ! is_object( $operation ) ) {
+					return true;
 				}
-			)
+				return $this->currentUserCanReadOperation( $operation );
+			}
 		);
+
+		return array_values( array_map( [ $this, 'collapseExpandedBatch' ], $readable ) );
 	}
 }

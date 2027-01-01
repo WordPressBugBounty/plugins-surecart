@@ -25,6 +25,13 @@ class Component {
 	protected $id = '';
 
 	/**
+	 * How many times each id has been rendered in this request.
+	 *
+	 * @var int[]
+	 */
+	private static $rendered_ids = [];
+
+	/**
 	 * Prevent php warnings.
 	 */
 	final public function __construct() {}
@@ -63,19 +70,36 @@ class Component {
 	}
 
 	/**
+	 * Get an id no other component on the page has.
+	 *
+	 * Props are assigned by id, so a repeated id leaves every component after the first without data.
+	 * The first keeps the plain id, since sites may target it.
+	 *
+	 * @return string
+	 */
+	private function uniqueId() {
+		$count = ( self::$rendered_ids[ $this->id ] ?? 0 ) + 1;
+
+		self::$rendered_ids[ $this->id ] = $count;
+
+		return 1 === $count ? $this->id : "$this->id-$count";
+	}
+
+	/**
 	 * Render the component.
 	 *
 	 * @param string $inner_html Inner html for the component.
 	 * @return string
 	 */
 	protected function render( $inner_html = '' ) {
+		$id = $this->uniqueId();
 		\SureCart::assets()->addComponentData(
 			$this->tag,
-			"#$this->id",
+			"#$id",
 			$this->data
 		);
 		$inner_html = apply_filters( 'surecart/dashboard/subscription/inner_html', $inner_html, $this->tag, $this->data );
-		return "<$this->tag id='$this->id'>$inner_html</$this->tag>";
+		return "<$this->tag id='$id'>$inner_html</$this->tag>";
 	}
 
 	/**

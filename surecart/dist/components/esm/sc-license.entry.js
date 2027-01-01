@@ -1,9 +1,9 @@
 import { r as registerInstance, h, F as Fragment, a as getElement } from './index-25e5af33.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './remove-query-args-938c53ea.js';
 
 const scLicenseCss = ":host{display:block}.license__date{font-weight:var(--sc-font-weight-semibold)}.license__heading{display:flex;align-items:center;gap:1rem}.license__key{display:block}.close__button{position:absolute;top:0;right:0;font-size:22px;z-index:1}.license-cancel{display:grid;gap:0.5em}";

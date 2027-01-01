@@ -1,9 +1,9 @@
 import { r as registerInstance, h, a as getElement } from './index-25e5af33.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './remove-query-args-938c53ea.js';
 
 const scDownloadsListCss = ":host{display:block}.purchase{display:flex;flex-direction:column;gap:var(--sc-spacing-large)}.single-download .single-download__preview{display:flex;align-items:center;justify-content:center;background:var(--sc-color-gray-200);border-radius:var(--sc-border-radius-small);height:4rem;min-width:4rem;width:4rem}";
@@ -106,7 +106,7 @@ const ScDownloadsList = class {
         try {
             this.downloading = mediaId;
             const media = (await apiFetch({
-                path: addQueryArgs(`surecart/v1/customers/${this.customerId}/expose/${mediaId}`, {
+                path: addQueryArgs(`surecart/v1/customers/${encodeURIComponent(this.customerId)}/expose/${encodeURIComponent(mediaId)}`, {
                     expose_for: 60,
                 }),
             }));
@@ -166,7 +166,7 @@ const ScDownloadsList = class {
     }
     render() {
         var _a;
-        return (h("sc-dashboard-module", { key: '6340be117cd4d5dd5fcd9c8a9bacadc8c107dfc9', class: "purchase", part: "base", heading: wp.i18n.__('Downloads', 'surecart') }, h("span", { key: 'b1fcc2593e0330f14e8b00e1200ff88fae7cd74d', slot: "heading" }, h("slot", { key: '1cdc4b09470a3a457a080a1367a116c2fdc2a6e8', name: "heading" }, this.heading || wp.i18n.__('Downloads', 'surecart'))), this.renderList(), h("sc-pagination", { key: '961e76eea74a2298c078798a2b4566547ddeb203', page: this.query.page, perPage: this.query.per_page, total: this.pagination.total, totalPages: this.pagination.total_pages, totalShowing: (_a = this === null || this === void 0 ? void 0 : this.downloads) === null || _a === void 0 ? void 0 : _a.length, onScNextPage: () => this.nextPage(), onScPrevPage: () => this.prevPage() }), this.busy && h("sc-block-ui", { key: 'd1ffbef22d4d483d0fa059ea1ae9e918e8727c10' })));
+        return (h("sc-dashboard-module", { key: '4dafabf3ddf415bbeafa482de26ba710a46c5ae6', class: "purchase", part: "base", heading: wp.i18n.__('Downloads', 'surecart') }, h("span", { key: 'b2cbe8566d362783008076efa0620a2299db8707', slot: "heading" }, h("slot", { key: '35c065a4bc916973df378bc149789059ffccbaad', name: "heading" }, this.heading || wp.i18n.__('Downloads', 'surecart'))), this.renderList(), h("sc-pagination", { key: '28678a80ca061b44379fbed6c57ef281265db73c', page: this.query.page, perPage: this.query.per_page, total: this.pagination.total, totalPages: this.pagination.total_pages, totalShowing: (_a = this === null || this === void 0 ? void 0 : this.downloads) === null || _a === void 0 ? void 0 : _a.length, onScNextPage: () => this.nextPage(), onScPrevPage: () => this.prevPage() }), this.busy && h("sc-block-ui", { key: '508b5affa0793014901df1ac4e6ca0dcd09e572f' })));
     }
     get el() { return getElement(this); }
 };

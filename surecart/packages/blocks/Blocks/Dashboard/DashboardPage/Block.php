@@ -27,6 +27,71 @@ class Block extends DashboardPage {
 	];
 
 	/**
+	 * Whether a wrapper has already rendered the login form or the screen the URL asks for.
+	 *
+	 * A class property so the customer dashboard area block, which inherits render(), shares it.
+	 *
+	 * @var bool
+	 */
+	private static $rendered_url_screen = false;
+
+	/**
+	 * Render the screen the URL asks for, in only the first wrapper on a page.
+	 *
+	 * Every wrapper reads the same URL, so without this each one renders the same
+	 * login form or detail screen (several Stripe forms on one page never load).
+	 * Later wrappers leave a slot, in case the first one turns out to be hidden.
+	 *
+	 * @param callable $render Returns the screen's markup.
+	 *
+	 * @return string
+	 */
+	private function renderUrlScreenOnce( $render ) {
+		if ( self::$rendered_url_screen ) {
+			add_action( 'wp_footer', [ self::class, 'printUrlScreenScript' ] );
+			return '<div class="sc-url-screen-slot"></div>';
+		}
+
+		self::$rendered_url_screen = true;
+		return '<div class="sc-url-screen">' . $render() . '</div>';
+	}
+
+	/**
+	 * Move the screen to the first visible wrapper when its own wrapper is hidden.
+	 *
+	 * Only the browser knows this: page builders hide per-device sections with CSS.
+	 *
+	 * @return void
+	 */
+	public static function printUrlScreenScript() {
+		wp_print_inline_script_tag(
+			"( () => {
+				const isVisible = ( el ) => el.getClientRects().length > 0;
+				const screen = document.querySelector( '.sc-url-screen' );
+				if ( ! screen || isVisible( screen ) ) return;
+				const slot = [ ...document.querySelectorAll( '.sc-url-screen-slot' ) ].find( isVisible );
+				if ( slot ) slot.replaceWith( screen );
+			} )();"
+		);
+	}
+
+	/**
+	 * Send logged-out visitors through render(), so stacked wrappers show one login form.
+	 *
+	 * @param array  $attributes Block attributes.
+	 * @param string $content    Post content.
+	 *
+	 * @return boolean|string
+	 */
+	protected function middleware( $attributes, $content ) {
+		if ( ! is_user_logged_in() ) {
+			return $this->render( $attributes, $content );
+		}
+
+		return parent::middleware( $attributes, $content );
+	}
+
+	/**
 	 * Render the block
 	 *
 	 * @param array  $attributes Block attributes.
@@ -36,7 +101,11 @@ class Block extends DashboardPage {
 	 */
 	public function render( $attributes, $content ) {
 		if ( ! is_user_logged_in() ) {
-			return \SureCart::block()->render( 'web/login' );
+			return $this->renderUrlScreenOnce(
+				function () {
+					return \SureCart::block()->render( 'web/login' );
+				}
+			);
 		}
 
 		// get the current page tab and possible id.
@@ -78,7 +147,11 @@ class Block extends DashboardPage {
 
 			// The controller's own allowlist decides what is routable.
 			if ( $block->canHandle( $action ) ) {
-				return $this->passwordNag() . '<sc-spacing class="sc-customer-dashboard" style="--spacing: var(--sc-spacing-xx-large); font-size: 15px;">' . $before . $block->handle( $action ) . $after . '</sc-spacing>';
+				return $this->renderUrlScreenOnce(
+					function () use ( $before, $block, $action, $after ) {
+						return $this->passwordNag() . '<sc-spacing class="sc-customer-dashboard" style="--spacing: var(--sc-spacing-xx-large); font-size: 15px;">' . $before . $block->handle( $action ) . $after . '</sc-spacing>';
+					}
+				);
 			}
 		}
 

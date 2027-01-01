@@ -1,8 +1,8 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-25e5af33.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { o as openWormhole } from './consumer-f1775a76.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './add-query-args-0e2a8393.js';
 import './remove-query-args-938c53ea.js';
 
@@ -54,7 +54,7 @@ const ScCustomOrderPriceInput = class {
         try {
             this.fetching = true;
             this.price = (await apiFetch({
-                path: `surecart/v1/prices/${this.priceId}`,
+                path: `surecart/v1/prices/${encodeURIComponent(this.priceId)}`,
             }));
         }
         catch (err) {

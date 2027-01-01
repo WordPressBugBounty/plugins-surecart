@@ -17,7 +17,6 @@ $confirm_id  = wp_unique_id( 'sc-customer-password-confirm-' );
 		required
 		pattern="(?=.*?[#?!@$%^&amp;*\-]).{6,}"
 		title="<?php esc_attr_e( 'Use at least 6 characters, including a special character (#?!@$%^&*-).', 'surecart' ); ?>"
-		data-wp-on--input="actions.updateField"
 		data-wp-on--change="surecart/customer-account::actions.matchPassword"
 	/>
 </div>

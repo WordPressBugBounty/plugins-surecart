@@ -86,7 +86,7 @@ $card_classic_attrs = get_block_wrapper_attributes(
 				<?php echo $amount_row; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup built above. ?>
 			</div>
 		</div>
-		<div class="sc-order-bump__footer" data-wp-bind--hidden="!context.bump.description" hidden>
+		<div class="sc-order-bump__footer" data-wp-bind--hidden="!state.bumpRenderedDescription" hidden>
 			<hr class="sc-order-bump__divider" />
 			<div class="sc-order-bump__product">
 				<?php echo $parts['image'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- routed leaf markup. ?>

@@ -44,6 +44,7 @@ export declare class ScCustomerPhone {
     scFocus: EventEmitter<void>;
     /** Emitted when the control loses focus. */
     scBlur: EventEmitter<void>;
+    /** Saved now, not at submit: a carrier may quote no shipping rate until the checkout has a phone. */
     handleChange(): Promise<void>;
     reportValidity(): Promise<boolean>;
     componentWillLoad(): void;

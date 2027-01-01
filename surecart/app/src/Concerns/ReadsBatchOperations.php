@@ -10,8 +10,8 @@ use SureCart\Rest\BatchesRestServiceProvider;
  *
  * `/batch_operations` returns them directly; `/batches` embeds them whenever
  * the caller expands `batch_operations`, and query params are forwarded to the
- * platform verbatim. Both routes must apply the same rule, or the expand is a
- * way around the direct route's gate.
+ * platform verbatim. Both routes must apply the same rule, and neither may
+ * return an expanded `batch`, or the expand is a way around the gate.
  */
 trait ReadsBatchOperations {
 	/**
@@ -28,5 +28,32 @@ trait ReadsBatchOperations {
 		$cap = BatchesRestServiceProvider::requiredCapabilityFor( (string) $method, (string) $path );
 
 		return $cap && current_user_can( $cap );
+	}
+
+	/**
+	 * Replace an expanded `batch` on an operation with its id.
+	 *
+	 * An expanded batch can embed its sibling operations, which never pass
+	 * through {@see currentUserCanReadOperation()}, so `batch.batch_operations`
+	 * would be a way around the gate on either route.
+	 *
+	 * @param mixed $operation Batch operation (model, object or array shape).
+	 *
+	 * @return mixed The operation, with `batch` reduced to an id.
+	 */
+	protected function collapseExpandedBatch( $operation ) {
+		$batch = is_array( $operation ) ? ( $operation['batch'] ?? null ) : ( is_object( $operation ) ? ( $operation->batch ?? null ) : null );
+		if ( ! is_array( $batch ) && ! is_object( $batch ) ) {
+			return $operation;
+		}
+
+		$id = is_object( $batch ) ? ( $batch->id ?? null ) : ( $batch['id'] ?? null );
+		if ( is_array( $operation ) ) {
+			$operation['batch'] = $id;
+		} else {
+			$operation->batch = $id;
+		}
+
+		return $operation;
 	}
 }

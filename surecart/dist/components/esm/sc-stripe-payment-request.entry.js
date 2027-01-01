@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, h, a as getElement } from './index-25e5af33.js';
 import { p as pure } from './pure-963214cb.js';
 import { s as state, o as onChange } from './mutations-54fc7af1.js';
-import { c as createOrUpdateCheckout, f as finalizeCheckout } from './index-51f673c2.js';
+import { c as createOrUpdateCheckout, f as finalizeCheckout } from './index-af9cb83e.js';
 import { c as createErrorNotice } from './mutations-7458343f.js';
 import { o as openWormhole } from './consumer-f1775a76.js';
 import './index-18f5a1bc.js';
@@ -13,9 +13,9 @@ import './google-e9085e27.js';
 import './currency-eb33deae.js';
 import './store-fd165874.js';
 import './price-39d60d32.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 
 const scStripePaymentRequestCss = ":host{display:block}.or{display:none;margin:var(--sc-form-section-spacing) 0}.request--loaded .or{display:block}";
 const ScStripePaymentRequestStyle0 = scStripePaymentRequestCss;

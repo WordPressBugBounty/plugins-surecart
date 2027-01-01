@@ -9,12 +9,20 @@ $bar = \SureCart::setupGuide()->bar();
 if ( empty( $bar ) ) {
 	return;
 }
+
+/**
+ * Fires when the setup bar prints on an admin page.
+ *
+ * @param array $bar What the bar shows.
+ */
+do_action( 'surecart/setup_guide/bar_rendered', $bar );
 ?>
 <style>
 	/*
 	 * Not dismissible by design: it is the only persistent signal that setup is
-	 * unfinished (or that the claim window expired), and it goes away once the
-	 * sixth step lands or the merchant hides the setup guide (the expired prompt stays).
+	 * unfinished (or that the claim window expired, or the store is about to be
+	 * deleted), and it goes away once the sixth step lands or the merchant hides the
+	 * setup guide (the expired and deletion prompts stay).
 	 */
 	.sc-setup-bar {
 		box-sizing: border-box;
@@ -37,6 +45,13 @@ if ( empty( $bar ) ) {
 	#wpcontent > .sc-setup-bar {
 		width: calc(100% + 20px);
 		margin-inline-start: -20px;
+	}
+
+	/* Up to 600px core offsets the toolbar on #wpbody, which starts below this bar. Padding, as a margin would collapse through to <body>. */
+	@media screen and (max-width: 600px) {
+		#wpcontent:has(> .sc-setup-bar:not([hidden])) {
+			padding-top: var(--wp-admin--admin-bar--height, 46px);
+		}
 	}
 
 	.sc-setup-bar[hidden] {
@@ -90,22 +105,28 @@ if ( empty( $bar ) ) {
 		}
 	}
 
-	/* An expired claim is a problem to resolve, not progress, so it reads as a warning (WP notice palette). */
+	/* An expired claim or a deletion within 30 days is a problem to resolve, not progress, so it reads as a warning (WP notice palette). */
 	.sc-setup-bar[data-expired],
 	.sc-setup-bar[data-expired]:hover,
 	.sc-setup-bar[data-expired]:focus,
-	.sc-setup-bar[data-expired]:visited {
+	.sc-setup-bar[data-expired]:visited,
+	.sc-setup-bar[data-urgent],
+	.sc-setup-bar[data-urgent]:hover,
+	.sc-setup-bar[data-urgent]:focus,
+	.sc-setup-bar[data-urgent]:visited {
 		background: #fcf9e8;
 		color: #1e1e1e;
 		border-bottom: 1px solid #dba617;
 	}
 
-	.sc-setup-bar[data-expired]:focus-visible {
+	.sc-setup-bar[data-expired]:focus-visible,
+	.sc-setup-bar[data-urgent]:focus-visible {
 		outline-color: currentColor;
 	}
 
 	@media (hover: hover) {
-		.sc-setup-bar[data-expired]:hover {
+		.sc-setup-bar[data-expired]:hover,
+		.sc-setup-bar[data-urgent]:hover {
 			background: #f5e6ab;
 		}
 	}
@@ -125,6 +146,17 @@ if ( empty( $bar ) ) {
 	<span class="sc-setup-bar-cta">
 		<?php esc_html_e( 'Contact support', 'surecart' ); ?>
 		<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'surecart' ); ?></span>
+		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+	</span>
+</a>
+<?php elseif ( ! empty( $bar['deletion'] ) ) : ?>
+<a class="sc-setup-bar" id="sc-setup-bar" href="<?php echo esc_url( $bar['deletion']['url'] ); ?>" data-deletion<?php echo ! empty( $bar['deletion']['urgent'] ) ? ' data-urgent' : ''; ?><?php echo ! empty( $bar['hidden'] ) ? ' hidden' : ''; ?>>
+	<span class="sc-setup-bar-text">
+		<strong><?php echo esc_html( $bar['deletion']['title'] ); ?></strong>
+		<?php echo esc_html( $bar['deletion']['text'] ); ?>
+	</span>
+	<span class="sc-setup-bar-cta">
+		<?php esc_html_e( 'Claim your store', 'surecart' ); ?>
 		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 	</span>
 </a>

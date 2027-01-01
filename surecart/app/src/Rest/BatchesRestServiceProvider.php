@@ -72,9 +72,10 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 					'items'       => [
 						'type'       => 'object',
 						'properties' => [
-							'http_method' => [ 'type' => 'string' ],
-							'path'        => [ 'type' => 'string' ],
-							'body'        => [ 'type' => 'object' ],
+							'http_method'  => [ 'type' => 'string' ],
+							'path'         => [ 'type' => 'string' ],
+							'body'         => [ 'type' => 'object' ],
+							'query_params' => [ 'type' => 'object' ],
 						],
 					],
 				],
@@ -140,6 +141,13 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 	];
 
 	/**
+	 * The fields of an operation that are sent to the platform.
+	 *
+	 * @var string[]
+	 */
+	private const OPERATION_FIELDS = [ 'http_method', 'path', 'body', 'query_params' ];
+
+	/**
 	 * Index permissions.
 	 *
 	 * @param \WP_REST_Request $request Full details about the request.
@@ -153,8 +161,8 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 	 * Find permissions.
 	 *
 	 * Coarse gate only — no platform call here, the client polls this route on
-	 * an interval. Ownership is enforced in BatchesController::find() on the
-	 * one fetch it already makes.
+	 * an interval. BatchesController::find() redacts the operations the caller
+	 * may not read.
 	 *
 	 * @param \WP_REST_Request $request Full details about the request.
 	 * @return bool
@@ -180,20 +188,20 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 			);
 		}
 
-		$operations = $request->get_param( 'batch_operations' );
-		if ( empty( $operations ) || ! is_array( $operations ) ) {
+		$operations = self::operationsFrom( $request );
+		if ( empty( $operations ) ) {
 			return new \WP_Error(
 				'rest_invalid_param',
-				__( 'A batch must contain at least one operation.', 'surecart' ),
+				__( 'A batch must contain at least one operation, sent as JSON.', 'surecart' ),
 				[ 'status' => 400 ]
 			);
 		}
 
 		foreach ( $operations as $op ) {
-			$cap = self::requiredCapabilityFor(
-				$op['http_method'] ?? '',
-				$op['path'] ?? ''
-			);
+			$http_method = $op['http_method'] ?? '';
+			$path        = $op['path'] ?? '';
+			// Anything but a string is refused here, as requiredCapabilityFor() would throw on it.
+			$cap = is_string( $http_method ) && is_string( $path ) ? self::requiredCapabilityFor( $http_method, $path ) : null;
 			if ( ! $cap ) {
 				return new \WP_Error(
 					'rest_forbidden',
@@ -211,6 +219,33 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 		}
 
 		return true;
+	}
+
+	/**
+	 * The operations of a create request, each reduced to the fields the
+	 * platform accepts.
+	 *
+	 * The permission check and the controller both read this, so what gets
+	 * checked is exactly what gets sent. Only the JSON body counts, as that is
+	 * the only body the controller forwards.
+	 *
+	 * @param \WP_REST_Request $request Full details about the request.
+	 * @return array[]
+	 */
+	public static function operationsFrom( \WP_REST_Request $request ): array {
+		$params     = (array) $request->get_json_params();
+		$operations = $params['batch_operations'] ?? [];
+		if ( ! is_array( $operations ) ) {
+			return [];
+		}
+
+		return array_map(
+			function ( $operation ) {
+				// A non-array entry comes out empty, which the permission check refuses.
+				return array_intersect_key( (array) $operation, array_flip( self::OPERATION_FIELDS ) );
+			},
+			array_values( $operations )
+		);
 	}
 
 	/**
@@ -235,6 +270,11 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 	 * @return string|null
 	 */
 	public static function requiredCapabilityFor( string $http_method, string $path ): ?string {
+		$path = self::routedPath( $path );
+		// A `.` or `..` segment could resolve to another resource than the one checked.
+		if ( preg_match( '#(^|/)(\.|%2e){1,2}(/|$)#i', $path ) ) {
+			return null;
+		}
 		if ( ! preg_match( '#^/v1/([a-z_]+)#i', $path, $matches ) ) {
 			return null;
 		}
@@ -263,7 +303,30 @@ class BatchesRestServiceProvider extends RestServiceProvider implements RestServ
 		if ( 'POST' === $verb && preg_match( '#^/v1/[a-z_]+/?$#i', $path ) ) {
 			return 'publish_' . $suffix;
 		}
+		// Duplicating creates a copy, which RestServiceProvider gates with create_item_permissions_check.
+		if ( 'POST' === $verb && preg_match( '#^/v1/[a-z_]+/[^/]+/duplicate$#i', $path ) ) {
+			return 'publish_' . $suffix;
+		}
 
 		return 'edit_' . $suffix;
+	}
+
+	/**
+	 * The path as the platform routes it, so `/v1//products/` and
+	 * `/v1/products.json` are judged as the collection they create on.
+	 *
+	 * Rails ignores repeated and trailing slashes and reads a trailing
+	 * `.{format}`; a query or fragment is not part of the route. Only used to
+	 * pick the capability; the forwarded path is left alone.
+	 *
+	 * @param string $path Operation path.
+	 * @return string
+	 */
+	private static function routedPath( string $path ): string {
+		$path = preg_replace( '#[?\#].*$#s', '', $path );
+		$path = rtrim( preg_replace( '#/{2,}#', '/', $path ), '/' );
+		$path = preg_replace( '#\.[^/.]+$#', '', $path );
+
+		return rtrim( $path, '/' );
 	}
 }

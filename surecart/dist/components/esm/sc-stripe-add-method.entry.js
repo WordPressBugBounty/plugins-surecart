@@ -1,9 +1,9 @@
 import { r as registerInstance, h } from './index-25e5af33.js';
 import { p as pure } from './pure-963214cb.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './remove-query-args-938c53ea.js';
 
 const scStripeAddMethodCss = "sc-stripe-add-method{display:block}sc-stripe-add-method [hidden]{display:none}.loader{display:grid;height:128px;gap:2em}.loader__row{display:flex;align-items:flex-start;justify-content:space-between;gap:1em}.loader__details{display:grid;gap:0.5em}";

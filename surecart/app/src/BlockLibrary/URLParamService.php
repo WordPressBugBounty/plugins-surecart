@@ -618,7 +618,7 @@ class URLParamService {
 		return $this->encodeBrackets(
 			remove_query_arg(
 				[ $this->getKey( $this->pagination_key, $instance_id ) ],
-				add_query_arg( $key, empty( $values ) ? false : urlencode_deep( array_values( $values ) ), $this->url )
+				add_query_arg( $key, empty( $values ) ? false : urlencode_deep( $this->normalizeFilters( $values ) ), $this->url )
 			)
 		);
 	}

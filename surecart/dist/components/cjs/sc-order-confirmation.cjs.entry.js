@@ -3,8 +3,8 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
-require('./fetch-6fe76a07.js');
-const util = require('./util-65825c33.js');
+require('./fetch-967d7632.js');
+const util = require('./util-562fd41f.js');
 const universe = require('./universe-1db52218.js');
 const addQueryArgs = require('./add-query-args-49dcb630.js');
 const index$1 = require('./index-7ced8198.js');

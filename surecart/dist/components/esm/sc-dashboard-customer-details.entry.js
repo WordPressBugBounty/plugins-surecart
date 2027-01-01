@@ -1,9 +1,9 @@
 import { r as registerInstance, h, a as getElement } from './index-25e5af33.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import { o as onFirstVisible } from './lazy-deb42890.js';
 import { a as addQueryArgs } from './add-query-args-0e2a8393.js';
 import { a as apiFetch } from './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './remove-query-args-938c53ea.js';
 
 const scDashboardCustomerDetailsCss = ":host{display:block;position:relative}.customer-details{display:grid;gap:0.75em}";
@@ -30,7 +30,7 @@ const ScDashboardCustomerDetails = class {
         try {
             this.loading = true;
             this.customer = (await await apiFetch({
-                path: addQueryArgs(`surecart/v1/customers/${this.customerId}`, {
+                path: addQueryArgs(`surecart/v1/customers/${encodeURIComponent(this.customerId)}`, {
                     expand: ['shipping_address', 'billing_address', 'tax_identifier'],
                 }),
             }));
@@ -49,7 +49,7 @@ const ScDashboardCustomerDetails = class {
         }
     }
     render() {
-        return (h("sc-customer-details", { key: '5594bae3670c20dfebf8908c5bbb7f054c1e4f95', exportparts: "base, heading, heading-text, heading-title, heading-description, error__base, error__icon, error__text, error__title, error__message, test-tag__base, test-tag__content, button__base, button__label, button__prefix", customer: this.customer, loading: this.loading, error: this.error, heading: this.heading, "edit-link": addQueryArgs(window.location.href, {
+        return (h("sc-customer-details", { key: '1b3b34e15c7b1bb318ae3c50713bc9216ff32838', exportparts: "base, heading, heading-text, heading-title, heading-description, error__base, error__icon, error__text, error__title, error__message, test-tag__base, test-tag__content, button__base, button__label, button__prefix", customer: this.customer, loading: this.loading, error: this.error, heading: this.heading, "edit-link": addQueryArgs(window.location.href, {
                 action: 'edit',
                 model: 'customer',
                 id: this.customerId,

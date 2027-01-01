@@ -3,10 +3,10 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-be4abba1.js');
-require('./fetch-6fe76a07.js');
+require('./fetch-967d7632.js');
 const consumer = require('./consumer-b58230e6.js');
 const index$1 = require('./index-7ced8198.js');
-require('./util-65825c33.js');
+require('./util-562fd41f.js');
 require('./add-query-args-49dcb630.js');
 require('./remove-query-args-b57e8cd3.js');
 
@@ -58,7 +58,7 @@ const ScCustomOrderPriceInput = class {
         try {
             this.fetching = true;
             this.price = (await index$1.apiFetch({
-                path: `surecart/v1/prices/${this.priceId}`,
+                path: `surecart/v1/prices/${encodeURIComponent(this.priceId)}`,
             }));
         }
         catch (err) {

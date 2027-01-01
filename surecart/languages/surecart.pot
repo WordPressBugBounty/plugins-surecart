@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SureCart 5.0.3\n"
+"Project-Id-Version: SureCart 5.0.4\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T18:56:11+00:00\n"
+"POT-Creation-Date: 2027-01-01T07:04:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 
@@ -3992,8 +3992,8 @@ msgstr ""
 #: components/dataview-list/modeField.js:37
 #: Blocks/Form/components/Mode.js:12
 #: Blocks/Form/components/Mode.js:32
-#: src/blocks/customer-billing-form/view.php:10
-#: src/blocks/customer-subscription-payment/view.php:33
+#: src/blocks/customer-billing-form/view.php:21
+#: src/blocks/customer-subscription-payment/view.php:34
 #: sc-customer-details2.js:67
 #: sc-customer-edit.js:103
 #: sc-payment-methods-list.js:169
@@ -4273,7 +4273,7 @@ msgstr ""
 #: src/Controllers/Admin/AffiliationReferrals/AffiliationReferralsListTable.php:152
 #: src/Controllers/Admin/AutoFees/AutoFeesListTable.php:287
 #: src/Controllers/Admin/Reviews/ReviewsListTable.php:362
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:160
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:157
 #: admin/bundles/confirm-bulk-delete.php:67
 #: admin/customers/confirm-bulk-delete.php:67
 #: admin/products/confirm-bulk-delete.php:67
@@ -5759,7 +5759,7 @@ msgstr ""
 #: orders/modules/OrderResendNotificationModal.js:61
 #: orders/modules/ReturnRequest/ReturnCancelConfirmModal.js:63
 #: src/blocks/customer-subscription-payment/view.php:12
-#: src/blocks/customer-subscription-payment/view.php:66
+#: src/blocks/customer-subscription-payment/view.php:67
 #: sc-subscription-payment.js:139
 #: sc-subscription-payment.js:148
 msgid "Go Back"
@@ -6819,11 +6819,7 @@ msgstr ""
 msgid "Sorry, you are not allowed to change this setting."
 msgstr ""
 
-#: src/Controllers/Rest/BatchesController.php:103
-msgid "You can only access batches you created."
-msgstr ""
-
-#: src/Controllers/Rest/BatchOperationsController.php:90
+#: src/Controllers/Rest/BatchOperationsController.php:94
 msgid "You are not allowed to view this batch operation."
 msgstr ""
 
@@ -7056,8 +7052,8 @@ msgstr ""
 #: settings/processors/CreateEditPaymentMethod.js:56
 #: src/blocks/customer-login/controller.php:16
 #: src/blocks/customer-payment-method-add/controller.php:139
-#: src/blocks/customer-subscription-cancel/controller.php:99
-#: src/blocks/customer-subscription-payment/controller.php:96
+#: src/blocks/customer-subscription-cancel/controller.php:104
+#: src/blocks/customer-subscription-payment/controller.php:94
 #: src/scripts/checkout-form/payments.js:171
 #: src/scripts/saved-items/shared.js:132
 #: mutations3.js:30
@@ -7267,7 +7263,7 @@ msgstr ""
 #: Blocks/Phone/edit.js:38
 #: Blocks/Phone/edit.js:69
 #: src/blocks/checkout-phone/view.php:7
-#: src/blocks/customer-billing-form/controller.php:59
+#: src/blocks/customer-billing-form/controller.php:49
 #: src/blocks/checkout-phone/edit.js:32
 #: src/blocks/checkout-phone/edit.js:118
 #: src/blocks/customer-billing-form/edit.js:20
@@ -7289,7 +7285,7 @@ msgstr ""
 #: Blocks/Address/edit.js:201
 #: Blocks/Dashboard/CustomerBillingDetails/edit.js:75
 #: src/blocks/checkout-billing-address/controller.php:2
-#: src/blocks/customer-billing-form/view.php:28
+#: src/blocks/customer-billing-form/view.php:39
 #: src/blocks/checkout-billing-address/edit.js:46
 #: src/blocks/checkout-billing-address/edit.js:51
 #: src/blocks/checkout-billing-address/edit.js:125
@@ -7312,12 +7308,12 @@ msgstr ""
 #: Blocks/Address/edit.js:174
 #: Blocks/Dashboard/CustomerBillingDetails/edit.js:64
 #: src/blocks/checkout-shipping-address/controller.php:5
-#: src/blocks/customer-billing-form/view.php:18
+#: src/blocks/customer-billing-form/view.php:29
 #: src/blocks/checkout-shipping-address/edit.js:45
 #: src/blocks/checkout-shipping-address/edit.js:50
 #: src/blocks/checkout-shipping-address/edit.js:107
 #: src/blocks/customer-billing-form/edit.js:22
-#: src/scripts/checkout-form/getters.js:986
+#: src/scripts/checkout-form/getters.js:998
 #: sc-customer-details2.js:46
 #: sc-customer-edit.js:103
 #: sc-order-shipping-address2.js:103
@@ -7333,8 +7329,8 @@ msgstr ""
 #: Blocks/TaxIdInput/deprecated.js:7
 #: Blocks/TaxIdInput/edit.js:113
 #: src/blocks/checkout-tax-id/view.php:17
-#: src/blocks/customer-billing-form/controller.php:48
-#: src/blocks/customer-billing-form/controller.php:54
+#: src/blocks/customer-billing-form/controller.php:38
+#: src/blocks/customer-billing-form/controller.php:44
 #: src/blocks/customer-billing-form/edit.js:28
 #: sc-tax-id-input2.js:33
 #: sc-tax-id-input2.js:88
@@ -7518,7 +7514,7 @@ msgstr ""
 #: src/CustomerDashboard/Resources/DownloadResource.php:118
 #: src/CustomerDashboard/Resources/FileResource.php:132
 #: src/CustomerDashboard/Router.php:162
-#: customer-dashboard/download-files.php:54
+#: customer-dashboard/download-files.php:57
 #: components/MediaLibrary/Preview.js:213
 #: invoices/components/ReceiptDownload.js:39
 #: products/modules/SingleDownload.js:316
@@ -7774,8 +7770,8 @@ msgstr ""
 
 #. translators: 1: expiry month, 2: expiry year
 #: src/CustomerDashboard/Resources/PaymentMethodResource.php:88
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:181
-#: src/blocks/customer-subscription-payment/view.php:30
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:178
+#: src/blocks/customer-subscription-payment/view.php:31
 msgid "Exp. %1$s/%2$s"
 msgstr ""
 
@@ -7839,22 +7835,22 @@ msgstr ""
 msgid "Make Default"
 msgstr ""
 
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:151
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:148
 #: sc-payment-methods-list.js:196
 msgid "A default payment method will be used as a fallback in case other payment methods get removed from a subscription."
 msgstr ""
 
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:155
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:152
 #: sc-payment-methods-list.js:196
 msgid "Update All Subscriptions"
 msgstr ""
 
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:156
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:153
 #: sc-payment-methods-list.js:196
 msgid "Update all existing subscriptions to use this payment method"
 msgstr ""
 
-#: src/CustomerDashboard/Resources/PaymentMethodResource.php:166
+#: src/CustomerDashboard/Resources/PaymentMethodResource.php:163
 #: sc-payment-methods-list.js:196
 #: sc-subscription-payment-method.js:108
 msgid "Are you sure you want to remove this payment method?"
@@ -11488,7 +11484,7 @@ msgstr ""
 #: src/blocks/checkout-shipping-choices/view.php:7
 #: src/blocks/checkout-shipping-choices/edit.js:52
 #: src/blocks/checkout-shipping-choices/edit.js:148
-#: src/scripts/checkout-form/getters.js:788
+#: src/scripts/checkout-form/getters.js:800
 #: sc-order-bump2.js:98
 #: sc-order-bump2.js:105
 #: sc-price2.js:34
@@ -12309,27 +12305,27 @@ msgstr ""
 msgid "Operations to execute as part of this batch."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:95
+#: src/Rest/BatchesRestServiceProvider.php:96
 msgid "Page of items returned."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:99
+#: src/Rest/BatchesRestServiceProvider.php:100
 msgid "Items per page (1-100)."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:178
+#: src/Rest/BatchesRestServiceProvider.php:186
 msgid "You are not allowed to use the batch endpoint."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:187
-msgid "A batch must contain at least one operation."
+#: src/Rest/BatchesRestServiceProvider.php:195
+msgid "A batch must contain at least one operation, sent as JSON."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:200
+#: src/Rest/BatchesRestServiceProvider.php:208
 msgid "Unsupported operation in batch."
 msgstr ""
 
-#: src/Rest/BatchesRestServiceProvider.php:207
+#: src/Rest/BatchesRestServiceProvider.php:215
 msgid "You are not allowed to perform one or more operations in this batch."
 msgstr ""
 
@@ -12641,6 +12637,18 @@ msgstr ""
 
 #: src/Rest/CustomerRestServiceProvider.php:190
 msgid "You must be logged in to access your customer record."
+msgstr ""
+
+#: src/Rest/DirectUploadRestServiceProvider.php:84
+msgid "Whether the file is public or private."
+msgstr ""
+
+#: src/Rest/DirectUploadRestServiceProvider.php:89
+msgid "The file metadata used to create the blob."
+msgstr ""
+
+#: src/Rest/DirectUploadRestServiceProvider.php:105
+msgid "The base64 encoded MD5 digest of the file."
 msgstr ""
 
 #: src/Rest/DownloadRestServiceProvider.php:81
@@ -13414,23 +13422,38 @@ msgstr ""
 msgid "No Thanks"
 msgstr ""
 
-#: src/SetupGuide/SetupGuideService.php:521
+#. translators: %s: the day the unclaimed store is deleted, in the site's date format.
+#: src/SetupGuide/SetupGuideService.php:489
+msgid "Your SureCart store will be deleted on %s."
+msgstr ""
+
+#. translators: "it" is the SureCart store named in the sentence before.
+#: src/SetupGuide/SetupGuideService.php:493
+msgid "Claim it for free to keep your products, orders and customers."
+msgstr ""
+
+#: src/SetupGuide/SetupGuideService.php:533
+#: layouts/partials/setup-bar.php:159
+msgid "Claim your store"
+msgstr ""
+
+#: src/SetupGuide/SetupGuideService.php:635
 msgid "Connect your store before launching it."
 msgstr ""
 
-#: src/SetupGuide/SetupGuideService.php:526
+#: src/SetupGuide/SetupGuideService.php:640
 msgid "Your store can’t take live payments yet. Launch once your payment processor is approved for live payments, or add a manual payment method."
 msgstr ""
 
-#: src/SetupGuide/SetupGuideService.php:531
+#: src/SetupGuide/SetupGuideService.php:645
 msgid "The default checkout form could not be found."
 msgstr ""
 
-#: src/SetupGuide/SetupGuideService.php:551
+#: src/SetupGuide/SetupGuideService.php:665
 msgid "Demo products are not available for this store."
 msgstr ""
 
-#: src/SetupGuide/SetupGuideService.php:555
+#: src/SetupGuide/SetupGuideService.php:669
 msgid "Demo products can only be added to an empty store."
 msgstr ""
 
@@ -13458,7 +13481,7 @@ msgstr ""
 #: settings/mcp/connect/ConnectWizard.js:280
 #: Blocks/Form/Block.php:118
 #: Blocks/Form/edit.js:541
-#: src/blocks/customer-subscription-cancel/view.php:39
+#: src/blocks/customer-subscription-cancel/view.php:40
 #: sc-cancel-survey2.js:90
 #: sc-checkout-stock-alert2.js:254
 #: sc-order-confirm-provider2.js:105
@@ -13470,7 +13493,7 @@ msgstr ""
 #: src/Support/Blocks/CheckoutStateSeedService.php:159
 #: Blocks/Form/Block.php:107
 #: Blocks/Form/edit.js:409
-#: src/scripts/checkout-form/getters.js:1237
+#: src/scripts/checkout-form/getters.js:1249
 #: store4.js:97
 msgid "Submitting..."
 msgstr ""
@@ -13478,7 +13501,7 @@ msgstr ""
 #: src/Support/Blocks/CheckoutStateSeedService.php:160
 #: Blocks/Form/Block.php:108
 #: Blocks/Form/edit.js:426
-#: src/scripts/checkout-form/getters.js:1239
+#: src/scripts/checkout-form/getters.js:1251
 #: store4.js:98
 msgid "Processing..."
 msgstr ""
@@ -13486,14 +13509,14 @@ msgstr ""
 #: src/Support/Blocks/CheckoutStateSeedService.php:161
 #: Blocks/Form/Block.php:109
 #: Blocks/Form/edit.js:443
-#: src/scripts/checkout-form/getters.js:1241
+#: src/scripts/checkout-form/getters.js:1253
 #: store4.js:99
 msgid "Finalizing..."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:162
 #: Blocks/Form/Block.php:110
-#: src/scripts/checkout-form/getters.js:1243
+#: src/scripts/checkout-form/getters.js:1255
 #: sc-password-nag.js:93
 #: store4.js:100
 msgid "Success!"
@@ -13503,7 +13526,7 @@ msgstr ""
 #: Blocks/Form/Block.php:111
 #: Blocks/Form/edit.js:460
 #: Blocks/Form/edit.js:481
-#: src/scripts/checkout-form/getters.js:1247
+#: src/scripts/checkout-form/getters.js:1259
 #: store4.js:101
 msgid "Success! Redirecting..."
 msgstr ""
@@ -13599,9 +13622,9 @@ msgstr ""
 #: src/blocks/customer-billing-form/controller.php:24
 #: src/blocks/checkout-billing-address/edit.js:183
 #: src/blocks/checkout-shipping-address/edit.js:140
-#: src/scripts/checkout-form/getters.js:953
-#: src/scripts/checkout-form/getters.js:987
-#: src/scripts/checkout-form/getters.js:1141
+#: src/scripts/checkout-form/getters.js:965
+#: src/scripts/checkout-form/getters.js:999
+#: src/scripts/checkout-form/getters.js:1153
 #: sc-address-suggestions2.js:17405
 #: sc-address2.js:36
 #: sc-form-components-validator2.js:179
@@ -13613,8 +13636,8 @@ msgstr ""
 #: blocks/checkout-address-fields.php:203
 #: src/blocks/checkout-billing-address/edit.js:192
 #: src/blocks/checkout-shipping-address/edit.js:149
-#: src/scripts/checkout-form/getters.js:961
-#: src/scripts/checkout-form/getters.js:1149
+#: src/scripts/checkout-form/getters.js:973
+#: src/scripts/checkout-form/getters.js:1161
 msgid "Apartment, suite, etc. (optional)"
 msgstr ""
 
@@ -13626,8 +13649,8 @@ msgstr ""
 #: src/blocks/checkout-billing-address/edit.js:205
 #: src/blocks/checkout-shipping-address/edit.js:162
 #: src/blocks/customer-billing-form/edit.js:24
-#: src/scripts/checkout-form/getters.js:968
-#: src/scripts/checkout-form/getters.js:1156
+#: src/scripts/checkout-form/getters.js:980
+#: src/scripts/checkout-form/getters.js:1168
 #: sc-address2.js:46
 msgid "City"
 msgstr ""
@@ -13637,8 +13660,8 @@ msgstr ""
 #: blocks/checkout-address-fields.php:246
 #: blocks/checkout-address-fields.php:258
 #: settings/tax-region/RegistrationForm.js:76
-#: src/scripts/checkout-form/getters.js:974
-#: src/scripts/checkout-form/getters.js:1162
+#: src/scripts/checkout-form/getters.js:986
+#: src/scripts/checkout-form/getters.js:1174
 msgid "State"
 msgstr ""
 
@@ -13647,8 +13670,8 @@ msgstr ""
 #: blocks/checkout-address-fields.php:276
 #: src/blocks/checkout-billing-address/edit.js:219
 #: src/blocks/checkout-shipping-address/edit.js:176
-#: src/scripts/checkout-form/getters.js:980
-#: src/scripts/checkout-form/getters.js:1168
+#: src/scripts/checkout-form/getters.js:992
+#: src/scripts/checkout-form/getters.js:1180
 msgid "ZIP / Postal Code"
 msgstr ""
 
@@ -13674,7 +13697,7 @@ msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:195
 #: src/blocks/checkout-shipping-choices/edit.js:97
-#: src/scripts/checkout-form/getters.js:1231
+#: src/scripts/checkout-form/getters.js:1243
 #: sc-shipping-choices2.js:73
 msgid "Standard Shipping"
 msgstr ""
@@ -13700,7 +13723,7 @@ msgstr ""
 
 #. translators: %d: number of items in the bundle.
 #: src/Support/Blocks/CheckoutStateSeedService.php:202
-#: src/scripts/checkout-form/getters.js:1327
+#: src/scripts/checkout-form/getters.js:1339
 msgid "Items included: %d"
 msgstr ""
 
@@ -13743,34 +13766,34 @@ msgstr ""
 
 #. translators: %s: discount (e.g. "$5.00" or "10%").
 #: src/Support/Blocks/CheckoutStateSeedService.php:213
-#: src/scripts/checkout-form/getters.js:761
-#: src/scripts/checkout-form/getters.js:771
+#: src/scripts/checkout-form/getters.js:773
+#: src/scripts/checkout-form/getters.js:783
 msgid "Save %s"
 msgstr ""
 
 #. translators: %s: percentage number, e.g. "10". %% is the percent sign.
 #: src/Support/Blocks/CheckoutStateSeedService.php:215
-#: src/scripts/checkout-form/getters.js:777
+#: src/scripts/checkout-form/getters.js:789
 msgid "%s%%"
 msgstr ""
 
 #. translators: %s: tax name from the checkout, e.g. "VAT" or "IGST"; may be empty.
 #: src/Support/Blocks/CheckoutStateSeedService.php:217
 #: src/blocks/checkout-tax-label/edit.js:48
-#: src/scripts/checkout-form/getters.js:1486
+#: src/scripts/checkout-form/getters.js:1498
 #: sc-line-item-tax2.js:19
 msgid "Estimated %s"
 msgstr ""
 
 #. translators: %s: order bump name.
 #: src/Support/Blocks/CheckoutStateSeedService.php:220
-#: src/scripts/checkout-form/getters.js:820
+#: src/scripts/checkout-form/getters.js:832
 msgid "Add %s to order"
 msgstr ""
 
 #. translators: %s: order bump name.
 #: src/Support/Blocks/CheckoutStateSeedService.php:222
-#: src/scripts/checkout-form/getters.js:812
+#: src/scripts/checkout-form/getters.js:824
 msgid "Remove %s from order"
 msgstr ""
 
@@ -13806,7 +13829,7 @@ msgstr ""
 
 #. translators: %s: the currency code.
 #: src/Support/Blocks/CheckoutStateSeedService.php:230
-#: src/scripts/checkout-form/getters.js:1571
+#: src/scripts/checkout-form/getters.js:1583
 #: sc-line-item-total.js:79
 #: sc-upsell-totals.js:45
 msgid "Your payment will be processed in %s."
@@ -13818,7 +13841,7 @@ msgid "An error occurred."
 msgstr ""
 
 #: src/Support/Blocks/CheckoutStateSeedService.php:232
-#: src/scripts/checkout-form/index.js:1205
+#: src/scripts/checkout-form/index.js:1204
 #: sc-session-provider2.js:457
 msgid "Some products in your order were outdated and have been updated. Please review your order summary before proceeding to payment."
 msgstr ""
@@ -17823,7 +17846,7 @@ msgstr[1] ""
 #: components/ColorPopup.js:90
 #: controls/AddPriceUI.js:71
 #: formats/AddPriceUI.js:112
-#: src/blocks/customer-action/view.php:38
+#: src/blocks/customer-action/view.php:52
 #: src/blocks/customer-saved-items/view.php:321
 #: sc-license.js:192
 #: sc-password-nag.js:95
@@ -17866,8 +17889,8 @@ msgstr ""
 #: settings/SettingsTemplate.js:66
 #: settings/shipping/zone/ShippingZoneForm.js:360
 #: settings/tax-override/TaxOverrideModal.js:299
-#: src/blocks/customer-account-form/view.php:18
-#: src/blocks/customer-billing-form/view.php:34
+#: src/blocks/customer-account-form/view.php:28
+#: src/blocks/customer-billing-form/view.php:45
 #: src/blocks/checkout-order-bump-discount-badge/edit.js:14
 #: src/blocks/customer-account-form/edit.js:20
 #: src/blocks/customer-billing-form/edit.js:30
@@ -18163,7 +18186,7 @@ msgid "Go to documentation"
 msgstr ""
 
 #: admin/products/import-results.php:205
-#: layouts/partials/setup-bar.php:127
+#: layouts/partials/setup-bar.php:148
 #: components/dataview-list/StatusSidebar.js:196
 msgid "(opens in a new tab)"
 msgstr ""
@@ -18263,7 +18286,7 @@ msgstr ""
 #: blocks/saved-items-toast.php:29
 #: setup-guide/components/AiSetupCard.js:42
 #: setup-guide/SetupGuide.js:499
-#: src/blocks/customer-password-nag/view.php:41
+#: src/blocks/customer-password-nag/view.php:47
 #: src/blocks/ai-content-builder/live-ui.js:188
 #: src/blocks/customer-password-nag/edit.js:37
 #: sc-password-nag.js:95
@@ -18543,13 +18566,13 @@ msgstr ""
 msgid "Use at least 6 characters, including a special character (#?!@$%^&*-)."
 msgstr ""
 
-#: customer-dashboard/password-fields.php:25
+#: customer-dashboard/password-fields.php:24
 #: src/blocks/customer-password-form/edit.js:17
 #: sc-password2.js:121
 msgid "Confirm Password"
 msgstr ""
 
-#: customer-dashboard/password-fields.php:32
+#: customer-dashboard/password-fields.php:31
 msgid "Passwords do not match."
 msgstr ""
 
@@ -18714,28 +18737,28 @@ msgstr ""
 msgid "Switch to modern view"
 msgstr ""
 
-#: layouts/partials/setup-bar.php:123
+#: layouts/partials/setup-bar.php:144
 msgid "The setup window for your store has expired, so it can’t be connected or go live yet. Contact support to finish setting it up."
 msgstr ""
 
-#: layouts/partials/setup-bar.php:126
+#: layouts/partials/setup-bar.php:147
 #: setup-guide/components/GuideSteps.js:344
 msgid "Contact support"
 msgstr ""
 
 #. translators: 1: completed setup steps, 2: total setup steps (both formatted numbers).
-#: layouts/partials/setup-bar.php:137
-#: app/menuSync.js:149
+#: layouts/partials/setup-bar.php:169
+#: app/menuSync.js:160
 msgctxt "setup steps progress"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: layouts/partials/setup-bar.php:140
+#: layouts/partials/setup-bar.php:172
 #: onboarding/steps/Building.js:36
 msgid "Setting up your store"
 msgstr ""
 
-#: layouts/partials/setup-bar.php:143
+#: layouts/partials/setup-bar.php:175
 #: dashboard/SetupGuide.js:155
 msgid "Continue setup"
 msgstr ""
@@ -19866,7 +19889,7 @@ msgstr ""
 #: Blocks/FirstName/edit.js:73
 #: src/blocks/checkout-first-name/view.php:6
 #: src/blocks/customer-account-form/controller.php:10
-#: src/blocks/customer-billing-form/controller.php:57
+#: src/blocks/customer-billing-form/controller.php:47
 #: src/blocks/checkout-first-name/edit.js:33
 #: src/blocks/checkout-first-name/edit.js:92
 #: src/blocks/customer-account-form/edit.js:17
@@ -19897,7 +19920,7 @@ msgstr ""
 #: Blocks/LastName/edit.js:73
 #: src/blocks/checkout-last-name/view.php:6
 #: src/blocks/customer-account-form/controller.php:11
-#: src/blocks/customer-billing-form/controller.php:58
+#: src/blocks/customer-billing-form/controller.php:48
 #: src/blocks/checkout-last-name/edit.js:33
 #: src/blocks/checkout-last-name/edit.js:92
 #: src/blocks/customer-account-form/edit.js:17
@@ -23712,6 +23735,13 @@ msgstr ""
 msgid "Save and Update Key"
 msgstr ""
 
+#: mixins/useFileUpload.js:14
+#: fetch.js:44
+#: fetch.js:84
+#: index4.js:426
+msgid "The response is not a valid JSON response."
+msgstr ""
+
 #: onboarding/build.js:33
 msgid "Linking your store"
 msgstr ""
@@ -25832,7 +25862,7 @@ msgstr ""
 #: orders/modules/TaxInfo/index.js:35
 #: Blocks/TaxIdInput/edit.js:36
 #: src/blocks/checkout-tax-id/view.php:22
-#: src/blocks/customer-billing-form/controller.php:51
+#: src/blocks/customer-billing-form/controller.php:41
 #: src/blocks/checkout-tax-id/edit.js:17
 #: tax.js:43
 msgid "CA GST"
@@ -25841,7 +25871,7 @@ msgstr ""
 #: orders/modules/TaxInfo/index.js:36
 #: Blocks/TaxIdInput/edit.js:37
 #: src/blocks/checkout-tax-id/view.php:23
-#: src/blocks/customer-billing-form/controller.php:52
+#: src/blocks/customer-billing-form/controller.php:42
 #: src/blocks/checkout-tax-id/edit.js:18
 #: tax.js:47
 msgid "AU ABN"
@@ -25853,7 +25883,7 @@ msgstr ""
 #: Blocks/TaxIdInput/edit.js:38
 #: Blocks/TaxIdInput/edit.js:89
 #: src/blocks/checkout-tax-id/view.php:21
-#: src/blocks/customer-billing-form/controller.php:50
+#: src/blocks/customer-billing-form/controller.php:40
 #: src/blocks/checkout-tax-id/edit.js:16
 #: sc-tax-id-input2.js:36
 #: tax.js:51
@@ -25866,7 +25896,7 @@ msgstr ""
 #: Blocks/TaxIdInput/edit.js:39
 #: Blocks/TaxIdInput/edit.js:101
 #: src/blocks/checkout-tax-id/view.php:20
-#: src/blocks/customer-billing-form/controller.php:49
+#: src/blocks/customer-billing-form/controller.php:39
 #: src/blocks/checkout-tax-id/edit.js:15
 #: sc-tax-id-input2.js:37
 #: tax.js:55
@@ -35374,7 +35404,7 @@ msgstr ""
 #: Blocks/Address/edit.js:86
 #: Blocks/Address/edit.js:191
 #: src/blocks/checkout-billing-address/controller.php:3
-#: src/blocks/customer-billing-form/view.php:24
+#: src/blocks/customer-billing-form/view.php:35
 #: src/blocks/checkout-billing-address/edit.js:63
 #: src/blocks/checkout-billing-address/edit.js:140
 #: sc-customer-edit.js:118
@@ -35442,7 +35472,7 @@ msgstr ""
 #: Blocks/Password/edit.js:70
 #: Blocks/Password/edit.js:163
 #: src/blocks/checkout-password/view.php:9
-#: src/blocks/customer-password-nag/view.php:15
+#: src/blocks/customer-password-nag/view.php:24
 #: src/blocks/checkout-password/edit.js:56
 #: src/blocks/checkout-password/edit.js:110
 #: src/blocks/customer-password-nag/edit.js:34
@@ -35552,7 +35582,7 @@ msgid "Wait! Here's an exclusive offer for you."
 msgstr ""
 
 #: Controllers/CustomerController.php:133
-#: src/blocks/customer-billing-form/controller.php:35
+#: src/blocks/customer-billing-form/controller.php:32
 #: src/blocks/customer-billing-form/edit.js:14
 #: sc-customer-edit.js:103
 msgid "Update Billing Details"
@@ -35671,7 +35701,7 @@ msgstr ""
 
 #: Controllers/UserController.php:104
 #: src/blocks/customer-password-form/controller.php:6
-#: src/blocks/customer-password-form/view.php:10
+#: src/blocks/customer-password-form/view.php:20
 #: src/blocks/customer-password-form/edit.js:14
 #: src/blocks/customer-password-form/edit.js:19
 #: sc-wordpress-password-edit.js:69
@@ -39993,7 +40023,7 @@ msgstr ""
 msgid "Postal Code / Zip"
 msgstr ""
 
-#: src/blocks/customer-billing-form/controller.php:47
+#: src/blocks/customer-billing-form/controller.php:37
 #: src/blocks/customer-billing-form/edit.js:28
 msgid "Tax ID Type"
 msgstr ""
@@ -40076,13 +40106,13 @@ msgstr ""
 msgid "Reminder"
 msgstr ""
 
-#: src/blocks/customer-password-nag/view.php:10
+#: src/blocks/customer-password-nag/view.php:19
 #: src/blocks/customer-password-nag/edit.js:27
 #: sc-password-nag.js:95
 msgid "You have not yet set a password. Please set a password for your account."
 msgstr ""
 
-#: src/blocks/customer-password-nag/view.php:37
+#: src/blocks/customer-password-nag/view.php:43
 #: sc-password-nag.js:95
 msgid "Set Password"
 msgstr ""
@@ -40261,15 +40291,15 @@ msgstr ""
 msgid "Your plan will be canceled immediately and cannot be modified later."
 msgstr ""
 
-#: src/blocks/customer-subscription-cancel/controller.php:79
-#: src/blocks/customer-subscription-cancel/controller.php:104
-#: src/blocks/customer-subscription-cancel/controller.php:105
-#: src/blocks/customer-subscription-cancel/view.php:34
+#: src/blocks/customer-subscription-cancel/controller.php:77
+#: src/blocks/customer-subscription-cancel/controller.php:109
+#: src/blocks/customer-subscription-cancel/controller.php:110
+#: src/blocks/customer-subscription-cancel/view.php:35
 #: sc-cancel-survey2.js:90
 msgid "Additional Comments"
 msgstr ""
 
-#: src/blocks/customer-subscription-cancel/view.php:24
+#: src/blocks/customer-subscription-cancel/view.php:25
 #: sc-cancel-survey2.js:90
 msgid "Choose a reason"
 msgstr ""
@@ -40306,8 +40336,8 @@ msgstr ""
 msgid "You have no saved payment methods."
 msgstr ""
 
-#: src/blocks/customer-subscription-payment/view.php:36
-#: src/blocks/customer-subscription-payment/view.php:55
+#: src/blocks/customer-subscription-payment/view.php:37
+#: src/blocks/customer-subscription-payment/view.php:56
 #: src/blocks/customer-subscription-payment/edit.js:37
 #: sc-subscription-payment-method.js:177
 #: sc-subscription-payment-method.js:181
@@ -42662,23 +42692,23 @@ msgstr ""
 msgid "Checkout updated. The subtotal is %1$s."
 msgstr ""
 
-#: src/scripts/image-slider/index.js:109
+#: src/scripts/image-slider/index.js:114
 msgid "Go to previous slide."
 msgstr ""
 
-#: src/scripts/image-slider/index.js:110
+#: src/scripts/image-slider/index.js:115
 msgid "This is the first slide."
 msgstr ""
 
-#: src/scripts/image-slider/index.js:111
+#: src/scripts/image-slider/index.js:116
 msgid "This is the last slide."
 msgstr ""
 
-#: src/scripts/image-slider/index.js:112
+#: src/scripts/image-slider/index.js:117
 msgid "Go to next slide."
 msgstr ""
 
-#: src/scripts/image-slider/index.js:113
+#: src/scripts/image-slider/index.js:118
 msgid "Slide {{index}} of {{slidesLength}}."
 msgstr ""
 
@@ -45577,12 +45607,6 @@ msgstr ""
 
 #: dropdown.js:96
 msgid "Menu Selection Dropdown closed."
-msgstr ""
-
-#: fetch.js:44
-#: fetch.js:84
-#: index4.js:426
-msgid "The response is not a valid JSON response."
 msgstr ""
 
 #. translators: %s: URL to debug settings page

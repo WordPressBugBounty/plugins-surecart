@@ -26,18 +26,29 @@ $button_class = false !== strpos( $class_name, 'is-style-link' )
 	: 'sc-button ' . ( false !== strpos( $class_name, 'is-style-outline' ) ? 'sc-button--outline' : 'sc-button--standard' ) . ' sc-button--primary sc-button--medium sc-button--has-label sc-button-reset';
 $title   = $resource->title( $item );
 $dialog  = wp_unique_id( 'sc-customer-action-' );
-$context = [
-	'request'           => isset( $definition['request'] ) ? call_user_func( $definition['request'], $item ) : null,
-	'redirect'          => isset( $definition['redirect'] ) ? (string) call_user_func( $definition['redirect'], $item ) : '',
-	'followResponseUrl' => ! empty( $definition['follow_response_url'] ),
-	'busy'              => false,
-	'error'             => '',
-];
+$request = ! $href && isset( $definition['request'] ) ? (array) call_user_func( $definition['request'], $item ) : [];
 
-if ( ! $href && empty( $context['request'] ) ) {
+if ( ! $href && ! $request ) {
 	return '';
 }
 
-$dashboard->seedState();
+$request_key = '';
+if ( $request ) {
+	// Request data wins over form fields, but the toggle is the customer's choice.
+	if ( ! empty( $definition['confirm_toggle']['name'] ) ) {
+		unset( $request['data'][ $definition['confirm_toggle']['name'] ] );
+	}
+	$request_key = $dashboard->requestKey(
+		array_merge(
+			$request,
+			array_filter(
+				[
+					'redirect'          => isset( $definition['redirect'] ) ? (string) call_user_func( $definition['redirect'], $item ) : '',
+					'followResponseUrl' => ! empty( $definition['follow_response_url'] ),
+				]
+			)
+		)
+	);
+}
 
 return 'file:./view.php';

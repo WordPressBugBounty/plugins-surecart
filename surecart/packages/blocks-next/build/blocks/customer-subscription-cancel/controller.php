@@ -68,10 +68,8 @@ $message      = apply_filters( 'surecart_dashboard_subscription_cancel_popup_con
 
 $context = [
 	// Without reasons the survey can't be submitted, so go straight to the cancel step.
-	'step'           => $preserve && $reasons ? 'survey' : 'cancel',
-	'subscriptionId' => $subscription->id,
-	'preserve'       => $preserve,
-	'reasons'        => array_column(
+	'step'     => $preserve && $reasons ? 'survey' : 'cancel',
+	'reasons'  => array_column(
 		array_map(
 			fn( $reason ) => [
 				'id'      => $reason->id,
@@ -84,12 +82,19 @@ $context = [
 		null,
 		'id'
 	),
-	'reasonId'       => '',
-	'comment'        => '',
-	'backUrl'        => $back_url,
-	'busy'           => false,
-	'error'          => '',
+	'reasonId' => '',
+	'busy'     => false,
+	'error'    => '',
 ];
+
+$subscription_key = \SureCart::customerDashboard()->subscriptionKey(
+	'surecart/customer-dashboard-subscription',
+	[
+		'subscriptionId' => $subscription->id,
+		'backUrl'        => $back_url,
+		'preserve'       => $preserve,
+	]
+);
 
 $step_is = fn( $step ) => fn() => ( wp_interactivity_get_context()['step'] ?? '' ) === $step;
 

@@ -4,7 +4,7 @@ Donate link: https://surecart.com
 Tags: ecommerce, online store, subscriptions, recurring payments, shopping cart
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 5.0.3
+Stable tag: 5.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -181,17 +181,17 @@ Easily connect to Stripe, PayPal, Mollie, Razorpay, and Paystack with support fo
 * **Powerful Payment Options:**
 One-time payments, subscriptions with or without free trials, setup fees, payment plans (installments), pay what you want, donations. SureCart covers most ways you may want to be paid, all included on the free plan.
 
-* **Built-In Product Reviews**
-SureCart includes a native product review system so you can collect and display verified customer feedback without installing a separate reviews plugin. You can enable star ratings with written feedback, moderate and approve reviews, and display them directly on product and checkout pages. Reviews are managed inside your SureCart dashboard and work seamlessly with your products and pricing options, helping build trust at the point of purchase without adding extra plugins or complexity.
+* **Multi-currency display:**
+Let shoppers browse prices in their preferred currency. At checkout, they can see the exact amount they’ll pay in your store’s base currency.
 
-* **Dynamic Pricing:**
-Add automatic discounts or fees based on rules such as cart subtotal, quantity, or customer role.
+* **Built-In Product Reviews:**
+Collect and display verified customer reviews without a separate reviews plugin. Enable star ratings with written feedback, moderate and approve reviews, and show them on product and checkout pages.
 
 * **Order Bumps & Upsell Funnels:**
 SureCart merchants have more profitable stores due to a full suite of revenue optimization features. Generate more revenue with one-click order bumps, post purchase [one-click upsells](https://www.youtube.com/watch?v=97gSH-KPFZU&t=25s), and cart abandonment recovery.
 
 * **Affiliate Platform:**
-Generate more sales by adding an affiliate program. Easily launch an affiliate program in just a few minutes. You can customize each aspect of your affiliate program, including lifetime commissions, custom affiliate rates, affiliate coupons, and more.
+Launch an affiliate program in just a few minutes. Customize lifetime commissions, custom affiliate rates, affiliate coupons, and more.
 
 * **Payable Invoices and Reporting:**
 Send customers a link to pay an invoice, then track sales and subscriptions with built-in reports.
@@ -206,22 +206,25 @@ Customize product pages, shop pages, cart, and customer dashboard using an intui
 Create a completely custom checkout form. In fact, create as many as you like. Simply drag and drop fields, price choosers, donation choosers, check boxes, and other parts to create the perfect checkout form. You can also design Instant Checkout buy-link pages with blocks and custom fields.
 
 * **Coupon Discounts:**
-Incentivizing buyers with a coupon discount is a great way to increase sales. You can easily create unlimited coupons as well as automatically add coupons with a URL parameter.
+Create unlimited coupons, and apply one automatically with a URL parameter.
 
 * **Secure digital file delivery:**
 Selling digital downloads? This could be software, printables, ebooks, you name it and SureCart can deliver it securely to your buyers.
 
+* **Software licensing:**
+Issue a unique license key when someone buys your software. Customers can find their keys in their dashboard, and you can manage licenses from your store.
+
 * **Slide-out Cart:**
-If you want to sell your products or services using a traditional cart allowing buyers to add items then checkout, you will love SureCart’s beautiful and lightning fast slide-out cart.
+Let buyers add items and then check out with SureCart’s fast slide-out cart.
 
 * **EU VAT and Itemized Taxes:**
 Display VAT-inclusive prices and show named components of a manual tax rate as separate lines at checkout and on invoices.
 
 * **Integrate & Automate:**
-The most important part of an ecommerce platform is how it integrates with other plugins and external platforms. SureCart offers integrations with many WordPress plugins, so you can use SureCart for all of your ecommerce.
+SureCart integrates with many WordPress plugins and external platforms, so you can use it for all of your ecommerce.
 
 * **Real-time VAT & Sales Tax Calculations:**
-Other ecommerce platforms let you integrate with expensive tax calculation services, usually costing $50 per month and up. Not with SureCart, we are fully integrated with TaxJar, and we pay for the calculations, so you don’t have to. And the setup is a breeze.
+Tax calculation services usually cost $50 per month and up. SureCart is fully integrated with TaxJar, and we pay for the calculations, so you don’t have to.
 
 * **Product Discovery:**
 Product variant structured data helps eligible variants appear in Google rich results and Merchant Center. Add product identifiers such as GTIN, MPN and brand to help Google match your products. The Agent-Ready Catalog is on by default and makes a public, read-only product feed available to AI shopping assistants. You can turn it off under SureCart → Settings → AI Assistants.
@@ -229,14 +232,16 @@ Product variant structured data helps eligible variants appear in Google rich re
 * **AI-Assisted Store Management:**
 Use a connected AI assistant to update products in bulk, including SKUs, stock and shipping details. You can control whether the assistant can edit or delete store data.
 
-## SureCart Integrations ##
+* **Developer tools:**
+Build custom integrations with the [SureCart API](https://developer.surecart.com/). Use webhooks to send purchase events to your CRM or trigger a fulfillment workflow when an order comes in.
 
-### Recommended ###
-* OttoKit
-* SureDash
-* SureMembers
-* Astra
-* Starter Templates
+## Build Your Store With Blocks ##
+
+* **Storefront:** Help shoppers browse and choose products with Collection Tags, Price Filter and Product Buy Button.
+* **Cart and checkout:** Show what’s in the cart with Cart Items and Cart Items Count. Add Payment to the checkout form so shoppers can choose how to pay.
+* **Customer accounts:** Use Customer List, Customer Action and Add Payment Method to build self-service account pages.
+
+## SureCart Integrations ##
 
 ### Analytics ###
 * Google Analytics
@@ -280,34 +285,9 @@ Use a connected AI assistant to update products in bulk, including SKUs, stock a
 * WP Ultimate CSV Importer
 
 ### Design & Theme ###
-* Astra
-* Bricks Builder
-* Starter Templates
-* Block Editor (Gutenberg)
-* Kadence Cloud
-* Meta Box
-* Advanced Custom Fields
-* JetEngine
-* Elementor
-* Spectra Website Builder
-* Divi Builder
-* Beaver Builder
-* Thrive Architect
-* Oxygen Builder
+Build your store with the WordPress block editor (Gutenberg), Bricks Builder, Elementor, Spectra Website Builder, Divi Builder, Beaver Builder, Thrive Architect or Oxygen Builder. Start a design with Starter Templates or Kadence Cloud, and work with custom fields using Meta Box, Advanced Custom Fields or JetEngine.
 
-### Themes ###
-SureCart works with any theme, including:
-
-* Astra Theme
-* Avada
-* Blocksy
-* Divi Theme
-* Flatsome
-* GeneratePress
-* Kadence Theme
-* Neve
-* OceanWP
-* Spectra One Theme
+SureCart works with any WordPress theme, including Astra, Avada, Blocksy, Divi, Flatsome, GeneratePress, Kadence, Neve, OceanWP and Spectra One.
 
 ### Membership ###
 * SureMembers
@@ -329,9 +309,6 @@ Join our [Facebook group community](https://www.facebook.com/groups/surecrafted)
 ## Want to contribute to the plugin? ##
 You may now contribute to the plugin on Github: [SureCart WordPress Plugin on Github](https://github.com/surecart/surecart-wp-plugin)
 
-[Terms And Conditions](https://surecart.com/terms)
-[Privacy Policy](https://surecart.com/privacy)
-
 == External services ==
 
 SureCart is a hosted ecommerce platform. The plugin connects to the SureCart platform (api.surecart.com) to provide its ecommerce features: products, checkouts, orders, subscriptions, customers and payments are stored and processed there. Store data is sent when you create or edit it in the admin, and checkout data when a customer places an order.
@@ -349,12 +326,14 @@ Without opting in, the plugin only sends your opt-in choice, the answers you giv
 2. Activate the SureCart plugin through the 'Plugins' menu in WordPress
 
 == Screenshots ==
-1. Design product pages in the block editor, Bricks, or Elementor with SureCart blocks and elements.
-2. Sell physical products, digital downloads, subscriptions, and donations from one WordPress store.
-3. Recover abandoned carts with automated reminder emails and discount codes.
-4. Increase order value with checkout order bumps and one-click upsells.
-5. Run a built-in affiliate program with referral tracking.
-6. Connect SureCart to popular WordPress plugins, payment processors, and automation tools.
+1. Take payment by card, bank, Klarna, or PayPal, with the order summary beside the payment form.
+2. Let shoppers sort, search, and filter products by price, collection, and color on your shop page.
+3. Show product variants with color and size options, sale prices, and an add to cart button.
+4. Let shoppers review their order, change quantities, and continue to checkout from the slide-out cart.
+5. Give customers a dashboard for their plans, orders, invoices, downloads, and license keys.
+6. Manage an order's payment, fulfillment, and shipping label inside WordPress.
+7. See a subscription's plan, billing history, payment method, and next billing date.
+8. Track revenue, orders, and average order value over any date range.
 
 == Frequently Asked Questions ==
 
@@ -459,6 +438,17 @@ Yes, the checkout form can be customized using our visual builder. You can chang
 Accessibility is a huge priority for the entire team building SureCart. As you know, accessibility is an ongoing improvement task. Our development and QA teams are trained in accessibility best practices and build/test each new feature for accessibility. If you come across any edge issues, we want to know about it and will prioritize its resolution. Please contact us via our website.
 
 == Changelog ==
+
+= 5.0.4 - January 1st, 2027 =
+- Improvement: If your store hasn't been claimed yet, WordPress admin now shows the date it will be deleted, with a link to claim it for free. In the last 30 days, the warning also shows outside SureCart's own pages.
+- Fix: On the classic checkout form, the phone number was saved only when the order was placed, so shipping rates that need a phone number didn't show.
+- Fix: A page with several customer dashboard sections, such as one per tab, repeated the login form or the opened screen in each section, and the "Add payment method" card form didn't load.
+- Fix: Picking the same values of a product option filter, such as Color or Size, in a different order gave a different page URL.
+- Fix: On phones, the setup bar in SureCart admin was hidden behind the WordPress toolbar.
+- Fix: Strengthened security of the customer dashboard and checkout blocks (props to AndrewN and Yukou Tashiro from Patchstack).
+- Fix: Strengthened security of the product image slider.
+- Fix: Strengthened security of order bump descriptions at checkout.
+- Fix: Strengthened security of media uploads and bulk actions in the admin.
 
 = 5.0.3 - December 28th, 2026 =
 - Fix: The order bump description did not show on Instant Checkout.
@@ -588,133 +578,5 @@ Accessibility is a huge priority for the entire team building SureCart. As you k
 - Improvement: The AI assistant (MCP) settings now warn that ChatGPT is retiring custom GPTs on December 11, 2026, which stops the ChatGPT connection. Claude, Cursor and VS Code keep working.
 - Fix: Custom translations from Loco Translate or your own files now keep priority, and anything they don't cover uses SureCart's translation instead of English.
 - Fix: Entering a wrong login code now shows a clear message instead of "Not found."
-
-= 4.11.0 - October 28th, 2026 =
-- New: Advanced filters for Orders, Subscriptions and Customers, including customer, product, coupon, return status and date. Filtered views are saved in the URL.
-- New: Patterns library in the Site Editor with new product page, quick view, sticky purchase and upsell patterns.
-- New: Automatic compatibility with WP Super Cache, Autoptimize, Breeze, Cache Enabler and Hummingbird. No manual cache exclusions needed.
-- New: AI assistant (MCP) order abilities now include the buyer's name, email and redeemed coupon or promotion code.
-- Fix: Card payments were lost when the checkout page reloaded during 3D Secure approval on mobile devices.
-- Fix: The Shippo fulfillment drawer failed with a generic "Can't be blank" error when the order had no customer email, with no way to add one.
-- Fix: Admin lists froze for stores with very large totals. Lists with more than 100 pages now use a page number input.
-- Fix: Login code emails are now rate-limited and no longer reveal a user's email address.
-- Fix: Customer email redirect links can no longer be used to send customers to another site.
-
-= 4.10.0 - October 20th, 2026 =
-- New: A redesigned onboarding helps you create a new store or connect an existing one in a few steps.
-- New: A Setup guide page walks you through adding a product, branding, a test order, connecting your store, payments and launching.
-- New: Browse and import Starter Templates from Settings → Design & Branding.
-- Fix: The Shippo shipping label screen crashed when the order's shipping method had no description.
-- Fix: The default Checkout page now uses the wide layout, so the two-column checkout form is no longer cramped on block themes. This applies to newly created or restored Checkout pages.
-- Fix: The Product Review List block no longer includes reviewer data in the page source.
-- Fix: Strengthened security of the passwordless login code flow (props to PatchStack).
-- Fix: Hardened REST API request handling so requests only reach the intended endpoints (props to PatchStack).
-- Fix: Improved validation of block icons and checkout redirect URLs (props to PatchStack).
-
-= 4.9.6 - October 16th, 2026 =
-- New: Product variants can now appear as individual listings in Google rich results and Google Merchant Center.
-- Fix: Creating an invoice failed for stores using Shippo, because a phone number was required but there was no field to enter it.
-- Fix: The product page template could put classic themes into quirks mode, causing layout issues.
-- Fix: The checkout now only redirects to a custom success URL on your own site. A success URL on another domain falls back to the form's success page.
-- Fix: Hardened data access checks to keep information scoped to the right users (props to Erwan from WPScan).
-- Fix: Strengthened security of the passwordless login code flow (props to Wordfence).
-
-= 4.9.5 - October 12th, 2026 =
-- Fix: The "Leave a review" link in Review Request emails opened the customer dashboard instead of the product's review form.
-- Fix: Hardened data access checks to keep information scoped to the right users (props to Erwan from WPScan).
-- Fix: Improved output escaping and input sanitization in several areas (props to dzaku of PatchStack and UKO - Korea University of Wordfence).
-
-= 4.9.4 - October 9th, 2026 =
-- Improvement: The MCP settings tab now installs the MCP Adapter plugin from WordPress.org, so it appears under Plugins and receives normal updates.
-- Fix: The "Charge tax on this product" toggle showed as off and disabled when opening a product by navigating within the admin instead of loading the page directly.
-- Fix: Refreshing the checkout page after clicking Buy Now no longer loses the checkout. It is now kept in the URL, so a refresh shows the same items instead of an empty checkout or the saved cart.
-- Fix: Hardened handling of stored data to only accept expected formats (props to Ananda Dhakal of PatchStack).
-- Fix: Improved output escaping in an additional area (props to neurotx of PatchStack).
-
-= 4.9.3 - October 5th, 2026 =
-- Fix: In the customer dashboard, switching plans within an upgrade group did not show the group's draft (members-only) products to customers who own a product in that group.
-
-= 4.9.2 - October 2nd, 2026 =
-- Improvement: Product structured data now includes the offer URL, item condition, SKU, and sale (strikethrough) pricing, so more product pages qualify for Google rich results.
-- Fix: Product structured data no longer lists subscription, pay-what-you-want, or free prices as offers. It now uses the price the product page preselects.
-- Fix: Currency codes in product structured data are now uppercase, as Google expects.
-- Fix: The SureCart Dashboard and Learn pages appeared blank when the classic view was enabled.
-- Fix: Draft products in the checkout form editor were wrongly shown as "This product has been archived."
-
-= 4.9.1 - September 30th, 2026 =
-- New: Connect SureCart to ChatGPT with a Custom GPT and manage your store by chatting with it.
-- New: Import and Export options on admin list pages, grouped under one menu. Exports now run right inside your dashboard.
-- Improvement: Google and Facebook conversion tracking now counts accepted post-purchase upsells.
-- Improvement: Search engines no longer crawl the endless filter and sort variations of your shop page, which keeps your SEO clean.
-- Improvement: Block labels such as button and field text now appear in your site's language instead of always in English.
-- Fix: Dates picked in the admin (coupons, invoices, trials, subscriptions, affiliates, payouts, fees) now follow your site's timezone instead of your computer's.
-- Fix: A subscription scheduled to pause was shown as "cancelling" to both you and your customer.
-- Fix: You can now choose a specific variant of a physical product when adding it to a checkout form.
-- Fix: When picking a price for a Name Your Own Price product in the checkout form editor, every price looked the same, and product search did not work.
-- Fix: Saving changes to a subscription in the admin failed with an error.
-- Fix: Broken spacing on SureCart admin pages when Astra's Design Library is active.
-
-= 4.9.0 - September 23rd, 2026 =
-- New: Bulk shipping labels — pick multiple orders under Orders → Shipping Labels, compare rates, and buy labels in one go.
-- New: "Start With a Complete Site" onboarding option to preview and import a ready-made SureCart starter template.
-- New: Checkout, orders, invoices, and subscriptions show each tax rate on its own line when a region stacks taxes (e.g. Canadian GST + PST).
-- New: Tax overrides can carry a custom Tax Label (e.g. "GST + PST") shown at checkout and on receipts.
-- New: "Limit Location Capture To" setting asks only buyers in the countries you pick for their location.
-- New: First-party integrations with WP Rocket, Perfmatters, and SiteGround Optimizer — SureCart registers the cache and delay-JS exclusions they need.
-- Improvement: Affiliate click tracking now runs through your own site, so ad blockers no longer drop clicks.
-- Improvement: Customer-facing "invoice" wording is now "receipt" where the downloaded document is a receipt.
-- Improvement: Tax ID placeholder now names the expected type for the selected zone (e.g. "Enter EU VAT").
-- Improvement: Dynamic pricing rules now warn when a Geo Address Country rule targets a country location capture will not collect.
-- Fix: Instant Checkout `/buy/` pages treated as the blog index, giving SEO plugins the wrong canonical, robots, and duplicate Open Graph tags.
-- Fix: Product review pagination disabled state, and unfilled rating stars rendering incorrectly.
-- Fix: Payout batch creation was left on the legacy admin screen — it now opens in the modern admin, from an "Add Payout Batch" button on the Payouts list.
-- Fix: Shippo labels ignoring the selected "Label file type" when buying a label unless Re-quote was clicked first.
-- Fix: Hardened batch permission checks so users can only read batches and batch operations they are allowed to see.
-
-= 4.8.0 - September 15th, 2026 =
-- New: Added the modern DataViews list experience to the rest of the SureCart admin pages.
-- New: Fully client-side, SPA-like navigation across the SureCart admin.
-- New: Product integrations list now has an edit action and a richer view.
-- Improvement: Print the JS translation catalog once per page instead of once per block handle (~150 copies down to 1), fixing a blank block editor on WP 7.1 (Chromium).
-- Fix: Checkout only requires a phone number for physical products when shipping actually needs one, instead of always.
-- Fix: Collection sync now adopts an existing unlinked term instead of failing when a collection term creation collides with it.
-- Fix: `sc_product_media` shortcode rendering a placeholder instead of the WP media library gallery when passing an id.
-- Fix: Price input fields ignoring the site locale and only accepting a dot as the decimal separator.
-- Fix: PayPal's Credit Card option losing its button or reverting to the regular PayPal button after a checkout field change like email or address.
-- Fix: Product page migration wrapping WooCommerce's `single-product` block template, corrupting product pages on hybrid WooCommerce/SureCart sites.
-
-= 4.7.3 - September 9th, 2026 =
-- Improvement: Faster block registration using a build-time metadata manifest.
-- Fix: Shop page and Quick View load time on stores with many product variants, cutting it from 20-30s to a few seconds.
-- Fix: SureCart disabling LiteSpeed Cache's page caching site-wide.
-- Fix: Address autocomplete reversing the street name and house number order for countries that write them in that order.
-- Fix: Cancelling or editing a subscription that no longer exists now shows a "Not found" message on the customer dashboard instead of a fatal error.
-- Fix: Hardened product integrations against user-role privilege escalation (props to TurboNexic of PatchStack).
-- Fix: Hardened subscription, order, and license activation permission checks.
-- Fix: PayPal button reloading on every checkout field change.
-
-= 4.7.2 - September 3rd, 2026 =
-- Fix: Product image unclickable in the Shop page product list when the image sits inside a Cover block.
-
-= 4.7.1 - September 2nd, 2026 =
-- New: Variant Pills and Buy Buttons blocks can now be added inside a Product List, so shoppers can pick a variant and add to cart without leaving the list.
-- New: "Product List with Variants" block pattern, built with the new Variant Pills and Buy Buttons support.
-- New: Native "Duplicate" row action for checkout forms, cloning a form as a new draft.
-- New: Order fulfillment timeline now shows the package a purchased shipping label was rated against (carrier package, saved template, or custom size).
-- Fix: Upsell Funnel and Order Bump price picker omitting valid prices on products with more than ~20 prices.
-- Fix: Product page migration silently stripping `<style>` tags and CSS backslash escapes from customized product templates on every plugin update.
-- Fix: Shipping provider status now shows the actual reason (not connected, disabled, or wrong mode) instead of a generic "disconnected or disabled" message.
-- Fix: Checkout location-based pricing not recalculating until the shopper interacted with the form after geo coordinates resolved.
-- Fix: Long product notes breaking the order line item layout on both the storefront and admin order screens.
-- Fix: Checkout address focus ring clipped on country and street line selects.
-
-= 4.7.0 - August 25th, 2026 =
-- New: Ship orders from the fulfillment drawer — get live Shippo rates, buy a label, and track the package.
-- New: Warehouse management under Settings → Shipping for managing ship-from addresses.
-- New: "Live carrier rates" shipping rate type quotes real-time carrier rates at checkout from your connected Shippo account, with separate test/live mode support.
-- New: Customers see shipment tracking and status on their dashboard order page as soon as a label is purchased.
-- Improvement: Address autocomplete now uses Google's Places Autocomplete API instead of Text Search, returning street addresses instead of businesses and billing each search as a single session.
-- Fix: UK address autocomplete now picks the correct city and building/street line for addresses without a street number.
-- Fix: Hardened account creation at checkout confirmation to prevent an unauthenticated request from creating a WordPress user account (props to Jakub Herman).
 
 Full changelog can be found here – [SureCart changelog](https://surecart.com/whats-new/)

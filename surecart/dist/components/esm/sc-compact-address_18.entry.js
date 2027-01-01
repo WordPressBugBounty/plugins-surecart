@@ -2,14 +2,14 @@ import { r as registerInstance, c as createEvent, h, a as getElement, H as Host,
 import { g as getCountryDetails, c as countryChoices } from './address-b8e2e4c8.js';
 import { r as reportChildrenValidity, F as FormSubmitController } from './form-data-76641f16.js';
 import { g as getCurrentUserCountryCode } from './google-maps-68226fae.js';
-import { o as onChange, s as state, u as updateFormState } from './mutations-54fc7af1.js';
+import { s as state, o as onChange, u as updateFormState } from './mutations-54fc7af1.js';
+import { c as createOrUpdateCheckout } from './index-af9cb83e.js';
 import { f as formBusy, a as formLoading } from './getters-3801a0c9.js';
 import { s as state$1 } from './store-fd165874.js';
 import { o as openWormhole } from './consumer-f1775a76.js';
 import { a as formatTaxLineDetail, g as getTaxLines } from './tax-0d5a82ff.js';
-import { l as lockCheckout, b as unLockCheckout, r as removeCheckoutLineItem, a as addCheckoutLineItem, t as trackOrderBump } from './mutations-e8e15ebe.js';
-import { c as createOrUpdateCheckout } from './index-51f673c2.js';
-import { i as isAddressEmpty } from './index-83440920.js';
+import { l as lockCheckout, b as unLockCheckout, r as removeCheckoutLineItem, a as addCheckoutLineItem, t as trackOrderBump } from './mutations-12ceb18c.js';
+import { i as isAddressEmpty } from './index-d1585f19.js';
 import { s as speak } from './index-c5a96d53.js';
 import { i as intervalString, g as getFormattedPrice } from './price-39d60d32.js';
 import { f as fullShippingAddressRequired, s as shippingAddressRequired, a as checkoutIsLocked } from './getters-b147a23d.js';
@@ -21,9 +21,9 @@ import './utils-2fd36c2c.js';
 import './remove-query-args-938c53ea.js';
 import './google-e9085e27.js';
 import './currency-eb33deae.js';
-import './fetch-b72934ac.js';
+import './fetch-72db5842.js';
 import './index-824c562b.js';
-import './util-0b1dee9b.js';
+import './util-eabdd1ba.js';
 import './store-ea636731.js';
 
 const scCompactAddressCss = ":host{display:block}.sc-address{display:block;position:relative}.sc-address [hidden]{display:none}.sc-address--loading{min-height:70px}.sc-address--loading sc-skeleton{display:block;margin-bottom:1em}.sc-address__control{display:block}.sc-address__control>*{margin-bottom:-1px}.sc-address__columns{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between}.sc-address__columns>*{flex:1;width:50%;margin-left:-1px}.sc-address__columns>*:first-child{margin-left:0}";
@@ -171,9 +171,23 @@ const ScCustomerPhone = class {
         this.hasFocus = undefined;
         this.error = undefined;
     }
+    /** Saved now, not at submit: a carrier may quote no shipping rate until the checkout has a phone. */
     async handleChange() {
+        var _a;
         this.value = this.input.value;
         this.scChange.emit();
+        // Without an id this would create a checkout; the phone still goes out at submit.
+        if (!((_a = state.checkout) === null || _a === void 0 ? void 0 : _a.id))
+            return;
+        // Each save can make the platform quote shipping again, so an unchanged phone is not sent.
+        if (this.input.value === (state.checkout.phone || ''))
+            return;
+        try {
+            state.checkout = (await createOrUpdateCheckout({ id: state.checkout.id, data: { phone: this.input.value } }));
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
     async reportValidity() {
         var _a, _b;
@@ -203,7 +217,7 @@ const ScCustomerPhone = class {
         }
     }
     render() {
-        return (h("sc-phone-input", { key: '89ec8776e62c3ad08e763115f06b5bbe6a87d246', name: "phone", ref: el => (this.input = el), value: this.value, label: this.label, help: this.help, autocomplete: "phone", placeholder: this.placeholder, readonly: this.readonly, required: this.required, invalid: this.invalid, autofocus: this.autofocus, hasFocus: this.hasFocus, onScChange: () => this.handleChange(), onScInput: () => this.scInput.emit(), onScFocus: () => this.scFocus.emit(), onScBlur: () => this.scBlur.emit() }));
+        return (h("sc-phone-input", { key: 'd3689dcaaebfd8f81a7a4022140d31f867979c1c', name: "phone", ref: el => (this.input = el), value: this.value, label: this.label, help: this.help, autocomplete: "phone", placeholder: this.placeholder, readonly: this.readonly, required: this.required, invalid: this.invalid, autofocus: this.autofocus, hasFocus: this.hasFocus, onScChange: () => this.handleChange(), onScInput: () => this.scInput.emit(), onScFocus: () => this.scFocus.emit(), onScBlur: () => this.scBlur.emit() }));
     }
 };
 ScCustomerPhone.style = ScCustomerPhoneStyle0;
